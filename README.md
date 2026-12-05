@@ -29,10 +29,14 @@ EventDesk/
 
 ```powershell
 python -m pip install -r requirements.txt
-python app.py
+streamlit run streamlit_app.py
 ```
 
-Buka <http://127.0.0.1:5000>. Halaman yang tersedia:
+Buka URL lokal yang ditampilkan Streamlit. Untuk Streamlit Community Cloud,
+atur **Main file path** ke `streamlit_app.py`, lalu deploy ulang.
+
+Versi Flask lama tetap dapat dijalankan secara lokal dengan `python app.py`
+dan dibuka di <http://127.0.0.1:5000>. Halaman Flask yang tersedia:
 
 | Rute | Isi |
 |---|---|
