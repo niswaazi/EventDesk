@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05 12:32",
-  "corpus_size": 400,
+  "generated_at": "2026-12-05 20:18",
+  "corpus_size": 395,
   "qrels_queries": 9,
   "algorithms": {
     "bm25": {
@@ -179,8 +179,8 @@
           "eventbanget-8dd11e982149",
           "eventbanget-074e962b895e",
           "infokonser-0b0a9b23d110",
-          "eventbanget-e73ce00886ed",
           "infokonser-333faa726cdc",
+          "eventbanget-e73ce00886ed",
           "infokonser-8626fb430051",
           "infokonser-7f7fc2b2a813"
         ],
@@ -211,7 +211,7 @@
         "p@10": 0.5,
         "r@10": 0.5556,
         "f1@10": 0.5263,
-        "retrieved_total": 369.0,
+        "retrieved_total": 365.0,
         "relevant_retrieved": 9.0
       },
       "tfidf": {
@@ -222,7 +222,7 @@
         "p@10": 0.5,
         "r@10": 0.5556,
         "f1@10": 0.5263,
-        "retrieved_total": 369.0,
+        "retrieved_total": 365.0,
         "relevant_retrieved": 9.0
       },
       "top10": {
@@ -265,7 +265,7 @@
         "p@10": 0.6,
         "r@10": 1.0,
         "f1@10": 0.75,
-        "retrieved_total": 105.0,
+        "retrieved_total": 104.0,
         "relevant_retrieved": 6.0
       },
       "tfidf": {
@@ -276,7 +276,7 @@
         "p@10": 0.5,
         "r@10": 0.8333,
         "f1@10": 0.625,
-        "retrieved_total": 105.0,
+        "retrieved_total": 104.0,
         "relevant_retrieved": 6.0
       },
       "top10": {
@@ -319,7 +319,7 @@
         "p@10": 0.3,
         "r@10": 1.0,
         "f1@10": 0.4615,
-        "retrieved_total": 185.0,
+        "retrieved_total": 184.0,
         "relevant_retrieved": 3.0
       },
       "tfidf": {
@@ -330,7 +330,7 @@
         "p@10": 0.3,
         "r@10": 1.0,
         "f1@10": 0.4615,
-        "retrieved_total": 185.0,
+        "retrieved_total": 184.0,
         "relevant_retrieved": 3.0
       },
       "top10": {
@@ -407,8 +407,8 @@
           "iccn-17a3181fc894",
           "disbudpar-c6aad62ae7f0",
           "indonesia-travel-6930a9adacc9",
-          "indonesia-travel-25f110f3153e",
           "infokonser-263c1d012dca",
+          "indonesia-travel-25f110f3153e",
           "indonesia-travel-654e942b6e6d",
           "infokonser-7b9a3cdf0c14"
         ]

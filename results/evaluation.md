@@ -1,7 +1,7 @@
 # Hasil evaluasi EventDesk
 
-- Waktu: 2026-12-05 12:32
-- Korpus: 400 dokumen
+- Waktu: 2026-12-05 20:18
+- Korpus: 395 dokumen
 - Query: 9
 - AP dihitung pada seluruh peringkat; P/R/F1 pada k=5 dan k=10.
 

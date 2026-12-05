@@ -3,9 +3,6 @@
 Antarmuka Flask untuk mesin pencarian EventDesk. Halaman utama menampilkan
 kurasi bulan ini (Aceh lebih dulu), pencarian teks bebas, halaman detail
 dokumen, serta halaman perbandingan TF-IDF dan BM25.
-
-Jalankan:
-    python app.py
 """
 
 from __future__ import annotations

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import html
 import json
 import re
@@ -11,7 +12,7 @@ from urllib.parse import urlparse
 
 import streamlit as st
 
-from app import _decorate, build_sections, corpus_stats
+from app import _decorate, corpus_stats
 from config import EVALUATION_PATH, QRELS_PATH
 from engine.search import SearchEngine
 
@@ -66,13 +67,14 @@ CSS_OVERRIDES = """
 [data-testid="stTextInput"] label p, [data-testid="stCheckbox"] label p {
   color: #7c6a5e; font-size: .8rem;
 }
-.st-key-nav_page [role="radiogroup"] { gap: .35rem; }
+.st-key-nav_page [role="radiogroup"] { gap: .35rem; justify-content: flex-end; }
 .st-key-nav_page [role="radiogroup"] label {
-  padding: .35rem .85rem; border: 1px solid transparent; border-radius: 999px;
-  background: transparent; color: #7c6a5e;
+  padding: .35rem .9rem; border: 1px solid rgba(255,255,255,.6); border-radius: 999px;
+  background: rgba(255,255,255,.52); backdrop-filter: blur(10px); color: #2a1208;
 }
 .st-key-nav_page [role="radiogroup"] label:has(input:checked) {
-  border-color: #efe2d5; background: #fff; color: #c2410c;
+  border-color: rgba(245,124,0,.35); background: rgba(255,255,255,.94); color: #c2410c;
+  box-shadow: 0 4px 14px rgba(61,31,10,.08);
 }
 .st-key-nav_page [role="radiogroup"] label > div:first-child { display: none; }
 .stApp [class*="st-key-agenda_detail_"] button,
@@ -80,19 +82,42 @@ CSS_OVERRIDES = """
   min-height: 1.8rem; padding: .15rem .75rem; background: #fff9f3;
   border-color: rgba(245,124,0,.28); color: #c2410c;
 }
-.site-header { margin: 0 -1rem .7rem; }
-.site-header .nav { min-height: 58px; }
-.announcement-shell { margin-top: .5rem; }
-.hero { padding-top: 2.5rem; }
-.hero-inner { max-width: 900px; }
+.stApp [class*="st-key-strip_event_"] button {
+  width: 100%; min-height: 2.1rem; padding: .28rem .85rem;
+  border: 1px solid rgba(255,255,255,.82); border-radius: 999px;
+  background: rgba(255,255,255,.76); backdrop-filter: blur(12px);
+  color: #1c120d; font-size: .78rem; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  box-shadow: 0 4px 14px rgba(61,31,10,.07);
+}
+.stApp [class*="st-key-strip_event_"] button:hover {
+  border-color: #f57c00; background: rgba(255,255,255,.96); color: #c2410c;
+}
+.site-header {
+  margin: 0 0 .5rem; border-bottom: 0; background: transparent;
+}
+.site-header .nav { min-height: 50px; }
+.ed-home-stage { padding: clamp(4.2rem, 13vh, 8.2rem) 0 .6rem; text-align: center; }
+.ed-home-title {
+  margin: 0; font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-size: clamp(2.85rem, 6vw, 4.35rem); font-weight: 800;
+  letter-spacing: -.045em; line-height: 1; color: #1c120d;
+  text-shadow: 0 2px 26px rgba(255,255,255,.45);
+}
+.ed-home-foot {
+  margin-top: 3.5rem; text-align: center; color: rgba(28,18,13,.65);
+  font-size: .75rem; font-weight: 500;
+}
 .st-key-home_search_form, .st-key-results_search_form, .st-key-compare_search_form {
-  max-width: 740px; margin: 1.3rem auto .5rem;
+  max-width: 740px; margin: 1.2rem auto .65rem;
 }
 .st-key-home_search_form [data-testid="stForm"],
 .st-key-results_search_form [data-testid="stForm"],
 .st-key-compare_search_form [data-testid="stForm"] {
   display: flex; align-items: center; gap: .8rem; padding: .55rem .65rem .55rem 1.2rem;
-  border-radius: 999px; min-height: 68px;
+  border-radius: 999px; min-height: 66px; background: #fff;
+  border: 1px solid rgba(255,255,255,.92);
+  box-shadow: 0 18px 42px rgba(61,31,10,.14);
 }
 .st-key-home_search_form [data-testid="stTextInput"],
 .st-key-results_search_form [data-testid="stTextInput"],
@@ -208,26 +233,52 @@ def _set_query(query: str, aceh_only: bool = False, navigate: bool = False) -> N
         st.session_state["nav_page"] = "Jelajah"
 
 
-def _render_styles() -> None:
+@st.cache_data
+def _bg_data_uri() -> str:
+    bg_path = Path(__file__).parent / "static" / "img" / "bg-gradient.jpg"
+    if not bg_path.exists():
+        return ""
+    encoded = base64.b64encode(bg_path.read_bytes()).decode("ascii")
+    return f"data:image/jpeg;base64,{encoded}"
+
+
+def _render_styles(is_clean_home: bool) -> None:
     stylesheet = Path(__file__).parent / "static" / "css" / "style.css"
     css = stylesheet.read_text(encoding="utf-8")
-    st.markdown(f"<style>{CSS_OVERRIDES}\n{css}</style>", unsafe_allow_html=True)
+    bg_uri = _bg_data_uri()
+    if bg_uri:
+        if is_clean_home:
+            bg_css = (
+                '[data-testid="stAppViewContainer"], [data-testid="stMain"] {'
+                "background: radial-gradient(900px 460px at 50% 42%, rgba(255,255,255,.18), transparent 70%), "
+                f'url("{bg_uri}") center / cover no-repeat fixed, #fff9f3;'
+                "}"
+            )
+        else:
+            bg_css = (
+                '[data-testid="stAppViewContainer"], [data-testid="stMain"] {'
+                "background: linear-gradient(180deg, rgba(255,249,243,.62) 0%, rgba(255,249,243,.93) 300px, #fff9f3 560px), "
+                f'url("{bg_uri}") top center / cover no-repeat fixed, #fff9f3;'
+                "}"
+            )
+    else:
+        bg_css = ""
+    st.markdown(f"<style>{CSS_OVERRIDES}\n{css}\n{bg_css}</style>", unsafe_allow_html=True)
 
 
-def _render_header(stats: dict[str, Any]) -> str:
-    st.markdown(
-        """
-        <header class="site-header">
-          <div class="nav shell">
-            <div class="brand"><span class="brand-mark"></span><span>EventDesk</span></div>
-          </div>
-        </header>
-        """,
-        unsafe_allow_html=True,
-    )
-    brand, nav, cta = st.columns([1.05, 2.2, 1.15], vertical_alignment="center")
+def _on_nav_change() -> None:
+    st.session_state.pop("selected_doc_id", None)
+    if st.session_state.get("nav_page") == "Jelajah":
+        st.session_state["active_search"] = False
+
+
+def _render_header() -> str:
+    brand, nav = st.columns([1.2, 2.8], vertical_alignment="center")
     with brand:
-        st.caption(f"{stats['total']} dokumen · {stats['aceh']} Aceh")
+        st.markdown(
+            '<div class="brand" style="padding:.2rem 0;"><span class="brand-mark"></span><span>EventDesk</span></div>',
+            unsafe_allow_html=True,
+        )
     with nav:
         st.radio(
             "Navigasi",
@@ -235,31 +286,30 @@ def _render_header(stats: dict[str, Any]) -> str:
             horizontal=True,
             label_visibility="collapsed",
             key="nav_page",
-            on_change=lambda: st.session_state.pop("selected_doc_id", None),
-        )
-    with cta:
-        st.button(
-            "Agenda Desember",
-            key="nav_december",
-            on_click=_set_query,
-            args=("Desember 2026", False, True),
+            on_change=_on_nav_change,
         )
     return st.session_state.get("nav_page", "Jelajah")
 
 
-def _render_footer(stats: dict[str, Any]) -> None:
+def _render_footer(stats: dict[str, Any], is_clean_home: bool) -> None:
+    if is_clean_home:
+        st.markdown(
+            '<p class="ed-home-foot">EventDesk · Penelusuran Informasi 2026</p>',
+            unsafe_allow_html=True,
+        )
+        return
     st.markdown(
         f"""
         <footer class="ed-footer">
           <div class="ed-footer-grid shell">
             <div><div class="brand brand-small"><span class="brand-mark"></span><span>EventDesk</span></div>
-              <p>Agenda budaya Indonesia, dirapikan dari sumber aslinya. Tanpa ringkasan buatan mesin.</p></div>
+              <p>Agenda budaya Indonesia dari sumber aslinya.</p></div>
             <div><h3>Korpus</h3><p>{stats['total']} dokumen · {stats['aceh']} Aceh</p>
               <p>Sep 2026 – Mar 2027</p></div>
-            <div><h3>Proyek</h3><p>Penelusuran Informasi 2026</p><p>Kelompok 9 · metode &amp; sumber</p></div>
+            <div><h3>Proyek</h3><p>Penelusuran Informasi 2026</p><p>Kelompok 9</p></div>
           </div>
-          <div class="ed-footer-bottom shell"><span>EventDesk bukan situs tiket. Selalu periksa jadwal di sumber asli.</span>
-            <span>Dibangun dengan Streamlit, Sastrawi, dan indeks terbalik.</span></div>
+          <div class="ed-footer-bottom shell"><span>EventDesk bukan situs tiket.</span>
+            <span>Streamlit · Sastrawi · Inverted Index</span></div>
         </footer>
         """,
         unsafe_allow_html=True,
@@ -338,7 +388,7 @@ def _render_result(hit: Any) -> None:
         <span class="dot">·</span><span>{_safe(item.get('source'))}</span></p>
       <p class="result-snippet">{snippet}</p>
       <div class="result-foot"><span class="status-pill status-{_safe(item.get('status'))}">{_safe(item.get('status_label'))}</span>
-        {_source_link(item, source_label)}<span class="result-score">{hit.score:.3f}</span></div>
+        {_source_link(item, source_label)}<span class="result-score">Skor · {hit.score:.3f}</span></div>
     </article>
     """
     card_column, action = st.columns([.86, .14], vertical_alignment="center")
@@ -353,85 +403,57 @@ def _render_result(hit: Any) -> None:
         )
 
 
-def _render_home(search_engine: SearchEngine, stats: dict[str, Any]) -> None:
+def _date_strip_events(documents: list[dict[str, Any]], limit: int = 4) -> list[dict[str, Any]]:
+    candidates = [
+        doc for doc in documents
+        if doc.get("event_start") and doc.get("status") in {"upcoming", "ongoing"}
+    ]
+    if not candidates:
+        candidates = [doc for doc in documents if doc.get("event_start")]
+    candidates.sort(
+        key=lambda doc: (
+            0 if doc.get("is_aceh") else 1,
+            0 if doc.get("status") == "upcoming" else 1,
+            doc.get("event_start") or "9999-12-31",
+        )
+    )
+    return candidates[:limit]
+
+
+def _strip_label(document: dict[str, Any]) -> str:
+    item = _decorate(document)
+    date_part = f"{item.get('day_label')} {item.get('month_label')}".strip()
+    title = str(item.get("title") or "Agenda").strip()
+    short_title = title[:20].rstrip() + ("…" if len(title) > 20 else "")
+    return f"{date_part} · {short_title}"
+
+
+def _render_home(search_engine: SearchEngine) -> None:
     st.markdown(
-        f"""
-        <div class="announcement-shell"><div class="announcement">
-          <span class="announcement-tag">Sorotan</span>
-          <p><strong>Aceh lebih dulu.</strong> {stats['aceh']} agenda budaya terkurasi — dari tari Seudati
-          sampai festival kuliner, lalu panggung nasional.</p><span class="section-link">Telusuri →</span>
-        </div></div>
-        <section class="hero"><div class="hero-orbs"><span class="orb orb-a"></span>
-          <span class="orb orb-b"></span><span class="orb orb-c"></span></div>
-          <div class="hero-inner shell"><p class="eyebrow"><span class="dot"></span>Kurasi budaya &amp; seni Indonesia</p>
-          <h1 class="hero-title">Temukan yang <em>layak</em><br>kamu datangi.</h1>
-          <p class="hero-sub">Festival, pertunjukan, pameran, dan agenda budaya dari Aceh sampai panggung nasional.
-          Dirakit dari sumber aslinya, tanpa ringkasan buatan mesin.</p>
-        </div></section>
-        """,
+        '<div class="ed-home-stage"><h1 class="ed-home-title">EventDesk</h1></div>',
         unsafe_allow_html=True,
     )
     _render_search_form("home_search_form")
-    st.markdown(
-        f'<div class="hero-meta"><span><strong>{stats["total"]}</strong> dokumen</span><span class="dot">·</span>'
-        f'<span><strong>{stats["aceh"]}</strong> di Aceh</span><span class="dot">·</span>'
-        '<span>Sep 2026 – Mar 2027</span></div>',
-        unsafe_allow_html=True,
-    )
-    quick_queries = [
-        ("Festival", "festival", False),
-        ("Musik", "musik", False),
-        ("Tari", "tari tradisional", False),
-        ("Pameran", "pameran seni", False),
-        ("Teater", "teater", False),
-        ("Aceh lebih dulu", "Desember 2026", True),
-    ]
-    quick_columns = st.columns(len(quick_queries))
-    for column, (label, query, aceh_only) in zip(quick_columns, quick_queries):
-        with column:
-            st.button(
-                label,
-                key=f"quick_{label}",
-                on_click=_set_query,
-                args=(query, aceh_only, True),
-            )
 
-    for section in build_sections(search_engine.documents):
-        st.markdown(
-            f'<section class="event-section"><div class="section-head"><div>'
-            f'<h2>{_safe(section["title"])}</h2><p>{_safe(section["subtitle"])}</p>'
-            f'</div></div>',
-            unsafe_allow_html=True,
-        )
-        for document in section["events"]:
-            _render_event_row(document)
-
-    st.markdown(
-        f"""
-        <section class="corpus-band shell"><div class="corpus-copy">
-          <p class="kicker">Di balik layar</p><h2>Korpus yang bisa diperiksa.</h2>
-          <p>{stats['total']} dokumen dari {len(stats['sources'])} sumber, dibersihkan lalu diindeks
-          dengan stemming Sastrawi. Setiap hasil menunjuk ke sumber aslinya.</p>
-        </div><div class="corpus-metrics">
-          <div class="metric"><strong>{stats['total']}</strong><span>dokumen</span></div>
-          <div class="metric"><strong>{stats['aceh']}</strong><span>agenda Aceh</span></div>
-          <div class="metric"><strong>{stats['upcoming']}</strong><span>akan datang</span></div>
-          <div class="metric"><strong>{stats['past']}</strong><span>sudah berlangsung</span></div>
-        </div></section>
-        """,
-        unsafe_allow_html=True,
-    )
+    strip_events = _date_strip_events(search_engine.documents, limit=4)
+    if strip_events:
+        _, center_col, _ = st.columns([0.45, 5.1, 0.45])
+        with center_col:
+            strip_cols = st.columns(len(strip_events))
+            for col, doc in zip(strip_cols, strip_events):
+                with col:
+                    st.button(
+                        _strip_label(doc),
+                        key=f"strip_event_{doc.get('doc_id')}",
+                        help=str(doc.get("title") or ""),
+                        on_click=_open_detail,
+                        args=(doc.get("doc_id"),),
+                    )
 
 
 def _render_search(search_engine: SearchEngine) -> None:
     filters: SearchFilters
     facets = search_engine.facets()
-    st.markdown(
-        '<section class="hero hero-compact"><div class="hero-inner shell">'
-        '<p class="eyebrow"><span class="dot"></span>Pusat pencarian</p>'
-        '<h1 class="hero-title hero-title-small">Cari lagi, lebih <em>spesifik</em>.</h1></div></section>',
-        unsafe_allow_html=True,
-    )
     _render_search_form(
         "results_search_form",
         initial_query=st.session_state.get("active_query", ""),
@@ -700,7 +722,7 @@ def _render_comparison(search_engine: SearchEngine) -> None:
         percent = 100 * len(shared) / len(union) if union else 0
         st.markdown(
             f'<div class="overlap-card"><div class="overlap-numbers"><strong>{len(shared)} / {len(union)}</strong>'
-            f'<span>dokumen sama di 8 teratas ({percent:.1f}%)</span></div>'
+            f'<span>dokumen unik sama di 8 teratas ({percent:.1f}%)</span></div>'
             f'<div class="overlap-bar"><span class="bar-same" style="width:{percent:.1f}%"></span></div>'
             f'<div class="overlap-legend"><span>{len(shared)} sama</span>'
             f'<span>{len(bm25_ids-shared)} hanya BM25</span><span>{len(tfidf_ids-shared)} hanya TF-IDF</span></div></div>',
@@ -834,12 +856,17 @@ def _render_about(search_engine: SearchEngine, stats: dict[str, Any]) -> None:
 
 def main() -> None:
     st.set_page_config(page_title="EventDesk — Agenda budaya Indonesia", page_icon="🎭", layout="wide")
-    _render_styles()
     search_engine = load_engine()
     stats = corpus_stats(search_engine.documents)
-    page = _render_header(stats)
-
+    page = _render_header()
     selected_id = st.session_state.get("selected_doc_id")
+    is_clean_home = (
+        not selected_id
+        and page == "Jelajah"
+        and not st.session_state.get("active_search")
+    )
+    _render_styles(is_clean_home)
+
     if selected_id:
         document = next(
             (item for item in search_engine.documents if item.get("doc_id") == selected_id),
@@ -854,13 +881,13 @@ def main() -> None:
         if st.session_state.get("active_search"):
             _render_search(search_engine)
         else:
-            _render_home(search_engine, stats)
+            _render_home(search_engine)
     elif page == "Perbandingan":
         _render_comparison(search_engine)
     else:
         _render_about(search_engine, stats)
 
-    _render_footer(stats)
+    _render_footer(stats, is_clean_home)
 
 
 if __name__ == "__main__":
