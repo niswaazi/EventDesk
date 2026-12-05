@@ -9,23 +9,14 @@ import json
 import re
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Any, TypedDict
+from typing import Any
 from urllib.parse import urlparse
 
 import streamlit as st
 
-from app import MONTH_LONG, MONTH_SHORT, _as_date, _decorate, corpus_stats
-from config import EVALUATION_PATH, QRELS_PATH, TODAY
+from app import MONTH_LONG, _as_date, _decorate, corpus_stats
+from config import CORPUS_END, CORPUS_START, EVALUATION_PATH, QRELS_PATH, TODAY
 from engine.search import SearchEngine
-
-
-class SearchFilters(TypedDict):
-    algorithm: str
-    category: str | None
-    province: str | None
-    status: str | None
-    aceh_only: bool
-
 
 CATEGORY_DOT: dict[str, tuple[str, str]] = {
     "Musik": ("🟠", "#f57c00"),
@@ -50,22 +41,32 @@ CORPUS_MONTHS: list[tuple[int, int]] = [
     (2027, 2),
     (2027, 3),
 ]
+NAV_TABS = ["Jelajah", "Kalender", "Perbandingan", "Tentang"]
 
 
 CSS_OVERRIDES = """
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
+:root {
+  color-scheme: light !important;
+}
+
 [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu,
-[data-testid="stSidebar"], footer { display: none !important; }
-[data-testid="stHeader"] { background: transparent !important; height: 0 !important; }
+[data-testid="stSidebar"], footer,
+[data-testid="stHeader"], header.stAppHeader {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  pointer-events: none !important;
+}
 
 .block-container {
   max-width: 1080px;
-  padding: 1rem 1.5rem 2.2rem;
+  padding: 1.25rem 1.5rem 2rem;
 }
 .stApp, [data-testid="stAppViewContainer"] {
   font-family: Inter, "Segoe UI", system-ui, sans-serif;
-  color: #1c120d;
+  color: #1c120d !important;
 }
 .stMarkdown p { color: #3d2c22; }
 .stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
@@ -74,7 +75,40 @@ CSS_OVERRIDES = """
   letter-spacing: -.025em;
 }
 
-/* Tombol umum: kontras tinggi, garis tegas, hover bersih */
+/* Paksa seluruh input & selectbox selalu terang walau browser dark mode */
+[data-testid="stTextInput"] input,
+[data-testid="stTextInput"] > div,
+[data-testid="stTextInput"] > div > div,
+[data-baseweb="input"],
+[data-baseweb="base-input"] {
+  background-color: #ffffff !important;
+  color: #1c120d !important;
+  -webkit-text-fill-color: #1c120d !important;
+}
+[data-testid="stTextInput"] input::placeholder {
+  color: #7c6a5e !important;
+  -webkit-text-fill-color: #7c6a5e !important;
+  opacity: 1 !important;
+}
+[data-baseweb="select"] > div {
+  background-color: #ffffff !important;
+  color: #1c120d !important;
+  border: 1.5px solid #e4d4c5 !important;
+  border-radius: 12px !important;
+}
+[data-baseweb="select"] svg {
+  fill: #4a352b !important;
+  color: #4a352b !important;
+}
+[data-testid="stAlert"] {
+  background-color: #fff4ea !important;
+  color: #1c120d !important;
+  border: 1.5px solid #f4cfb0 !important;
+  border-radius: 14px !important;
+}
+[data-testid="stAlert"] p { color: #1c120d !important; }
+
+/* Tombol umum */
 .stButton > button, [data-testid="stFormSubmitButton"] > button {
   min-height: 2.35rem;
   border: 1.5px solid #e2d2c3;
@@ -86,6 +120,9 @@ CSS_OVERRIDES = """
   font-weight: 700;
   transition: border-color .16s ease, background-color .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease;
 }
+.stButton > button p, [data-testid="stFormSubmitButton"] > button p {
+  color: inherit !important;
+}
 .stButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover {
   border-color: #e26700;
   background: #fff4ea;
@@ -94,146 +131,178 @@ CSS_OVERRIDES = """
   box-shadow: 0 4px 12px rgba(28, 18, 13, .08);
 }
 
-/* Navbar */
+/* Navbar tombol pill tanpa radio dot */
 .st-key-brand_home_btn button {
   border: 0 !important;
   background: transparent !important;
-  padding: .2rem 0 !important;
+  padding: .2rem .4rem !important;
   box-shadow: none !important;
   font-size: 1.15rem !important;
   font-weight: 800 !important;
   color: #1c120d !important;
   justify-content: flex-start !important;
+  white-space: nowrap !important;
 }
 .st-key-brand_home_btn button:hover {
   background: transparent !important;
   color: #c2410c !important;
   transform: none !important;
 }
-.st-key-nav_page [role="radiogroup"] {
-  display: flex;
-  justify-content: flex-end;
-  gap: .4rem;
+.stApp [class*="st-key-nav_active_"] button {
+  border: 1.5px solid #1c120d !important;
+  background: #1c120d !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  min-height: 2.2rem !important;
+  font-size: .82rem !important;
+  white-space: nowrap !important;
 }
-.st-key-nav_page [role="radiogroup"] label {
-  padding: .38rem 1rem;
-  border: 1.5px solid #e7d8ca;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #4a352b;
-  font-weight: 600;
-  font-size: .84rem;
-  transition: all .15s ease;
-}
-.st-key-nav_page [role="radiogroup"] label:hover {
-  border-color: #f57c00;
-  color: #c2410c;
-}
-.st-key-nav_page [role="radiogroup"] label:has(input:checked) {
-  border-color: #1c120d;
-  background: #1c120d;
+.stApp [class*="st-key-nav_active_"] button:hover {
+  background: #2f2017 !important;
   color: #ffffff !important;
 }
-.st-key-nav_page [role="radiogroup"] label:has(input:checked) p {
-  color: #ffffff !important;
+.stApp [class*="st-key-nav_idle_"] button {
+  border: 1.5px solid #e7d8ca !important;
+  background: #ffffff !important;
+  color: #3d2c22 !important;
+  border-radius: 999px !important;
+  min-height: 2.2rem !important;
+  font-size: .82rem !important;
+  white-space: nowrap !important;
 }
-.st-key-nav_page [role="radiogroup"] label > div:first-child { display: none; }
+.stApp [class*="st-key-nav_idle_"] button:hover {
+  border-color: #e26700 !important;
+  background: #fff4ea !important;
+  color: #c2410c !important;
+}
 
-/* Search Bar (Beranda, Hasil, Perbandingan) */
+/* Search bar */
 .st-key-home_search_form, .st-key-results_search_form, .st-key-compare_search_form {
-  max-width: 740px;
+  width: 100%;
+  max-width: 780px;
   margin: 0 auto;
 }
 .st-key-home_search_form [data-testid="stForm"],
 .st-key-results_search_form [data-testid="stForm"],
 .st-key-compare_search_form [data-testid="stForm"] {
-  display: flex;
-  align-items: center;
-  gap: .75rem;
-  padding: .48rem .55rem .48rem 1.25rem;
-  border: 2px solid #e4d4c5;
-  border-radius: 999px;
-  min-height: 62px;
-  background: #ffffff;
-  box-shadow: 0 12px 32px rgba(28, 18, 13, .08);
+  padding: .45rem .55rem .45rem 1.2rem !important;
+  border: 1.5px solid #e4d4c5 !important;
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  box-shadow: 0 10px 28px rgba(28, 18, 13, .07) !important;
   transition: border-color .18s ease, box-shadow .18s ease;
 }
 .st-key-home_search_form [data-testid="stForm"]:focus-within,
 .st-key-results_search_form [data-testid="stForm"]:focus-within,
 .st-key-compare_search_form [data-testid="stForm"]:focus-within {
-  border-color: #e26700;
-  box-shadow: 0 14px 36px rgba(226, 103, 0, .14);
-}
-.st-key-home_search_form [data-testid="stTextInput"],
-.st-key-results_search_form [data-testid="stTextInput"],
-.st-key-compare_search_form [data-testid="stTextInput"] {
-  flex: 1;
-  min-width: 0;
+  border-color: #e26700 !important;
+  box-shadow: 0 12px 30px rgba(226, 103, 0, .13) !important;
 }
 .st-key-home_search_form [data-testid="stTextInput"] label,
 .st-key-results_search_form [data-testid="stTextInput"] label,
-.st-key-compare_search_form [data-testid="stTextInput"] label { display: none; }
+.st-key-compare_search_form [data-testid="stTextInput"] label { display: none !important; }
+.st-key-home_search_form [data-testid="stTextInput"] > div,
+.st-key-results_search_form [data-testid="stTextInput"] > div,
+.st-key-compare_search_form [data-testid="stTextInput"] > div,
+.st-key-home_search_form [data-testid="stTextInput"] > div > div,
+.st-key-results_search_form [data-testid="stTextInput"] > div > div,
+.st-key-compare_search_form [data-testid="stTextInput"] > div > div {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: #ffffff !important;
+}
 .st-key-home_search_form [data-testid="stTextInput"] input,
 .st-key-results_search_form [data-testid="stTextInput"] input,
 .st-key-compare_search_form [data-testid="stTextInput"] input {
   border: 0 !important;
   box-shadow: none !important;
-  background: transparent !important;
-  font-size: .98rem;
-  color: #1c120d;
+  background: #ffffff !important;
+  font-size: 1rem !important;
+  color: #1c120d !important;
+  -webkit-text-fill-color: #1c120d !important;
+  padding: .35rem .25rem !important;
 }
-.st-key-home_search_form [data-testid="stFormSubmitButton"] > button,
-.st-key-results_search_form [data-testid="stFormSubmitButton"] > button,
-.st-key-compare_search_form [data-testid="stFormSubmitButton"] > button {
-  border: 0;
-  min-height: 2.85rem;
-  padding-inline: 1.65rem;
-  background: #e26700;
-  color: #ffffff;
-  font-weight: 700;
-  box-shadow: 0 6px 16px rgba(226, 103, 0, .26);
+.st-key-home_search_form [data-testid="stFormSubmitButton"] button,
+.st-key-results_search_form [data-testid="stFormSubmitButton"] button,
+.st-key-compare_search_form [data-testid="stFormSubmitButton"] button {
+  width: 100% !important;
+  border: 0 !important;
+  min-height: 2.75rem !important;
+  border-radius: 999px !important;
+  background-color: #e26700 !important;
+  background: #e26700 !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 16px rgba(226, 103, 0, .25) !important;
 }
-.st-key-home_search_form [data-testid="stFormSubmitButton"] > button:hover,
-.st-key-results_search_form [data-testid="stFormSubmitButton"] > button:hover,
-.st-key-compare_search_form [data-testid="stFormSubmitButton"] > button:hover {
-  background: #c2410c;
-  color: #ffffff;
+.st-key-home_search_form [data-testid="stFormSubmitButton"] button:hover,
+.st-key-results_search_form [data-testid="stFormSubmitButton"] button:hover,
+.st-key-compare_search_form [data-testid="stFormSubmitButton"] button:hover {
+  background-color: #c2410c !important;
+  background: #c2410c !important;
+  color: #ffffff !important;
 }
 
-/* Beranda terpusat & bersih */
+/* Beranda berfokus pada pencarian */
 .ed-home-wrap {
-  padding: clamp(5.5rem, 17vh, 10.5rem) 0 1.4rem;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(3rem, 9vh, 6rem) 0 1.2rem;
   text-align: center;
 }
-.ed-home-logo {
-  display: inline-flex;
-  align-items: center;
-  gap: .55rem;
+.ed-home-kicker {
+  margin: 0 0 .85rem;
+  color: #a64b0b;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.ed-home-title {
+  max-width: 720px;
   margin: 0 auto;
   font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  font-size: clamp(2.8rem, 6vw, 4.3rem);
+  font-size: clamp(2rem, 5vw, 3.35rem);
   font-weight: 800;
-  letter-spacing: -.045em;
-  line-height: 1;
+  letter-spacing: -.04em;
+  line-height: 1.12;
   color: #1c120d;
 }
-.ed-home-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: #e26700;
-  display: inline-block;
-  margin-top: .45rem;
+.ed-home-title span { color: #c4510c; }
+.ed-home-subtitle {
+  max-width: 590px;
+  margin: .85rem auto 0;
+  color: #5d473a;
+  font-size: .98rem;
+  line-height: 1.6;
+}
+.ed-home-search-note {
+  margin: .65rem auto 0;
+  color: #7c6a5e;
+  font-size: .77rem;
+  text-align: center;
+}
+.st-key-home_examples {
+  max-width: 660px;
+  margin: .9rem auto 0;
+}
+.stApp [class*="st-key-home_example_"] button {
+  min-height: 2.15rem !important;
+  border-color: #ead9c8 !important;
+  background: rgba(255, 255, 255, .86) !important;
+  color: #654532 !important;
+  font-size: .76rem !important;
+  font-weight: 600 !important;
+}
+.stApp [class*="st-key-home_example_"] button:hover {
+  border-color: #e26700 !important;
+  background: #fff4ea !important;
+  color: #9a3412 !important;
 }
 
-/* Filter & selectbox */
-[data-testid="stSelectbox"] [role="combobox"] {
-  border: 1.5px solid #e4d4c5;
-  border-radius: 12px;
-  background: #ffffff;
-}
+/* Label filter */
 [data-testid="stSelectbox"] label p, [data-testid="stCheckbox"] label p {
-  color: #4a352b;
+  color: #3d2c22 !important;
   font-size: .8rem;
   font-weight: 600;
 }
@@ -241,7 +310,7 @@ CSS_OVERRIDES = """
 /* Header hasil pencarian rata tengah */
 .ed-results-center {
   text-align: center;
-  margin: 1rem auto 1.25rem;
+  margin: 1.05rem auto 1.25rem;
   max-width: 780px;
 }
 .ed-results-center .ed-kicker {
@@ -294,20 +363,19 @@ CSS_OVERRIDES = """
   transform: translateY(-2px);
 }
 
-/* Thumbnail foto */
+/* Thumbnail foto (16:10 menjaga poster horizontal tidak terpotong di kiri/kanan) */
 .ed-thumb-box {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   border-radius: 12px;
   overflow: hidden;
-  background: linear-gradient(135deg, #fff1e4, #ffe1c7);
+  background: #faf3ec;
   border: 1px solid #efe2d5;
-  position: relative;
 }
 .ed-thumb-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 .ed-thumb-fallback {
@@ -401,54 +469,54 @@ CSS_OVERRIDES = """
 .ed-detail-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: .4rem;
-  margin-bottom: .6rem;
+  gap: .35rem;
+  margin-bottom: .4rem;
 }
 .ed-detail-title {
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+  font-size: clamp(1.25rem, 2.15vw, 1.68rem);
   font-weight: 800;
   line-height: 1.18;
   color: #1c120d;
-  margin: 0 0 .5rem;
+  margin: 0 0 .35rem;
 }
 .ed-detail-meta {
-  font-size: .85rem;
+  font-size: .82rem;
   font-weight: 600;
   color: #5d473a;
-  margin-bottom: .85rem;
+  margin-bottom: .6rem;
 }
 .ed-detail-para {
-  font-size: .92rem;
-  line-height: 1.62;
+  font-size: .88rem;
+  line-height: 1.54;
   color: #2f2017;
-  margin: 0 0 .7rem;
+  margin: 0 0 .5rem;
 }
 .ed-detail-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: .35rem;
-  margin: .6rem 0 1rem;
+  gap: .3rem;
+  margin: .45rem 0 .75rem;
 }
 .ed-detail-tag {
-  padding: .18rem .6rem;
+  padding: .15rem .55rem;
   border-radius: 999px;
   background: #f8f2ec;
   border: 1px solid #e8d9cb;
   color: #5d473a;
-  font-size: .74rem;
+  font-size: .72rem;
   font-weight: 600;
 }
 .ed-cta-primary {
   display: inline-flex;
   align-items: center;
   gap: .45rem;
-  padding: .68rem 1.35rem;
+  padding: .58rem 1.25rem;
   border-radius: 999px;
   background: #e26700;
   color: #ffffff !important;
   font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: .9rem;
+  font-size: .86rem;
   font-weight: 700;
   text-decoration: none !important;
   box-shadow: 0 8px 20px rgba(226, 103, 0, .25);
@@ -460,18 +528,18 @@ CSS_OVERRIDES = """
 }
 .ed-hero-photo {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  max-height: 365px;
-  border-radius: 16px;
+  aspect-ratio: 16 / 10;
+  max-height: 300px;
+  border-radius: 14px;
   overflow: hidden;
   border: 1.5px solid #e8d9cb;
-  background: linear-gradient(135deg, #fff1e4, #ffd8b5);
-  box-shadow: 0 12px 30px rgba(28, 18, 13, .08);
+  background: #faf3ec;
+  box-shadow: 0 10px 26px rgba(28, 18, 13, .08);
 }
 .ed-hero-photo img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -490,16 +558,24 @@ CSS_OVERRIDES = """
 }
 .stApp [class*="st-key-cal_day_"] button {
   width: 100%;
-  min-height: 3.15rem;
-  padding: .25rem .15rem !important;
+  min-height: 2.95rem;
+  padding: .2rem .08rem !important;
   border-radius: 12px !important;
   border: 1.5px solid #eadcd0 !important;
   background: #ffffff !important;
   color: #1c120d !important;
-  font-size: .78rem !important;
+  font-size: .76rem !important;
   font-weight: 700 !important;
-  line-height: 1.25 !important;
+  line-height: 1.18 !important;
   white-space: pre-line !important;
+}
+.stApp [class*="st-key-cal_day_"] button p {
+  white-space: pre-line !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  line-height: 1.18 !important;
+  font-size: .74rem !important;
+  margin: 0 !important;
 }
 .stApp [class*="st-key-cal_day_"] button:hover:not(:disabled) {
   border-color: #e26700 !important;
@@ -549,7 +625,26 @@ CSS_OVERRIDES = """
 
 @media (max-width: 720px) {
   .block-container { padding: .75rem .9rem 1.8rem; }
-  .st-key-nav_page [role="radiogroup"] { justify-content: flex-start; flex-wrap: wrap; }
+  .ed-home-wrap { padding: clamp(2rem, 7vh, 3.5rem) 0 1rem; }
+  .ed-home-title { font-size: clamp(1.8rem, 8vw, 2.55rem); }
+  .ed-home-subtitle { font-size: .9rem; }
+  .st-key-home_search_form [data-testid="stForm"],
+  .st-key-results_search_form [data-testid="stForm"],
+  .st-key-compare_search_form [data-testid="stForm"] {
+    padding: .4rem !important;
+    border-radius: 18px !important;
+  }
+  .st-key-home_search_form [data-testid="stForm"] [data-testid="stHorizontalBlock"],
+  .st-key-results_search_form [data-testid="stForm"] [data-testid="stHorizontalBlock"],
+  .st-key-compare_search_form [data-testid="stForm"] [data-testid="stHorizontalBlock"] {
+    align-items: stretch !important;
+    gap: .3rem !important;
+  }
+  .st-key-home_search_form [data-testid="stFormSubmitButton"] button,
+  .st-key-results_search_form [data-testid="stFormSubmitButton"] button,
+  .st-key-compare_search_form [data-testid="stFormSubmitButton"] button {
+    min-height: 2.5rem !important;
+  }
 }
 """
 
@@ -612,35 +707,51 @@ def _clean_text_noise(text: str) -> str:
     return value
 
 
+def _clean_snippet_highlight(snippet_html: str) -> str:
+    """Bersihkan boilerplate Eventbanget dan hindari highlight di tengah kata."""
+    plain = re.sub(r"</?mark>", "", snippet_html or "")
+    plain = _clean_text_noise(plain)
+    return _safe(plain)
+
+
 def _detail_two_paragraphs(item: dict[str, Any]) -> list[str]:
-    """Ringkas deskripsi/isi menjadi tepat maksimal 2 paragraf agar muat 1 layar."""
+    """Ringkas deskripsi/isi menjadi tepat maksimal 2 paragraf kalimat utuh agar muat 1 layar."""
     raw_body = _clean_text_noise(item.get("body") or "")
     raw_desc = _clean_text_noise(item.get("description") or "")
     source_text = raw_body if len(raw_body) >= len(raw_desc) else raw_desc
     if not source_text:
         return ["Detail kegiatan belum tersedia pada ringkasan korpus. Silakan kunjungi situs resmi event."]
 
-    raw_paras = [p.strip() for p in re.split(r"\n+", source_text) if len(p.strip()) >= 35]
-    if len(raw_paras) >= 2:
-        p1, p2 = raw_paras[0], raw_paras[1]
-    else:
-        sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", source_text) if s.strip()]
-        if len(sentences) <= 2:
-            p1, p2 = " ".join(sentences), ""
-        else:
-            mid = min(3, max(1, len(sentences) // 2))
-            p1 = " ".join(sentences[:mid])
-            p2 = " ".join(sentences[mid : mid + 3])
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", source_text) if len(s.strip()) >= 12]
+    if not sentences:
+        return [source_text[:220]]
 
-    def _clip(paragraph: str, max_chars: int = 260) -> str:
-        if len(paragraph) <= max_chars:
-            return paragraph
-        cut = paragraph[:max_chars].rsplit(" ", 1)[0].rstrip(",;:")
-        return f"{cut}…"
+    def _build_para(start_idx: int, max_chars: int = 195) -> tuple[str, int]:
+        chosen: list[str] = []
+        total = 0
+        idx = start_idx
+        while idx < len(sentences):
+            sent = sentences[idx]
+            if chosen and total + len(sent) + 1 > max_chars:
+                break
+            if not chosen and len(sent) > max_chars:
+                cut = sent[:max_chars].rsplit(" ", 1)[0].rstrip(",;:")
+                chosen.append(f"{cut}.")
+                idx += 1
+                break
+            chosen.append(sent)
+            total += len(sent) + 1
+            idx += 1
+            if len(chosen) >= 2:
+                break
+        return " ".join(chosen), idx
 
-    result = [_clip(p1, 250)]
-    if p2:
-        result.append(_clip(p2, 240))
+    p1, next_idx = _build_para(0, 195)
+    result = [p1]
+    if next_idx < len(sentences):
+        p2, _ = _build_para(next_idx, 190)
+        if p2:
+            result.append(p2)
     return result
 
 
@@ -674,9 +785,10 @@ def _go_home() -> None:
     st.session_state.pop("selected_doc_id", None)
 
 
-def _on_nav_change() -> None:
+def _switch_tab(tab: str) -> None:
+    st.session_state["nav_page"] = tab
     st.session_state.pop("selected_doc_id", None)
-    if st.session_state.get("nav_page") == "Jelajah":
+    if tab == "Jelajah":
         st.session_state["active_search"] = False
 
 
@@ -721,19 +833,21 @@ def _render_styles(is_clean_home: bool) -> None:
 
 
 def _render_header() -> str:
-    brand, nav = st.columns([1.2, 3.0], vertical_alignment="center")
-    with brand:
+    current = st.session_state.get("nav_page", "Jelajah")
+    brand_col, spacer_col, *tab_cols = st.columns([1.85, 0.45, 0.85, 0.9, 1.1, 0.85], vertical_alignment="center")
+    with brand_col:
         st.button("● EventDesk", key="brand_home_btn", on_click=_go_home)
-    with nav:
-        st.radio(
-            "Navigasi",
-            ["Jelajah", "Kalender", "Perbandingan", "Tentang"],
-            horizontal=True,
-            label_visibility="collapsed",
-            key="nav_page",
-            on_change=_on_nav_change,
-        )
-    return st.session_state.get("nav_page", "Jelajah")
+    for col, tab in zip(tab_cols, NAV_TABS):
+        with col:
+            key_prefix = "nav_active_" if current == tab else "nav_idle_"
+            st.button(
+                tab,
+                key=f"{key_prefix}{tab}",
+                use_container_width=True,
+                on_click=_switch_tab,
+                args=(tab,),
+            )
+    return current
 
 
 def _render_footer(stats: dict[str, Any], is_clean_home: bool, is_detail: bool) -> None:
@@ -756,13 +870,16 @@ def _render_search_form(key: str, initial_query: str = "", target: str = "search
     if input_key not in st.session_state:
         st.session_state[input_key] = initial_query
     with st.form(key, clear_on_submit=False):
-        query = st.text_input(
-            "Cari event budaya",
-            placeholder="Cari festival, konser, tari tradisional, kota, atau bulan…",
-            label_visibility="collapsed",
-            key=input_key,
-        )
-        submitted = st.form_submit_button("Cari")
+        q_col, btn_col = st.columns([5.6, 1.15], vertical_alignment="center")
+        with q_col:
+            query = st.text_input(
+                "Cari event budaya",
+                placeholder="Cari festival, konser, tari tradisional, kota, atau bulan…",
+                label_visibility="collapsed",
+                key=input_key,
+            )
+        with btn_col:
+            submitted = st.form_submit_button("Cari", type="primary", use_container_width=True)
     if submitted:
         if target == "compare":
             st.session_state["compare_query"] = query.strip()
@@ -774,11 +891,35 @@ def _render_search_form(key: str, initial_query: str = "", target: str = "search
 def _render_home() -> None:
     st.markdown(
         '<div class="ed-home-wrap">'
-        '<div class="ed-home-logo"><span>EventDesk</span><span class="ed-home-dot"></span></div>'
+        '<p class="ed-home-kicker">Penelusuran agenda budaya Indonesia</p>'
+        '<h1 class="ed-home-title">Temukan event budaya <span>yang kamu cari.</span></h1>'
+        '<p class="ed-home-subtitle">Cari festival, pertunjukan, pameran, dan agenda budaya '
+        'berdasarkan kata kunci, lokasi, kategori, atau waktu.</p>'
         "</div>",
         unsafe_allow_html=True,
     )
     _render_search_form("home_search_form")
+    st.markdown(
+        '<p class="ed-home-search-note">Coba kata kunci berikut</p>',
+        unsafe_allow_html=True,
+    )
+    examples = [
+        "Festival budaya Aceh",
+        "Pameran Desember 2026",
+        "Konser musik Jakarta",
+    ]
+    with st.container(key="home_examples"):
+        example_columns = st.columns(len(examples))
+        for column, query in zip(example_columns, examples):
+            with column:
+                st.button(
+                    query,
+                    key=f"home_example_{query}",
+                    use_container_width=True,
+                    on_click=_set_query,
+                    args=(query,),
+                    kwargs={"sync_results": True},
+                )
 
 
 def _render_result_card(hit: Any, images: dict[str, str]) -> None:
@@ -787,7 +928,7 @@ def _render_result_card(hit: Any, images: dict[str, str]) -> None:
     doc_id = str(item.get("doc_id") or "")
     aceh = '<span class="pill pill-aceh">Aceh</span>' if item.get("is_aceh") else ""
     url = _source_url(item)
-    snippet_clean = _clean_text_noise(hit.snippet or "")
+    snippet_clean = _clean_snippet_highlight(hit.snippet or "")
 
     st.markdown('<div class="ed-result-card-wrap">', unsafe_allow_html=True)
     with st.container(border=True):
@@ -804,6 +945,7 @@ def _render_result_card(hit: Any, images: dict[str, str]) -> None:
                 unsafe_allow_html=True,
             )
         with body_col:
+            score_pill = f'<span class="ed-score-badge">Skor {hit.score:.3f}</span>' if hit.score > 0 else ""
             st.markdown(
                 f'<div class="ed-card-title">{_safe(item.get("title") or "Tanpa judul")} {aceh}</div>'
                 f'<div class="ed-card-meta"><span>{_safe(item.get("date_label"))}</span><span>·</span>'
@@ -813,7 +955,7 @@ def _render_result_card(hit: Any, images: dict[str, str]) -> None:
                 f'<div class="ed-card-snippet">{snippet_clean}</div>'
                 f'<div class="ed-card-foot">'
                 f'<span class="status-pill status-{_safe(item.get("status"))}">{_safe(item.get("status_label"))}</span>'
-                f'<span class="ed-score-badge">Skor {hit.score:.3f}</span></div>',
+                f"{score_pill}</div>",
                 unsafe_allow_html=True,
             )
         with action_col:
@@ -864,7 +1006,8 @@ def _render_search(search_engine: SearchEngine, images: dict[str, str]) -> None:
     with controls[4]:
         aceh_only = st.checkbox("Hanya Aceh", value=st.session_state.get("active_aceh", False), key="results_aceh")
 
-    query = st.session_state.get("active_query", "")
+    query = st.session_state.get("active_query", "").strip()
+    has_manual_filter = any((category != "Semua", province != "Semua", status != "Semua", aceh_only))
     page_size = 10
     page_number = st.session_state.get("results_page", 1)
     response = search_engine.search(
@@ -876,16 +1019,19 @@ def _render_search(search_engine: SearchEngine, images: dict[str, str]) -> None:
         province=None if province == "Semua" else province,
         status=None if status == "Semua" else status,
         aceh_only=aceh_only,
+        date_from=CORPUS_START if not query and not has_manual_filter else None,
+        date_to=CORPUS_END if not query and not has_manual_filter else None,
     )
     total_pages = max(1, (response.total + page_size - 1) // page_size)
     algo_name = "Okapi BM25" if algorithm == "bm25" else "TF-IDF Cosine"
+    heading_text = f"“{_safe(query)}”" if query else (_safe(category) if category != "Semua" else "Semua Agenda Budaya")
     terms_html = "".join(f'<span class="ed-term-chip">{_safe(t)}</span>' for t in response.parsed.terms)
     terms_block = f'<div class="ed-terms-center">{terms_html}</div>' if terms_html else ""
 
     st.markdown(
         f'<div class="ed-results-center">'
         f'<p class="ed-kicker">Hasil Pencarian · {algo_name}</p>'
-        f'<h2>“{_safe(query or category or "Semua Agenda")}”</h2>'
+        f"<h2>{heading_text}</h2>"
         f'<p class="ed-sub"><strong>{response.total}</strong> kegiatan ditemukan dalam {response.elapsed_ms:.1f} ms</p>'
         f"{terms_block}</div>",
         unsafe_allow_html=True,
@@ -935,9 +1081,7 @@ def _events_by_day_for_month(
             continue
         cur = max(start, month_start)
         stop = min(end, month_end)
-        # Batasi multi-bulan agar kalender tetap informatif pada hari mulai & aktifnya
-        span = (stop - cur).days
-        if span > 14:
+        if (stop - cur).days > 14:
             if start >= month_start:
                 by_day.setdefault(start, []).append(doc)
             continue
@@ -957,16 +1101,16 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
     idx = st.session_state["cal_month_idx"]
     year, month = CORPUS_MONTHS[idx]
 
-    top_left, top_mid, top_right = st.columns([1.2, 2.2, 1.1], vertical_alignment="center")
+    top_left, top_mid, top_right = st.columns([1.3, 2.0, 1.1], vertical_alignment="center")
     with top_left:
         c_prev, c_next = st.columns(2)
         with c_prev:
-            if st.button("‹ Bulan lalu", disabled=idx <= 0, key="cal_prev", use_container_width=True):
+            if st.button("‹ Lalu", disabled=idx <= 0, key="cal_prev", use_container_width=True):
                 st.session_state["cal_month_idx"] = idx - 1
                 st.session_state.pop("cal_selected_date", None)
                 st.rerun()
         with c_next:
-            if st.button("Berikutnya ›", disabled=idx >= len(CORPUS_MONTHS) - 1, key="cal_next", use_container_width=True):
+            if st.button("Lanjut ›", disabled=idx >= len(CORPUS_MONTHS) - 1, key="cal_next", use_container_width=True):
                 st.session_state["cal_month_idx"] = idx + 1
                 st.session_state.pop("cal_selected_date", None)
                 st.rerun()
@@ -1013,7 +1157,7 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
                             dot = CATEGORY_DOT.get(str(ev.get("category") or "Budaya"), ("🟤", "#9a3412"))[0]
                             if dot not in seen_dots:
                                 seen_dots.append(dot)
-                        dots_line = "".join(seen_dots[:3]) if seen_dots else "·"
+                        dots_line = "".join(seen_dots[:2]) + ("+" if len(seen_dots) > 2 else "") if seen_dots else "·"
                         label = f"{day_obj.day}\n{dots_line}"
                         prefix = "cal_day_sel_" if day_obj == selected_date else ("cal_day_today_" if day_obj == TODAY else "cal_day_")
                         if st.button(
@@ -1050,17 +1194,17 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
                 doc_id = str(item.get("doc_id") or "")
                 url = _source_url(item)
                 with st.container(border=True):
-                    c_img, c_txt, c_btn = st.columns([1.05, 2.7, 1.0], vertical_alignment="center")
+                    c_img, c_txt, c_btn = st.columns([1.0, 2.35, 1.25], vertical_alignment="center")
                     with c_img:
                         st.markdown(
                             _photo_html(doc_id, str(item.get("title") or ""), str(item.get("category") or ""), str(item.get("date_label") or ""), images),
                             unsafe_allow_html=True,
                         )
                     with c_txt:
-                        aceh_badge = '<span class="pill pill-aceh">Aceh</span>' if item.get("is_aceh") else ""
+                        aceh_badge = ' <span class="pill pill-aceh">Aceh</span>' if item.get("is_aceh") else ""
                         st.markdown(
-                            f'<div style="font-weight:700;font-size:.92rem;color:#1c120d;line-height:1.28;margin-bottom:.2rem;">'
-                            f'{_safe(item.get("title"))} {aceh_badge}</div>'
+                            f'<div style="font-weight:700;font-size:.9rem;color:#1c120d;line-height:1.28;margin-bottom:.2rem;">'
+                            f'{_safe(item.get("title"))}{aceh_badge}</div>'
                             f'<div style="font-size:.76rem;color:#6b5649;">{_safe(_location(item))} · {_safe(item.get("category"))}</div>',
                             unsafe_allow_html=True,
                         )
@@ -1195,9 +1339,7 @@ def _render_comparison(search_engine: SearchEngine) -> None:
                 label,
                 key=f"compare_preset_{label}",
                 use_container_width=True,
-                on_click=lambda v=q_val: st.session_state.update(
-                    compare_query=v, compare_search_form_query=v
-                ),
+                on_click=lambda v=q_val: st.session_state.update(compare_query=v, compare_search_form_query=v),
             )
     with c_cols[3]:
         category = st.selectbox("Kategori", ["Semua", *search_engine.facets()["categories"]], key="compare_category")
