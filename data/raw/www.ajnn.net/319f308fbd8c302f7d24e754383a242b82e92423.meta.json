@@ -1,0 +1,31 @@
+{
+  "url": "https://www.ajnn.net/news/onot-kemara-sebut-kesenian-didong-benteng-terakhir-identitas-gayo/index.html",
+  "final_url": "https://www.ajnn.net/news/onot-kemara-sebut-kesenian-didong-benteng-terakhir-identitas-gayo/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:44:20 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:59:14 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:44:14 GMT",
+    "x-litespeed-cache": "miss",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Ke97qfmQPmfxFZo2MKAd84oDziRNW77yBX3CT%2FILwTOcgfipKf8GU2lzetG9Pcot7jSx6HmOqqH9QdieowCox358YkrX97ghA4p6tt%2BC%2Fv%2BXIIYNMDGxbXT2t%2Bzka1O%2BURd7v%2BhuXGMaAuc%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a6506475493afd2e-SIN",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\319f308fbd8c302f7d24e754383a242b82e92423.html",
+  "fetched_at": "2026-12-05T04:44:22.680367+00:00"
+}

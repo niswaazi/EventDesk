@@ -1,0 +1,16 @@
+{
+  "url": "https://iccn.or.id/sitemap.xml",
+  "final_url": "https://iccn.or.id/sitemap.xml",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:39:56 GMT",
+    "Content-Type": "application/xml",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "cache-control": "public, max-age=0, must-revalidate"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\iccn.or.id\\3600213f2d98a5d85949674e5f40da945d89a82e.xml",
+  "fetched_at": "2026-12-05T04:39:59.178033+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/ada-apa-saja-di-pka-8-ini-penjelasannya.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/ada-apa-saja-di-pka-8-ini-penjelasannya.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:48:34 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "2017",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Mon, 26 Oct 2026 06:03:11 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\4b8db2d6b218c2339888582b2a4211dea2e795a5.json",
+  "fetched_at": "2026-12-05T04:48:36.454937+00:00"
+}

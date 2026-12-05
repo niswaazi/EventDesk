@@ -1,0 +1,28 @@
+{
+  "url": "https://eventbanget.com/sitemap.xml",
+  "final_url": "https://www.eventbanget.com/sitemap.xml",
+  "status_code": 200,
+  "headers": {
+    "Age": "0",
+    "Cache-Control": "public, max-age=0, must-revalidate",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'none'",
+    "Content-Type": "application/xml",
+    "Date": "Sat, 05 Dec 2026 04:39:33 GMT",
+    "Permissions-Policy": "camera=(), microphone=()",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "Vercel",
+    "Set-Cookie": "__Host-authjs.csrf-token=1c3350f62114f2376623f1eda15ae43526b00f3fcce917c24aaeeff3147eeea9%7C007b0e1e9711e57b28ac1120b044dce6fbbb9e4c8448726151ca34dd645fc868; Path=/; HttpOnly; Secure; SameSite=Lax, __Secure-authjs.callback-url=https%3A%2F%2Feventbanget.com; Path=/; HttpOnly; Secure; SameSite=Lax",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+    "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "X-Matched-Path": "/sitemap.xml",
+    "X-Vercel-Cache": "MISS",
+    "X-Vercel-Id": "sin1::hnd1::2bm8b-1796445573231-c8cd839599cc",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\eventbanget.com\\ba625288ea34c36b623e110fa9233571160ddd71.xml",
+  "fetched_at": "2026-12-05T04:39:35.561947+00:00"
+}

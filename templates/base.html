@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EventDesk — Agenda budaya Indonesia{% endblock %}</title>
+  <meta name="description" content="EventDesk merangkum festival, pertunjukan, pameran, dan agenda budaya Indonesia dari sumber aslinya. Aceh lebih dulu, lalu panggung nasional.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% block bodyclass %}{% endblock %}">
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+
+  <header class="site-header">
+    <div class="nav shell">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="EventDesk, ke halaman utama">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>EventDesk</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' and not request.args.get('q') %}class="is-active"{% endif %}>Jelajah</a>
+        <a href="{{ url_for('compare') }}" {% if request.endpoint == 'compare' %}class="is-active"{% endif %}>Perbandingan</a>
+        <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="is-active"{% endif %}>Tentang</a>
+      </nav>
+
+      <a class="nav-cta" href="{{ url_for('index', q='Desember 2026') }}">Agenda Desember</a>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-small" href="{{ url_for('index') }}">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>EventDesk</span>
+        </a>
+        <p>Agenda budaya Indonesia, dirapikan dari sumber aslinya. Tanpa ringkasan buatan mesin.</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Korpus</h3>
+        <p>{{ stats.total }} dokumen · {{ stats.aceh }} Aceh</p>
+        <p>Sep 2026 – Mar 2027</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Proyek</h3>
+        <p>Penelusuran Informasi 2026</p>
+        <p>Kelompok 9 · <a href="{{ url_for('about') }}">metode &amp; sumber</a></p>
+      </div>
+    </div>
+    <div class="shell footer-bottom">
+      <span>EventDesk bukan situs tiket. Selalu periksa jadwal di sumber asli.</span>
+      <span>Dibangun dengan Flask, Sastrawi, dan indeks terbalik.</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</body>
+</html>

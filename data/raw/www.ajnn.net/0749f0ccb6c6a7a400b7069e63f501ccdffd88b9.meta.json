@@ -1,0 +1,31 @@
+{
+  "url": "https://www.ajnn.net/news/pesona-lumba-lumba-liar-jadi-magnet-wisata-bahari-sabang/index.html",
+  "final_url": "https://www.ajnn.net/news/pesona-lumba-lumba-liar-jadi-magnet-wisata-bahari-sabang/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:42:35 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:53:42 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:38:42 GMT",
+    "x-litespeed-cache": "hit",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=1u%2BuHL9Sii4aAXwPKGh%2BEA2oe52d9Y3RrLlY5jN4WEgSgBm%2Fu%2FcBjhsV5vq2L5MXdnON2CopgaITsX2dCuZLRjRMB1VvreYmxBIIWlfAoBVwMRGoZm8gSwd7BYOrbyREGf6sur0la6M6u8I%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a65062913c84fd2e-SIN",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\0749f0ccb6c6a7a400b7069e63f501ccdffd88b9.html",
+  "fetched_at": "2026-12-05T04:42:37.195171+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/aceh-ramadhan-festival-2026-kembali-masuk-ken-usung-tema-the-truly-spiritual-journey-in-serambi-mekkah.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/aceh-ramadhan-festival-2026-kembali-masuk-ken-usung-tema-the-truly-spiritual-journey-in-serambi-mekkah.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:55:34 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Mon, 26 Oct 2026 06:03:07 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\f94db65bc48493eaee9a47fa9b75813622a4e4f0.json",
+  "fetched_at": "2026-12-05T04:55:36.976858+00:00"
+}

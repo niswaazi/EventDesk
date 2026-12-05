@@ -1,0 +1,30 @@
+{
+  "url": "https://aceh.tribunnews.com/nanggroe/1057823/pemkab-gelar-mqk-berhadiah-rp103-juta-di-pidie-ini-cabang-diperlombakan",
+  "final_url": "https://aceh.tribunnews.com/nanggroe/1057823/pemkab-gelar-mqk-berhadiah-rp103-juta-di-pidie-ini-cabang-diperlombakan",
+  "status_code": 200,
+  "headers": {
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Date": "Sat, 05 Dec 2026 04:48:11 GMT",
+    "Permissions-Policy": "geolocation=();notifications=();push=();sync-xhr=();fullscreen=(self);",
+    "Content-Encoding": "gzip",
+    "Server": "TribunOS",
+    "Cache-Control": "no-cache",
+    "Pragma": "public",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "X-XSS-Protection": "1; mode=block",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "frame-ancestors 'self' *.tstatic.net fonts.google.com *.tribunjualbeli.com *.tribunnews.com *.bolasport.com *.grid.id *.gridoto.com *.motorplus-online.com *.kompas.com *.kompasgramedia.com www.kompasiana.com www.kontan.co.id *.ampproject.org *.dailymotion.com *.youtube.com *.ytimg.com *.tawk.io;",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Vary": "Accept-Encoding",
+    "X-Cache": "Miss from cloudfront",
+    "Via": "1.1 d1ad62da66d3a9608fe072416003782a.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "CGK61-P1",
+    "X-Amz-Cf-Id": "6izxZVaP-hQHFP86O__k3ZEMsZeYl8ahaIrrDtNJIp54-AR8lGT2RQ==",
+    "X-Frame-Options": "SAMEORIGIN"
+  },
+  "encoding": "UTF-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\aceh.tribunnews.com\\977c7b10d1732474e2a2f74b62181e64a0909320.html",
+  "fetched_at": "2026-12-05T04:48:13.208707+00:00"
+}

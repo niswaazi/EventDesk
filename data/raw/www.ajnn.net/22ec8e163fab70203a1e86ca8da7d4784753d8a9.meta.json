@@ -1,0 +1,32 @@
+{
+  "url": "https://www.ajnn.net/news/kemenpar-umumkan-desa-wisata-dan-pelaku-industri-terbaik-2026/index.html",
+  "final_url": "https://www.ajnn.net/news/kemenpar-umumkan-desa-wisata-dan-pelaku-industri-terbaik-2026/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:42:30 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Set-Cookie": "PHPSESSID=k6hfd2kl8tbueimppeoejjlala; path=/; secure",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:57:26 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:42:26 GMT",
+    "x-litespeed-cache": "miss",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=G2GwPI7dNhDYGYuAg9S5mk7STcIl2Pkoq0b8iPUqlG8HyGYsyXdc%2F28LY%2BM6X5IUEHuxmvylZkzc%2BP7gpFjPf%2BiOkiZUH1n0SwLIFpgKNaOUUi%2BXxqUpWEVpEEHXQDDCwhFLPPgtsje%2FbQI%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "alt-svc": "h3=\":443\"; ma=86400",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a6506258892a5f81-SIN"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\22ec8e163fab70203a1e86ca8da7d4784753d8a9.html",
+  "fetched_at": "2026-12-05T04:42:33.011492+00:00"
+}

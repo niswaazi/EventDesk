@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/42npes5q4xjsbkb9wvxmozus39dmsboqrs77rb6mpjyf4ayw4ekczg4wek2hgeuygrpxtwf8mkfxuieikti3i8pupwz9mux.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/42npes5q4xjsbkb9wvxmozus39dmsboqrs77rb6mpjyf4ayw4ekczg4wek2hgeuygrpxtwf8mkfxuieikti3i8pupwz9mux.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:55:21 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Thu, 19 Nov 2026 06:22:24 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\529ef60917676041a5481555beffdae4bab3b0bd.json",
+  "fetched_at": "2026-12-05T04:55:23.930647+00:00"
+}

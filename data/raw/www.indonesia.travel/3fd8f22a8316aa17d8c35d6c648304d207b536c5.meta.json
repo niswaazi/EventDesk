@@ -1,0 +1,29 @@
+{
+  "url": "https://www.indonesia.travel/id/id/events/event-detail/indonesia-culture-festival-2026/",
+  "final_url": "https://www.indonesia.travel/id/id/events/event-detail/indonesia-culture-festival-2026",
+  "status_code": 200,
+  "headers": {
+    "Server": "Byte-nginx",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Content-Encoding": "gzip",
+    "Date": "Sat, 05 Dec 2026 04:49:03 GMT",
+    "Vary": "Accept-Encoding",
+    "Via": "1.1 google,cache13.oversea-SG-SIN16,cache07.oversea-ID-JKT16",
+    "X-Bdcdn-Cache-Status": "TCP_MISS,TCP_MISS",
+    "X-Request-Id": "44d8a95dca8e0f2abac88c6755140405",
+    "X-Request-Ip": "110.136.39.59",
+    "X-Response-Cache": "miss",
+    "X-Response-Cinfo": "110.136.39.59",
+    "X-Tt-Trace-Tag": "id=5",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-XSS-Protection": "1; mode=block",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src * data:; script-src https: 'unsafe-inline' 'unsafe-eval'; style-src https: 'unsafe-inline';"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.indonesia.travel\\3fd8f22a8316aa17d8c35d6c648304d207b536c5.html",
+  "fetched_at": "2026-12-05T04:49:05.938821+00:00"
+}

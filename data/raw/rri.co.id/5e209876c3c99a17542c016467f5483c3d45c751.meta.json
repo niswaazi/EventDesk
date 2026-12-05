@@ -1,0 +1,31 @@
+{
+  "url": "https://rri.co.id/regional/2935486/dukung-pertumbuhan-ekonomi-kreatif-jabar-pertemukan-pengusaha-dengan-investor",
+  "final_url": "https://rri.co.id/regional/2935486/dukung-pertumbuhan-ekonomi-kreatif-jabar-pertemukan-pengusaha-dengan-investor",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:44:36 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-xss-protection": "1; mode=block",
+    "Vary": "Accept-Encoding, Origin",
+    "Cache-Control": "no-cache, private",
+    "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IjNTK0tYKy9CR1E0NXdJOEx5aGM3WHc9PSIsInZhbHVlIjoiTERSNU1ydUtNSzNTZUgzbGs2Qnl1ZVdpbGh1bkVEY3F3TWptbmkyZmlzYnpBOExMWHp4bUNlYTVnK3dXZkwxZnllcVRlcGdLR0VQQW5JSjVZMjhPbU5aMXR5UnpPZVBHTjZhVHJXNzVQNHpzdW44REsrSTQwelFtS0xhU0ZQK0giLCJtYWMiOiJmNGJmYTAzYjAxNzQ4MGI0NWYxMWM3N2ZmMTYzMTU2YjE1MTc4OTY4MTM4ZDE1YTljNTZiOGI3YWIxNjYyNzE3IiwidGFnIjoiIn0%3D; expires=Sat, 05 Dec 2026 06:44:36 GMT; Max-Age=7200; path=/; domain=rri.co.id; secure; samesite=lax, frontend-session=eyJpdiI6ImFYWnIyb09GN3BYVU1xNm9jNFVYSUE9PSIsInZhbHVlIjoiM0JwQ1Fwa2JkNWV1S2EydHRaUTUwV3JPVk5hT1FUZlZPbzIzekpNODlabTgwS1d2TEVERm5ZVWJ1VlNscHg4ZVRsVW1hclo1M1VURFlCK3VjSzJkVkRwekNtZmlHVVlUTnVJMS9sQkVOTnovV1BDZHhURjMraGpsU3BOUHdrWGMiLCJtYWMiOiIxZGZmNDllNDQ3ZDA5ZDI4YjE5MWFiODZkMWMyYjkxODVkMDk0YjA2OTUyNmNhODJkZDU1NDFkZWY4Y2UzZTI1IiwidGFnIjoiIn0%3D; expires=Sat, 05 Dec 2026 06:44:36 GMT; Max-Age=7200; path=/; domain=rri.co.id; secure; httponly; samesite=lax",
+    "Access-Control-Allow-Credentials": "true",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Requested-With",
+    "X-Cache": "MISS",
+    "x-frame-options": "SAMEORIGIN",
+    "Server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=6,cfOrigin;dur=330",
+    "expect-ct": "max-age=86400, enforce",
+    "referrer-policy": "same-origin",
+    "x-content-type-options": "nosniff",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a6506587f92479f9-SIN"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\rri.co.id\\5e209876c3c99a17542c016467f5483c3d45c751.html",
+  "fetched_at": "2026-12-05T04:44:38.949043+00:00"
+}

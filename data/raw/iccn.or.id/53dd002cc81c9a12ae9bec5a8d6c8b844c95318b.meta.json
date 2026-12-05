@@ -1,0 +1,19 @@
+{
+  "url": "https://iccn.or.id/events/bengkulu-menyapa-58-tahun-provinsi-bengkulu-261118034038",
+  "final_url": "https://iccn.or.id/events/bengkulu-menyapa-58-tahun-provinsi-bengkulu-261118034038",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:40:00 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+    "Link": "</_next/static/media/83afe278b6a6bb3c-s.p.2bn3s6zvc0dyp.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/media/8800dfc60902df36-s.p.2sla2yow9-9p_.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </logos/iccn_logo_white.svg>; rel=preload; as=\"image\", </pse.png>; rel=preload; as=\"image\", </_next/static/chunks/2-n58_1cqzkua.css>; rel=preload; as=\"style\", </_next/static/chunks/0ietn2t-i717n.css>; rel=preload; as=\"style\"",
+    "X-Powered-By": "Next.js",
+    "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "Content-Encoding": "gzip"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\iccn.or.id\\53dd002cc81c9a12ae9bec5a8d6c8b844c95318b.html",
+  "fetched_at": "2026-12-05T04:40:02.769821+00:00"
+}

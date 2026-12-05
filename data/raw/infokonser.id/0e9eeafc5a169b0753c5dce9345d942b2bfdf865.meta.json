@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/homecoming-an-orchestral-collaboration",
+  "final_url": "https://infokonser.id/konser/homecoming-an-orchestral-collaboration",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:50:21 GMT",
+    "Link": "<https://infokonser.id/konser/homecoming-an-orchestral-collaboration>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=70.5;desc=\"upstream\", render;dur=3.9, app;dur=62.0",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "MISS",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\0e9eeafc5a169b0753c5dce9345d942b2bfdf865.html",
+  "fetched_at": "2026-12-05T04:50:23.528361+00:00"
+}

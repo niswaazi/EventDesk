@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/agenda/ini-jadwal-tayang-18-film-karya-sineas-aceh-catat-tanggalnya.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/agenda/ini-jadwal-tayang-18-film-karya-sineas-aceh-catat-tanggalnya.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:54:09 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Mon, 26 Oct 2026 06:03:13 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\b229c5b80bb0360401e14e0a0b141b5afd34c0e1.json",
+  "fetched_at": "2026-12-05T04:54:11.906628+00:00"
+}

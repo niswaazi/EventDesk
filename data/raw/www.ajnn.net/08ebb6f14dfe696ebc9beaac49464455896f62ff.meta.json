@@ -1,0 +1,31 @@
+{
+  "url": "https://www.ajnn.net/news/teduh-ramadan-di-balik-jeruji-blangpidie/index.html",
+  "final_url": "https://www.ajnn.net/news/teduh-ramadan-di-balik-jeruji-blangpidie/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:44:31 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:59:29 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:44:29 GMT",
+    "x-litespeed-cache": "miss",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=KSj5fTbas0KzLl2hdAwyhk%2FLva6tLzFU54D5AQni7zF6zFoVYfBuz3%2BYzKTxd4YMPiSxQjDj9gyrDBA4SYvcJVtBukybvhk1Mw%2B83lMHK6WTLr9Gru4zjgoBBIvSO5nnk9EOR2Zt4fOmeeE%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a650650069cc5f81-SIN",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\08ebb6f14dfe696ebc9beaac49464455896f62ff.html",
+  "fetched_at": "2026-12-05T04:44:33.599689+00:00"
+}

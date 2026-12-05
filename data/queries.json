@@ -1,0 +1,14 @@
+{
+  "queries": [
+    {"qid": 1, "query": "event yang banyak agenda musik nya"},
+    {"qid": 2, "query": "festival tari tradisional aceh"},
+    {"qid": 3, "query": "pameran seni desember 2026"},
+    {"qid": 4, "query": "konser januari 2027"},
+    {"qid": 5, "query": "agenda budaya banda aceh"},
+    {"qid": 6, "query": "kuliner khas aceh"},
+    {"qid": 7, "query": "pertunjukan teater dan wayang"},
+    {"qid": 8, "query": "film pendek festival"},
+    {"qid": 9, "query": "workshop seni untuk pemula"},
+    {"qid": 10, "query": "konser musik tahun baru 2027"}
+  ]
+}

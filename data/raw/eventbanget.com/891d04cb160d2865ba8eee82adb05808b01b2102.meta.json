@@ -1,0 +1,28 @@
+{
+  "url": "https://eventbanget.com/events/bts-arirang-world-tour-2026-in-jakarta-jakarta-cmvcsngb",
+  "final_url": "https://www.eventbanget.com/events/bts-arirang-world-tour-2026-in-jakarta-jakarta-cmvcsngb",
+  "status_code": 200,
+  "headers": {
+    "Age": "0",
+    "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'none'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:39:42 GMT",
+    "Link": "</_next/static/media/636a5ac981f94f8b-s.p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/css/d862dfddf6fb961e.css?dpl=dpl_2oDqwKvRumW3MaJQbzff7rHHqJi6>; rel=preload; as=\"style\", </_next/static/css/1b55b97a879628d0.css?dpl=dpl_2oDqwKvRumW3MaJQbzff7rHHqJi6>; rel=preload; as=\"style\"",
+    "Permissions-Policy": "camera=(), microphone=()",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "Vercel",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+    "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "X-Matched-Path": "/events/[slug]",
+    "X-Vercel-Cache": "MISS",
+    "X-Vercel-Id": "sin1::hnd1::2dj5d-1796445581961-dd34d9375c27",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\eventbanget.com\\891d04cb160d2865ba8eee82adb05808b01b2102.html",
+  "fetched_at": "2026-12-05T04:39:44.332315+00:00"
+}

@@ -1,0 +1,29 @@
+{
+  "url": "https://www.indonesia.travel/id/id/events/event-detail/grebeg-sudiro-2026/",
+  "final_url": "https://www.indonesia.travel/id/id/events/event-detail/grebeg-sudiro-2026",
+  "status_code": 200,
+  "headers": {
+    "Server": "Byte-nginx",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Content-Encoding": "gzip",
+    "Date": "Sat, 05 Dec 2026 04:49:32 GMT",
+    "Vary": "Accept-Encoding",
+    "Via": "1.1 google,cache14.oversea-SG-SIN16,cache14.oversea-ID-JKT16",
+    "X-Bdcdn-Cache-Status": "TCP_MISS,TCP_MISS",
+    "X-Request-Id": "f695a1f988eff7dd8bdcb05e3dce29ae",
+    "X-Request-Ip": "110.136.39.59",
+    "X-Response-Cache": "miss",
+    "X-Response-Cinfo": "110.136.39.59",
+    "X-Tt-Trace-Tag": "id=5",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-XSS-Protection": "1; mode=block",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src * data:; script-src https: 'unsafe-inline' 'unsafe-eval'; style-src https: 'unsafe-inline';"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.indonesia.travel\\8b49230112c41ad63b53b1b29a72a3092693da3a.html",
+  "fetched_at": "2026-12-05T04:49:34.408512+00:00"
+}

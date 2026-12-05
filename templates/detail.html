@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% from "_macros.html" import event_row, category_class with context %}
+
+{% block title %}{{ document.title }} — EventDesk{% endblock %}
+{% block bodyclass %}page-detail{% endblock %}
+
+{% block content %}
+<article class="detail-shell shell">
+  <a class="back-link" href="{{ url_for('index') }}">← Kembali ke jelajah</a>
+
+  <header class="detail-head">
+    <div class="detail-badges">
+      <span class="cat-pill {{ category_class(document.category) }}">{{ document.category }}</span>
+      {% if document.is_aceh %}<span class="pill pill-aceh">Aceh</span>{% endif %}
+      <span class="status-pill status-{{ document.status }}">{{ document.status_label }}</span>
+    </div>
+
+    <h1>{{ document.title }}</h1>
+
+    <p class="detail-meta">
+      <span>{{ document.date_label }}</span>
+      <span class="dot">·</span>
+      <span>{{ document.city or document.province or document.country or 'Lokasi menyusul' }}</span>
+      <span class="dot">·</span>
+      <span>{{ document.source }}</span>
+    </p>
+  </header>
+
+  <div class="detail-rule" aria-hidden="true"></div>
+
+  <div class="detail-body">
+    {% if lead %}
+      <p class="detail-lead">{{ lead }}</p>
+    {% endif %}
+
+    {% for paragraph in paragraphs %}
+      <p>{{ paragraph }}</p>
+    {% endfor %}
+
+    {% if not paragraphs and not lead %}
+      <p class="detail-empty">Dokumen ini tidak menyertakan uraian panjang. Silakan buka sumber aslinya untuk detail acara.</p>
+    {% endif %}
+  </div>
+
+  {% if document.tags %}
+    <div class="detail-tags">
+      {% for tag in document.tags %}
+        <span class="tag">{{ tag }}</span>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if document.status == 'past' %}
+    <div class="past-note">
+      <span class="past-note-mark" aria-hidden="true">✓</span>
+      <div>
+        <strong>Acara ini sudah berlangsung.</strong>
+        <p>Halaman ini dipertahankan sebagai arsip. Liputan dan detail aslinya tetap bisa dibuka di sumber.</p>
+      </div>
+    </div>
+  {% endif %}
+
+  <aside class="source-card">
+    <div class="source-card-main">
+      <p class="kicker">Sumber asli</p>
+      <h2>{{ document.source }}</h2>
+      <p class="source-url">{{ document.url }}</p>
+      <p class="source-note">
+        Teks di halaman ini berasal dari dokumen yang di-crawl pada
+        {{ document.crawled_at|string|truncate(10, true, '') }}. EventDesk tidak menambahkan ringkasan.
+      </p>
+    </div>
+    <div class="source-card-actions">
+      <a class="button-orange" href="{{ document.url }}" target="_blank" rel="noopener">Buka sumber ↗</a>
+      {% if document.status == 'past' %}
+        <span class="source-hint">Baca liputan lengkap</span>
+      {% endif %}
+    </div>
+  </aside>
+</article>
+
+{% if related %}
+  <section class="related-shell shell">
+    <div class="section-head">
+      <div>
+        <h2>Agenda lain yang mirip</h2>
+        <p>Kategori atau kota yang sama.</p>
+      </div>
+      <a class="section-link" href="{{ url_for('index', kategori=document.category) }}">Lihat kategori <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="event-list">
+      {% for item in related %}
+        {{ event_row(item) }}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/a-night-with-michelle-purnomo",
+  "final_url": "https://infokonser.id/konser/a-night-with-michelle-purnomo",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:49:53 GMT",
+    "Link": "<https://infokonser.id/konser/a-night-with-michelle-purnomo>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=56.0;desc=\"upstream\", render;dur=3.3, app;dur=50.0",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "STALE",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\33ccd448f2b015164cac014364315ae861c4764f.html",
+  "fetched_at": "2026-12-05T04:49:55.790689+00:00"
+}

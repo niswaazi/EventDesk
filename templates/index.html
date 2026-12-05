@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% from "_macros.html" import event_row, result_item, search_form, category_class with context %}
+
+{% block title %}{% if processing %}{{ query or category or 'Jelajah' }} — EventDesk{% else %}EventDesk — Agenda budaya Indonesia{% endif %}{% endblock %}
+{% block bodyclass %}page-home{% endblock %}
+
+{% block content %}
+{% if not processing %}
+  <div class="announcement-shell">
+    <div class="announcement">
+      <span class="announcement-tag">Sorotan</span>
+      <p>
+        <strong>Aceh lebih dulu.</strong>
+        {{ stats.aceh }} agenda budaya terkurasi — dari tari Seudati sampai festival kuliner, lalu panggung nasional.
+      </p>
+      <a href="{{ url_for('index', q='Desember 2026', aceh='1') }}">Telusuri <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+{% endif %}
+
+<section class="hero {% if processing %}hero-compact{% endif %}">
+  <div class="hero-orbs" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+  </div>
+
+  <div class="hero-inner shell">
+    {% if processing %}
+      <p class="eyebrow"><span class="dot"></span> Pusat pencarian</p>
+      <h1 class="hero-title hero-title-small">Cari lagi, lebih <em>spesifik</em>.</h1>
+    {% else %}
+      <p class="eyebrow"><span class="dot"></span> Kurasi budaya &amp; seni Indonesia</p>
+      <h1 class="hero-title">Temukan yang <em>layak</em><br>kamu datangi.</h1>
+      <p class="hero-sub">
+        Festival, pertunjukan, pameran, dan agenda budaya dari Aceh sampai panggung nasional.
+        Dirakit dari sumber aslinya, tanpa ringkasan buatan mesin.
+      </p>
+    {% endif %}
+
+    {{ search_form(query, algorithm, category, aceh_only) }}
+
+    <div class="hero-meta">
+      <span><strong>{{ stats.total }}</strong> dokumen</span>
+      <span class="dot">·</span>
+      <span><strong>{{ stats.aceh }}</strong> di Aceh</span>
+      <span class="dot">·</span>
+      <span>Sep 2026 – Mar 2027</span>
+    </div>
+
+    <div class="quick-links" aria-label="Pencarian cepat">
+      <a href="{{ url_for('index', q='festival', algo=algorithm) }}">Festival</a>
+      <a href="{{ url_for('index', q='musik', algo=algorithm) }}">Musik</a>
+      <a href="{{ url_for('index', q='tari tradisional', algo=algorithm) }}">Tari</a>
+      <a href="{{ url_for('index', q='pameran seni', algo=algorithm) }}">Pameran</a>
+      <a href="{{ url_for('index', q='teater', algo=algorithm) }}">Teater</a>
+      <a class="quick-aceh" href="{{ url_for('index', q='Desember 2026', aceh='1', algo=algorithm) }}">Aceh lebih dulu</a>
+    </div>
+  </div>
+</section>
+
+{% if processing %}
+  <section class="results-shell shell">
+    <div class="results-head">
+      <div class="results-heading">
+        <p class="kicker">Hasil pencarian</p>
+        <h2>
+          {% if query %}“{{ query }}”
+          {% elif category %}{{ category }}
+          {% elif aceh_only %}Agenda Aceh
+          {% elif status %}{{ status_label.get(status, status) }}
+          {% else %}Jelajah{% endif %}
+        </h2>
+        <p class="results-sub">
+          <strong>{{ total }}</strong> kegiatan
+          {% if parsed and parsed.date_from %}
+            <span class="dot">·</span> {{ parsed.date_from|tanggal }}{% if parsed.date_to and parsed.date_to != parsed.date_from %} – {{ parsed.date_to|tanggal }}{% endif %}
+          {% endif %}
+          <span class="dot">·</span> {{ elapsed_ms }} ms
+          <span class="dot">·</span> {{ algo_label.get(algorithm, algorithm) }}
+        </p>
+        {% if parsed and parsed.terms %}
+          <p class="parsed-terms">
+            Istilah teranalisis:
+            {% for term in parsed.terms %}<span>{{ term }}</span>{% if not loop.last %}, {% endif %}{% endfor %}
+          </p>
+        {% endif %}
+      </div>
+
+      <div class="algo-switch" role="group" aria-label="Pilih algoritma">
+        <a href="{{ url_for('index', q=query or None, algo='bm25', kategori=category, status=status, provinsi=province, aceh='1' if aceh_only else None) }}"
+           class="{{ 'is-on' if algorithm == 'bm25' }}">BM25</a>
+        <a href="{{ url_for('index', q=query or None, algo='tfidf', kategori=category, status=status, provinsi=province, aceh='1' if aceh_only else None) }}"
+           class="{{ 'is-on' if algorithm == 'tfidf' }}">TF-IDF</a>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <div class="filter-chips" aria-label="Filter kategori">
+        <a class="chip {{ 'is-on' if not category }}"
+           href="{{ url_for('index', q=query or None, algo=algorithm, status=status, aceh='1' if aceh_only else None) }}">Semua</a>
+        {% for item in facets.categories %}
+          <a class="chip {{ 'is-on' if category == item }}"
+             href="{{ url_for('index', q=query or None, algo=algorithm, kategori=item, status=status, aceh='1' if aceh_only else None) }}">{{ item }}</a>
+        {% endfor %}
+      </div>
+
+      <a class="chip chip-aceh {{ 'is-on' if aceh_only }}"
+         href="{{ url_for('index', q=query or None, algo=algorithm, kategori=category, status=status, aceh=None if aceh_only else '1') }}">
+        <span class="aceh-mark" aria-hidden="true"></span> Hanya Aceh
+      </a>
+    </div>
+
+    {% if hits %}
+      <ol class="result-list">
+        {% for hit in hits %}
+          {{ result_item(hit, algorithm) }}
+        {% endfor %}
+      </ol>
+
+      {% if total_pages > 1 %}
+        <nav class="pagination" aria-label="Halaman hasil">
+          {% if page_number > 1 %}
+            <a class="page-link" href="{{ url_for('index', q=query or None, algo=algorithm, kategori=category, status=status, provinsi=province, aceh='1' if aceh_only else None, halaman=page_number-1) }}">← Sebelumnya</a>
+          {% else %}
+            <span class="page-link is-disabled">← Sebelumnya</span>
+          {% endif %}
+          <span class="page-count">Halaman {{ page_number }} dari {{ total_pages }}</span>
+          {% if page_number < total_pages %}
+            <a class="page-link" href="{{ url_for('index', q=query or None, algo=algorithm, kategori=category, status=status, provinsi=province, aceh='1' if aceh_only else None, halaman=page_number+1) }}">Berikutnya →</a>
+          {% else %}
+            <span class="page-link is-disabled">Berikutnya →</span>
+          {% endif %}
+        </nav>
+      {% endif %}
+    {% else %}
+      <div class="empty-state">
+        <p class="empty-mark" aria-hidden="true">◌</p>
+        <h3>Belum ada yang cocok.</h3>
+        <p>Coba kata yang lebih umum, hapus filter, atau telusuri berdasarkan bulan.</p>
+        <div class="empty-actions">
+          <a class="button-soft" href="{{ url_for('index', q='Desember 2026', algo=algorithm) }}">Agenda Desember 2026</a>
+          <a class="button-soft" href="{{ url_for('index', q='Aceh', algo=algorithm) }}">Cari “Aceh”</a>
+          <a class="button-ghost" href="{{ url_for('index') }}">Kembali ke beranda</a>
+        </div>
+      </div>
+    {% endif %}
+  </section>
+{% else %}
+  <div class="home-sections shell">
+    {% for section in sections %}
+      <section class="event-section" id="{{ section.id }}">
+        <div class="section-head">
+          <div>
+            <h2>{{ section.title }}</h2>
+            <p>{{ section.subtitle }}</p>
+          </div>
+          <a class="section-link" href="{{ section.link }}">Lihat semua <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="event-list">
+          {% for item in section.events %}
+            {{ event_row(item) }}
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+
+  <section class="corpus-band shell">
+    <div class="corpus-copy">
+      <p class="kicker">Di balik layar</p>
+      <h2>Korpus yang bisa diperiksa.</h2>
+      <p>
+        {{ stats.total }} dokumen dari {{ stats.sources|length }} sumber, dibersihkan lalu diindeks
+        dengan stemming Sastrawi. Setiap hasil menunjuk ke sumber aslinya.
+      </p>
+      <a class="button-dark" href="{{ url_for('about') }}">Lihat metode &amp; sumber</a>
+    </div>
+    <div class="corpus-metrics">
+      <div class="metric">
+        <strong>{{ stats.total }}</strong>
+        <span>dokumen</span>
+      </div>
+      <div class="metric">
+        <strong>{{ stats.aceh }}</strong>
+        <span>agenda Aceh</span>
+      </div>
+      <div class="metric">
+        <strong>{{ stats.upcoming }}</strong>
+        <span>akan datang</span>
+      </div>
+      <div class="metric">
+        <strong>{{ stats.past }}</strong>
+        <span>sudah berlangsung</span>
+      </div>
+    </div>
+  </section>
+{% endif %}
+{% endblock %}

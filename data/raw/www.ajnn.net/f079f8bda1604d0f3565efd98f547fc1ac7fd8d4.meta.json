@@ -1,0 +1,31 @@
+{
+  "url": "https://www.ajnn.net/news/jaboi-hadirkan-wisata-outbound-diharapkan-dongkrak-kunjungan-di-akhir-tahun-ke-sabang/index.html",
+  "final_url": "https://www.ajnn.net/news/jaboi-hadirkan-wisata-outbound-diharapkan-dongkrak-kunjungan-di-akhir-tahun-ke-sabang/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:43:23 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:58:17 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:43:17 GMT",
+    "x-litespeed-cache": "miss",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=tPA1loVTyoBWMik1ZHjwrS3BVPyFVRZGAChG%2BtI4o6MtrGm1DSUOO%2BvAh62CmTt0Ljurz6GgIZpXgVicWhiunaY85wZJAwEqQYKvxTIz3TOKGSYk0hweBtobWpr1v3Vh%2Fffoa2pE4FT%2FBeg%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a650632eb894ce63-SIN",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\f079f8bda1604d0f3565efd98f547fc1ac7fd8d4.html",
+  "fetched_at": "2026-12-05T04:43:25.735218+00:00"
+}

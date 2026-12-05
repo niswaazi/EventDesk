@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/tabuhan-rapai-pase-akhiri-aceh-perkusi-2025.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/tabuhan-rapai-pase-akhiri-aceh-perkusi-2025.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:55:56 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Mon, 26 Oct 2026 06:03:07 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\fc01bc8283db8f581c9bae6dcbac853bd3b28b9c.json",
+  "fetched_at": "2026-12-05T04:55:58.288369+00:00"
+}

@@ -1,0 +1,1 @@
+"""Adapter sumber crawling EventDesk."""

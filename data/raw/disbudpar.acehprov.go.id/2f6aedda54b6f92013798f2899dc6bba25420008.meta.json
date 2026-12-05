@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/artikel/kalau-ada-suara-ini-berarti-acara-adat-aceh-dimulai-mengenal-serune-kalee.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/artikel/kalau-ada-suara-ini-berarti-acara-adat-aceh-dimulai-mengenal-serune-kalee.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:55:24 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "1882",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Mon, 26 Oct 2026 06:03:05 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\2f6aedda54b6f92013798f2899dc6bba25420008.json",
+  "fetched_at": "2026-12-05T04:55:26.375808+00:00"
+}

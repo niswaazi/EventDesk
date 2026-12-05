@@ -1,0 +1,124 @@
+{
+  "k": 10,
+  "queries": [
+    {
+      "qid": 1,
+      "query": "tari tradisional aceh",
+      "criteria": "Dokumen Aceh berkategori Tari yang membahas tari tradisional. Berita penetapan warisan budaya dan bimbingan teknis tidak dihitung.",
+      "relevant": [
+        "disbudpar-0e6784f6d780",
+        "disbudpar-7dcdf80612f0",
+        "disbudpar-0afc9f76ba58",
+        "disbudpar-d833d7f63d51"
+      ]
+    },
+    {
+      "qid": 2,
+      "query": "pameran seni desember 2026",
+      "criteria": "Dokumen berkategori Pameran yang berlangsung pada Desember 2026.",
+      "relevant": [
+        "ajnn-7c1f9e3215f7"
+      ]
+    },
+    {
+      "qid": 3,
+      "query": "konser januari 2027 di jakarta",
+      "criteria": "Dokumen berkategori Musik yang berlangsung pada Januari 2027 dan berlokasi di Jakarta.",
+      "relevant": [
+        "eventbanget-7fb110a23813",
+        "eventbanget-7d31f326aca1",
+        "infokonser-78d835bfce1f",
+        "infokonser-7f7fc2b2a813",
+        "eventbanget-8dd11e982149",
+        "eventbanget-074e962b895e",
+        "infokonser-0b0a9b23d110",
+        "infokonser-1f8d06b60e5c",
+        "eventbanget-392b540136e5",
+        "eventbanget-e73ce00886ed",
+        "infokonser-8626fb430051",
+        "infokonser-30c49773ebc9",
+        "infokonser-0b30d6377590",
+        "infokonser-333faa726cdc",
+        "eventbanget-3e9fc74701c7"
+      ]
+    },
+    {
+      "qid": 4,
+      "query": "agenda budaya banda aceh",
+      "criteria": "Agenda budaya publik berkategori seni/budaya di Banda Aceh: festival, pameran, musik, tari, teater, kuliner, film, sastra, atau workshop. Rapat dan administrasi pemerintahan tidak dihitung.",
+      "relevant": [
+        "indonesia-travel-a27b19900ef1",
+        "disbudpar-6b66705428f8",
+        "disbudpar-a0854f0b3cc5",
+        "indonesia-travel-03e3adb21b1f",
+        "humas-eff594b9976f",
+        "disbudpar-c6aad62ae7f0",
+        "disbudpar-3cd0e0209e5f",
+        "humas-7fa254379c79",
+        "iccn-2e466a042238"
+      ]
+    },
+    {
+      "qid": 5,
+      "query": "kuliner khas aceh",
+      "criteria": "Dokumen Aceh berkategori Kuliner tentang makanan, kopi, atau tradisi gastronomi khas Aceh.",
+      "relevant": [
+        "disbudpar-6b66705428f8",
+        "disbudpar-a1756a0e2b44",
+        "disbudpar-a0854f0b3cc5",
+        "disbudpar-31c33456b6f5",
+        "disbudpar-21377d3a4669",
+        "disbudpar-5fc549793543"
+      ]
+    },
+    {
+      "qid": 6,
+      "query": "pertunjukan teater dan wayang",
+      "criteria": "Dokumen berkategori Teater: pertunjukan teater, drama musikal, atau pementasan wayang.",
+      "relevant": [
+        "eventbanget-776daea58bb5",
+        "infokonser-a3f2ef952911",
+        "infokonser-c8cbf277859f"
+      ]
+    },
+    {
+      "qid": 7,
+      "query": "film pendek festival",
+      "criteria": "Dokumen berkategori Film: festival, pemutaran, nobar, atau penghargaan film.",
+      "relevant": [
+        "iccn-86afe93f694f",
+        "iccn-17a3181fc894",
+        "indonesia-travel-9885cd00e613",
+        "iccn-f15a96f8d646"
+      ]
+    },
+    {
+      "qid": 8,
+      "query": "workshop dan kelas kreatif",
+      "criteria": "Dokumen berkategori Workshop tentang lokakarya, kelas, atau diskusi pengembangan sektor kreatif.",
+      "relevant": [
+        "iccn-3ffde346f38f",
+        "iccn-039b4b69cbb8",
+        "iccn-849c7c7b7956"
+      ]
+    },
+    {
+      "qid": 9,
+      "query": "konser musik tahun baru 2027",
+      "criteria": "Dokumen berkategori Musik yang berlangsung pada 29 Desember 2026 sampai 2 Januari 2027.",
+      "relevant": [
+        "eventbanget-7fb110a23813",
+        "eventbanget-7d31f326aca1",
+        "infokonser-cb7725be6bfd",
+        "infokonser-70b45775f654",
+        "infokonser-61de739267d0",
+        "infokonser-e84a2e23f40c",
+        "infokonser-948e927f182d",
+        "infokonser-2ff502b01692",
+        "infokonser-dcc6e7ffd70b",
+        "infokonser-78d835bfce1f",
+        "infokonser-90e91f1fd574"
+      ]
+    }
+  ]
+}

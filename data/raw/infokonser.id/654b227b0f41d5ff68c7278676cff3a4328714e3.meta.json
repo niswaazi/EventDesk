@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/nbj-x-andi-rianto-presents-bukan-penyanyi-tapi-punya-suara",
+  "final_url": "https://infokonser.id/konser/nbj-x-andi-rianto-presents-bukan-penyanyi-tapi-punya-suara",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:50:40 GMT",
+    "Link": "<https://infokonser.id/konser/nbj-x-andi-rianto-presents-bukan-penyanyi-tapi-punya-suara>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=75.3;desc=\"upstream\", render;dur=4.7, app;dur=68.9",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "STALE",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\654b227b0f41d5ff68c7278676cff3a4328714e3.html",
+  "fetched_at": "2026-12-05T04:50:42.799571+00:00"
+}

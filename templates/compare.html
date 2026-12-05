@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+{% from "_macros.html" import search_form, category_class with context %}
+
+{% block title %}BM25 vs TF-IDF — EventDesk{% endblock %}
+{% block bodyclass %}page-compare{% endblock %}
+
+{% block content %}
+<section class="compare-hero">
+  <div class="hero-orbs" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+  </div>
+  <div class="shell compare-hero-inner">
+    <p class="eyebrow"><span class="dot"></span> Laboratorium pencarian</p>
+    <h1 class="compare-title">Dua algoritma,<br><em>satu korpus.</em></h1>
+    <p class="compare-sub">
+      Bandingkan peringkat Okapi BM25 dan TF-IDF Cosine pada query yang sama.
+      Skor tidak bisa dibandingkan langsung, tetapi urutan dan pilihannya bisa.
+    </p>
+
+    {{ search_form(query, 'bm25', category, aceh_only, size='small') }}
+
+    <div class="compare-presets">
+      <span>Coba:</span>
+      <a href="{{ url_for('compare', q='event yang banyak agenda musik nya') }}">event yang banyak agenda musik nya</a>
+      <a href="{{ url_for('compare', q='festival tari tradisional aceh') }}">festival tari tradisional aceh</a>
+      <a href="{{ url_for('compare', q='pameran seni desember 2026') }}">pameran seni desember 2026</a>
+    </div>
+  </div>
+</section>
+
+{% if live %}
+  <section class="compare-live shell">
+    <div class="live-head">
+      <div>
+        <p class="kicker">Perbandingan langsung</p>
+        <h2>“{{ query }}”</h2>
+        <p class="live-sub">
+          {{ live.total.bm25 }} hasil BM25 · {{ live.total.tfidf }} hasil TF-IDF
+          · {{ live.elapsed.bm25 }} ms / {{ live.elapsed.tfidf }} ms
+        </p>
+      </div>
+      {% if category %}
+        <span class="chip is-on">{{ category }}</span>
+      {% endif %}
+    </div>
+
+    <div class="overlap-card">
+      <div class="overlap-numbers">
+        <strong>{{ overlap.same }} / {{ overlap.union }}</strong>
+        <span>dokumen sama di 8 teratas ({{ overlap.percent }}%)</span>
+      </div>
+      <div class="overlap-bar" aria-hidden="true">
+        <span class="bar-same" style="width: {{ overlap.percent }}%"></span>
+      </div>
+      <div class="overlap-legend">
+        <span><i class="legend-dot legend-same"></i>{{ overlap.same }} sama</span>
+        <span><i class="legend-dot legend-bm25"></i>{{ overlap.only_bm25 }} hanya BM25</span>
+        <span><i class="legend-dot legend-tfidf"></i>{{ overlap.only_tfidf }} hanya TF-IDF</span>
+      </div>
+    </div>
+
+    <div class="compare-grid">
+      {% for key in ['bm25', 'tfidf'] %}
+        <section class="algo-panel">
+          <header class="algo-head">
+            <div>
+              <span class="algo-tag algo-{{ key }}">{{ 'BM25' if key == 'bm25' else 'TF-IDF' }}</span>
+              <h3>{{ algo_label[key] }}</h3>
+            </div>
+            <span class="algo-param">
+              {% if key == 'bm25' %}k1 = 1.5 · b = 0.75{% else %}cosine · tf·idf{% endif %}
+            </span>
+          </header>
+
+          <ol class="mini-rank">
+            {% for row in live[key] %}
+              <li class="mini-item">
+                <span class="mini-rank-no">{{ row.rank }}</span>
+                <div class="mini-main">
+                  <a href="{{ url_for('detail', doc_id=row.document.doc_id) }}">{{ row.document.title }}</a>
+                  <p>
+                    {{ row.document.date_label }}
+                    <span class="dot">·</span>
+                    {{ row.document.city or row.document.province or 'Lokasi menyusul' }}
+                    <span class="dot">·</span>
+                    <span class="cat-name"><i class="cat-dot {{ category_class(row.document.category) }}"></i>{{ row.document.category }}</span>
+                  </p>
+                </div>
+                <span class="mini-score">{{ '%.3f'|format(row.hit.score) }}</span>
+              </li>
+            {% endfor %}
+          </ol>
+        </section>
+      {% endfor %}
+    </div>
+  </section>
+{% else %}
+  <section class="compare-empty shell">
+    <p class="empty-mark" aria-hidden="true">⌕</p>
+    <h2>Masukkan query untuk membandingkan.</h2>
+    <p>Kedua algoritma akan dijalankan pada indeks yang sama, lalu 8 hasil teratas ditampilkan berdampingan.</p>
+  </section>
+{% endif %}
+
+<section class="evaluation-shell shell" id="evaluasi">
+  <div class="section-head">
+    <div>
+      <p class="kicker">Evaluasi</p>
+      <h2>Ukuran relevansi</h2>
+      <p>
+        Dinilai dengan {{ qrels_count or '—' }} query pada
+        {{ evaluation.corpus_size or '—' }} dokumen, memakai ground truth relevansi.
+        Tabel menampilkan AP serta P@5, R@5, dan F1@5; metrik @10 ikut dihitung
+        dan dilaporkan di laporan.
+      </p>
+    </div>
+    {% if evaluation %}
+      <span class="eval-stamp">Diperbarui {{ evaluation.generated_at|string|truncate(10, true, '') }}</span>
+    {% endif %}
+  </div>
+
+  {% if evaluation %}
+    <div class="eval-cards">
+      {% for metric, label in [('map', 'MAP'), ('p@5', 'P@5'), ('r@5', 'R@5'), ('f1@5', 'F1@5')] %}
+        <div class="eval-card">
+          <p class="eval-label">{{ label }}</p>
+          <div class="eval-row">
+            <span class="eval-algo algo-bm25">BM25</span>
+            <strong>{{ '%.3f'|format(evaluation.summary.bm25[metric]) }}</strong>
+          </div>
+          <div class="eval-row">
+            <span class="eval-algo algo-tfidf">TF-IDF</span>
+            <strong>{{ '%.3f'|format(evaluation.summary.tfidf[metric]) }}</strong>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="table-wrap">
+      <table class="eval-table">
+        <thead>
+          <tr>
+            <th>Query</th>
+            <th>Rel.</th>
+            <th>AP BM25</th>
+            <th>AP TF-IDF</th>
+            <th>P@5 BM25</th>
+            <th>P@5 TF-IDF</th>
+            <th>R@5 BM25</th>
+            <th>R@5 TF-IDF</th>
+            <th>F1@5 BM25</th>
+            <th>F1@5 TF-IDF</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in evaluation.queries %}
+            <tr>
+              <td class="query-cell">{{ row.query }}</td>
+              <td>{{ row.relevant_total }}</td>
+              <td>{{ '%.3f'|format(row.bm25.ap) }}</td>
+              <td>{{ '%.3f'|format(row.tfidf.ap) }}</td>
+              <td>{{ '%.3f'|format(row.bm25['p@5']) }}</td>
+              <td>{{ '%.3f'|format(row.tfidf['p@5']) }}</td>
+              <td>{{ '%.3f'|format(row.bm25['r@5']) }}</td>
+              <td>{{ '%.3f'|format(row.tfidf['r@5']) }}</td>
+              <td>{{ '%.3f'|format(row.bm25['f1@5']) }}</td>
+              <td>{{ '%.3f'|format(row.tfidf['f1@5']) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th>Rata-rata</th>
+            <th></th>
+            <th>{{ '%.3f'|format(evaluation.summary.bm25.map) }}</th>
+            <th>{{ '%.3f'|format(evaluation.summary.tfidf.map) }}</th>
+            <th>{{ '%.3f'|format(evaluation.summary.bm25['p@5']) }}</th>
+            <th>{{ '%.3f'|format(evaluation.summary.tfidf['p@5']) }}</th>
+            <th>{{ '%.3f'|format(evaluation.summary.bm25['r@5']) }}</th>
+            <th>{{ '%.3f'|format(evaluation.summary.tfidf['r@5']) }}</th>
+            <th>{{ '%.3f'|format(evaluation.summary.bm25['f1@5']) }}</th>
+            <th>{{ '%.3f'|format(evaluation.summary.tfidf['f1@5']) }}</th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="eval-caption">
+      AP dihitung pada seluruh peringkat yang terambil. P@k, R@k, dan F1@k
+      memakai k = 5 dan k = 10. MAP adalah rata-rata AP dari {{ qrels_count }}
+      query.
+    </p>
+  {% else %}
+    <div class="eval-missing">
+      <p><strong>Evaluasi belum dijalankan.</strong></p>
+      <p>Setelah qrels disusun, jalankan <code>python scripts/evaluate.py</code> untuk mengisi tabel ini.</p>
+    </div>
+  {% endif %}
+</section>
+
+<section class="algo-notes shell">
+  <div class="algo-note">
+    <span class="algo-tag algo-bm25">BM25</span>
+    <h3>Okapi BM25</h3>
+    <p>
+      Menimbang frekuensi kata dengan titik jenuh, lalu menormalkan panjang dokumen.
+      Cocok untuk teks event yang panjangnya tidak seragam. Parameter k1 mengatur
+      kejenuhan dan b menentukan kekuatan normalisasi panjang.
+    </p>
+  </div>
+  <div class="algo-note">
+    <span class="algo-tag algo-tfidf">TF-IDF</span>
+    <h3>TF-IDF Cosine</h3>
+    <p>
+      Mengubah dokumen dan query menjadi vektor bobot, lalu mengukur sudut antar-vektor.
+      Sederhana dan mudah dijelaskan, tetapi frekuensi mentah lebih mudah jenuh pada
+      dokumen panjang.
+    </p>
+  </div>
+  <div class="algo-note">
+    <span class="algo-tag algo-neutral">Adil</span>
+    <h3>Perlakuan sama</h3>
+    <p>
+      Keduanya memakai indeks, preprocessing, bobot judul, dan filter yang sama.
+      Perbedaan hasil murni berasal dari cara skor dan normalisasi panjang dokumen.
+    </p>
+  </div>
+</section>
+{% endblock %}

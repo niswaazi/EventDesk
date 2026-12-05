@@ -1,0 +1,30 @@
+{
+  "url": "https://aceh.tribunnews.com/nanggroe/1057852/ketua-bkmt-abdya-ajak-masyarakat-lestarikan-lingkungan",
+  "final_url": "https://aceh.tribunnews.com/nanggroe/1057852/ketua-bkmt-abdya-ajak-masyarakat-lestarikan-lingkungan",
+  "status_code": 200,
+  "headers": {
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Date": "Sat, 05 Dec 2026 04:48:10 GMT",
+    "Permissions-Policy": "geolocation=();notifications=();push=();sync-xhr=();fullscreen=(self);",
+    "Content-Encoding": "gzip",
+    "Server": "TribunOS",
+    "Cache-Control": "no-cache",
+    "Pragma": "public",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "X-XSS-Protection": "1; mode=block",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "frame-ancestors 'self' *.tstatic.net fonts.google.com *.tribunjualbeli.com *.tribunnews.com *.bolasport.com *.grid.id *.gridoto.com *.motorplus-online.com *.kompas.com *.kompasgramedia.com www.kompasiana.com www.kontan.co.id *.ampproject.org *.dailymotion.com *.youtube.com *.ytimg.com *.tawk.io;",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Vary": "Accept-Encoding",
+    "X-Cache": "Miss from cloudfront",
+    "Via": "1.1 84f93bf454b5342a55cdbd027e3202f8.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "CGK61-P1",
+    "X-Amz-Cf-Id": "4OXmA5KH9HHcyANcvCJYqEjXN8bzU24HKTi0fa9m_9V2Mrs4simDkA==",
+    "X-Frame-Options": "SAMEORIGIN"
+  },
+  "encoding": "UTF-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\aceh.tribunnews.com\\bf10a59944a37e96a9b034fb6109f06a9d5eea2a.html",
+  "fetched_at": "2026-12-05T04:48:12.969617+00:00"
+}

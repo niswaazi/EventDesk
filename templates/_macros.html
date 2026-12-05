@@ -1,0 +1,78 @@
+{% macro category_class(name) -%}
+cat-{{ (name or 'budaya')|lower|replace(' ', '-') }}
+{%- endmacro %}
+
+{% macro event_row(item) %}
+<a class="event-row" href="{{ url_for('detail', doc_id=item.doc_id) }}">
+  <div class="row-date {{ category_class(item.category) }}" aria-hidden="true">
+    <strong>{{ item.day_label }}</strong>
+    <span>{{ item.month_label }}</span>
+  </div>
+
+  <div class="row-main">
+    <div class="row-title-line">
+      <h3>{{ item.title }}</h3>
+      {% if item.is_aceh %}<span class="pill pill-aceh">Aceh</span>{% endif %}
+      {% if item.status == 'past' %}<span class="pill pill-muted">Selesai</span>{% endif %}
+    </div>
+    <p class="row-meta">
+      <span>{{ item.city or item.province or item.country or 'Lokasi menyusul' }}</span>
+      <span class="dot">·</span>
+      <span class="cat-name"><i class="cat-dot {{ category_class(item.category) }}"></i>{{ item.category }}</span>
+      <span class="dot">·</span>
+      <span>{{ item.source }}</span>
+    </p>
+    <p class="row-desc">{{ (item.description or item.body or '')|truncate(160, true, '…') }}</p>
+  </div>
+
+  <div class="row-side">
+    <span class="row-status status-{{ item.status }}">{{ item.status_label }}</span>
+    <span class="row-arrow" aria-hidden="true">→</span>
+  </div>
+</a>
+{% endmacro %}
+
+{% macro result_item(hit, algorithm) %}
+{% set d = hit.document %}
+<li class="result-item">
+  <div class="result-title-line">
+    <a class="result-title" href="{{ url_for('detail', doc_id=d.doc_id) }}">{{ d.title }}</a>
+    {% if d.is_aceh %}<span class="pill pill-aceh">Aceh</span>{% endif %}
+  </div>
+
+  <p class="result-meta">
+    <span>{{ d.date_label }}</span>
+    <span class="dot">·</span>
+    <span>{{ d.city or d.province or d.country or 'Lokasi menyusul' }}</span>
+    <span class="dot">·</span>
+    <span class="cat-name"><i class="cat-dot {{ category_class(d.category) }}"></i>{{ d.category }}</span>
+    <span class="dot">·</span>
+    <span>{{ d.source }}</span>
+  </p>
+
+  <p class="result-snippet">{{ hit.snippet|safe }}</p>
+
+  <div class="result-foot">
+    <span class="status-pill status-{{ d.status }}">{{ d.status_label }}</span>
+    {% if d.status == 'past' %}
+      <a class="source-link" href="{{ d.url }}" target="_blank" rel="noopener">Baca liputan asli ↗</a>
+    {% else %}
+      <a class="source-link" href="{{ d.url }}" target="_blank" rel="noopener">Sumber asli ↗</a>
+    {% endif %}
+    <span class="result-score">{{ '%.3f'|format(hit.score) }}</span>
+  </div>
+</li>
+{% endmacro %}
+
+{% macro search_form(query, algorithm, category, aceh_only, size='large') %}
+<form class="search-bubble {{ 'is-small' if size == 'small' }}" action="{{ url_for('index') }}" method="get" role="search">
+  <span class="bubble-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </span>
+  <input type="search" name="q" value="{{ query }}" placeholder="Cari festival, tari, kota, atau suasana…" aria-label="Cari event budaya" autocomplete="off">
+  {% if category %}<input type="hidden" name="kategori" value="{{ category }}">{% endif %}
+  {% if aceh_only %}<input type="hidden" name="aceh" value="1">{% endif %}
+  <input type="hidden" name="algo" value="{{ algorithm or 'bm25' }}">
+  <button class="bubble-submit" type="submit">Cari</button>
+</form>
+{% endmacro %}

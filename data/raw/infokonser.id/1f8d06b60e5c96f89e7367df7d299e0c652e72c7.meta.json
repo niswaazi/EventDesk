@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/bigbang-2026-2027-world-tour-xx-cosmos-in-jakarta",
+  "final_url": "https://infokonser.id/konser/bigbang-2026-2027-world-tour-xx-cosmos-in-jakarta",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:50:01 GMT",
+    "Link": "<https://infokonser.id/konser/bigbang-2026-2027-world-tour-xx-cosmos-in-jakarta>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=99.5;desc=\"upstream\", render;dur=3.4, app;dur=90.5",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "MISS",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\1f8d06b60e5c96f89e7367df7d299e0c652e72c7.html",
+  "fetched_at": "2026-12-05T04:50:03.257773+00:00"
+}

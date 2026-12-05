@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/fafest-vol-2-saatnya-bergoyangria",
+  "final_url": "https://infokonser.id/konser/fafest-vol-2-saatnya-bergoyangria",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:50:12 GMT",
+    "Link": "<https://infokonser.id/konser/fafest-vol-2-saatnya-bergoyangria>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=0.4;desc=\"stale\", render;dur=4.2",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "STALE",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\a7728eef0f7d68f128814d9954d3f82efd3ad9a0.html",
+  "fetched_at": "2026-12-05T04:50:15.055304+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/bendera-setengah-tiang-untuk-15-tahun-tsunami-di-aceh.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/bendera-setengah-tiang-untuk-15-tahun-tsunami-di-aceh.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:48:35 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "1293",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Mon, 26 Oct 2026 06:03:24 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\24734c3bc5b51920050ca7f80d42ef83fa8f8a83.json",
+  "fetched_at": "2026-12-05T04:48:37.504801+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "url": "https://humas.acehprov.go.id/wp-json/wp/v2/posts?per_page=100&page=2&after=2026-09-01T00:00:00&before=2027-04-01T00:00:00&_fields=id,date,link,title,excerpt,content,categories",
+  "final_url": "https://humas.acehprov.go.id/wp-json/wp/v2/posts?per_page=100&page=2&after=2026-09-01T00:00:00&before=2027-04-01T00:00:00&_fields=id,date,link,title,excerpt,content,categories",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:39:19 GMT",
+    "Server": "Apache",
+    "X-Robots-Tag": "noindex",
+    "X-Content-Type-Options": "nosniff",
+    "Access-Control-Expose-Headers": "X-WP-Total, X-WP-TotalPages, Link",
+    "Access-Control-Allow-Headers": "Authorization, X-WP-Nonce, Content-Disposition, Content-MD5, Content-Type",
+    "X-WP-Total": "130",
+    "X-WP-TotalPages": "2",
+    "Link": "<https://humas.acehprov.go.id/wp-json/wp/v2/posts?per_page=100&page=1&after=2026-09-01T00%3A00%3A00&before=2027-04-01T00%3A00%3A00&_fields=id%2Cdate%2Clink%2Ctitle%2Cexcerpt%2Ccontent%2Ccategories>; rel=\"prev\"",
+    "Allow": "GET",
+    "Vary": "Origin",
+    "Keep-Alive": "timeout=5, max=98",
+    "Connection": "Keep-Alive",
+    "Transfer-Encoding": "chunked",
+    "Content-Type": "application/json; charset=UTF-8"
+  },
+  "encoding": "UTF-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\humas.acehprov.go.id\\d103043e9097f8c91757d7bdd338d4c13a4555cc.json",
+  "fetched_at": "2026-12-05T04:39:23.130346+00:00"
+}

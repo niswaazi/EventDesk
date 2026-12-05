@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-05T05:08:50.911187+00:00",
+  "started_at": "2026-12-05T05:08:15.272784+00:00",
+  "target": 400,
+  "total": 435,
+  "aceh_documents": 74,
+  "non_aceh_documents": 361,
+  "by_source": {
+    "Infokonser": 218,
+    "Indonesia Travel": 60,
+    "ICCN": 56,
+    "Humas Aceh": 48,
+    "Eventbanget": 30,
+    "Disbudpar Aceh": 18,
+    "AJNN": 2,
+    "Tribun Aceh": 2,
+    "RRI": 1
+  },
+  "by_category": {
+    "Musik": 207,
+    "Budaya": 93,
+    "Festival": 90,
+    "Kuliner": 12,
+    "Pameran": 11,
+    "Tari": 7,
+    "Teater": 6,
+    "Workshop": 5,
+    "Film": 4
+  },
+  "by_status": {
+    "past": 201,
+    "upcoming": 190,
+    "ongoing": 44
+  },
+  "top_cities": {
+    "Jakarta": 38,
+    "Banda Aceh": 35,
+    "(tidak terdeteksi)": 29,
+    "Jakarta Pusat": 28,
+    "Jakarta Selatan": 20,
+    "Bandung": 19,
+    "Yogyakarta": 14,
+    "Tangerang": 13,
+    "Surabaya": 12,
+    "Malang": 12,
+    "Semarang": 9,
+    "Aceh": 9,
+    "Depok": 9,
+    "Aceh Besar": 7,
+    "Kabupaten Sleman": 7
+  },
+  "event_start_min": "2026-08-05",
+  "event_start_max": "2027-03-20",
+  "event_end_max": "2027-03-20"
+}

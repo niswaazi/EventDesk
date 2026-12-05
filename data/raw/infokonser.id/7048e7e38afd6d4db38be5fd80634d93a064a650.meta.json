@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/pendopo-music-series-sounds-of-christmas",
+  "final_url": "https://infokonser.id/konser/pendopo-music-series-sounds-of-christmas",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:50:43 GMT",
+    "Link": "<https://infokonser.id/konser/pendopo-music-series-sounds-of-christmas>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=5.2;desc=\"stale\", render;dur=3.1",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "STALE",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\7048e7e38afd6d4db38be5fd80634d93a064a650.html",
+  "fetched_at": "2026-12-05T04:50:45.881936+00:00"
+}

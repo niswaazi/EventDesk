@@ -1,0 +1,29 @@
+{
+  "url": "https://www.indonesia.travel/id/id/events/event-detail/festival-tabut-2026/",
+  "final_url": "https://www.indonesia.travel/id/id/events/event-detail/festival-tabut-2026",
+  "status_code": 200,
+  "headers": {
+    "Server": "Byte-nginx",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Content-Encoding": "gzip",
+    "Date": "Sat, 05 Dec 2026 04:49:00 GMT",
+    "Vary": "Accept-Encoding",
+    "Via": "1.1 google,cache11.CN-HK-HKG8,cache07.oversea-ID-JKT16",
+    "X-Bdcdn-Cache-Status": "TCP_MISS,TCP_MISS",
+    "X-Request-Id": "9e170dc10251e9e6e79708a6d65e7c21",
+    "X-Request-Ip": "110.136.39.59",
+    "X-Response-Cache": "miss",
+    "X-Response-Cinfo": "110.136.39.59",
+    "X-Tt-Trace-Tag": "id=5",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-XSS-Protection": "1; mode=block",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src * data:; script-src https: 'unsafe-inline' 'unsafe-eval'; style-src https: 'unsafe-inline';"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.indonesia.travel\\10766a024f8deb84a2b4b10ad154e04ca3ccc47f.html",
+  "fetched_at": "2026-12-05T04:49:03.003842+00:00"
+}

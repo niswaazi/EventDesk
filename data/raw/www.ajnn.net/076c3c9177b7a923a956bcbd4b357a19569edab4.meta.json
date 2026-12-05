@@ -1,0 +1,31 @@
+{
+  "url": "https://www.ajnn.net/news/destinasi-wisata-unggulan-sabang-tawarkan-keindahan-alam-dan-sejarah/index.html",
+  "final_url": "https://www.ajnn.net/news/destinasi-wisata-unggulan-sabang-tawarkan-keindahan-alam-dan-sejarah/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:43:34 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:58:31 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:43:31 GMT",
+    "x-litespeed-cache": "miss",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=q%2BQ0vgKlgY4kEu1gxpTosl7F9%2BAHNn7cY3qKbUjt9DCwfWsNg98Vrb0c1RWqMgQ2uP8FYOEbNbDOSygkPE2qcZkenRGbjidEyQrrW07eNSlmCw1APKRFYpjXxOj%2Bzpe73wVEO6c4hfamwwk%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a65063610b435f81-SIN",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\076c3c9177b7a923a956bcbd4b357a19569edab4.html",
+  "fetched_at": "2026-12-05T04:43:36.258724+00:00"
+}

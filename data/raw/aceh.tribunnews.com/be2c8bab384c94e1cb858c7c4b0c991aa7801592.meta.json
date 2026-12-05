@@ -1,0 +1,30 @@
+{
+  "url": "https://aceh.tribunnews.com/news/1057638/china-uji-senjata-antariksa-as-ketar-ketir-pentagon-sebut-ancam-keamanan-nasional",
+  "final_url": "https://aceh.tribunnews.com/news/1057638/china-uji-senjata-antariksa-as-ketar-ketir-pentagon-sebut-ancam-keamanan-nasional",
+  "status_code": 200,
+  "headers": {
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Date": "Sat, 05 Dec 2026 04:48:09 GMT",
+    "Permissions-Policy": "geolocation=();notifications=();push=();sync-xhr=();fullscreen=(self);",
+    "Content-Encoding": "gzip",
+    "Server": "TribunOS",
+    "Cache-Control": "no-cache",
+    "Pragma": "public",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "X-XSS-Protection": "1; mode=block",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "frame-ancestors 'self' *.tstatic.net fonts.google.com *.tribunjualbeli.com *.tribunnews.com *.bolasport.com *.grid.id *.gridoto.com *.motorplus-online.com *.kompas.com *.kompasgramedia.com www.kompasiana.com www.kontan.co.id *.ampproject.org *.dailymotion.com *.youtube.com *.ytimg.com *.tawk.io;",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Vary": "Accept-Encoding",
+    "X-Cache": "Miss from cloudfront",
+    "Via": "1.1 d1ad62da66d3a9608fe072416003782a.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "CGK61-P1",
+    "X-Amz-Cf-Id": "qPKA4uIKGgK8aeGmTrq4_5tIkQW1PNV7gGxDR62idF5Z1dhncnkR6w==",
+    "X-Frame-Options": "SAMEORIGIN"
+  },
+  "encoding": "UTF-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\aceh.tribunnews.com\\be2c8bab384c94e1cb858c7c4b0c991aa7801592.html",
+  "fetched_at": "2026-12-05T04:48:11.433867+00:00"
+}

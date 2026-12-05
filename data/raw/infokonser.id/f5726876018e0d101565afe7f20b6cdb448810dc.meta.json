@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/a-gala-mandopop-evening",
+  "final_url": "https://infokonser.id/konser/a-gala-mandopop-evening",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:49:52 GMT",
+    "Link": "<https://infokonser.id/konser/a-gala-mandopop-evening>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=62.1;desc=\"upstream\", render;dur=3.9, app;dur=56.3",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "STALE",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\f5726876018e0d101565afe7f20b6cdb448810dc.html",
+  "fetched_at": "2026-12-05T04:49:54.704645+00:00"
+}

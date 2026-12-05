@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/exprast-fest",
+  "final_url": "https://infokonser.id/konser/exprast-fest",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:50:12 GMT",
+    "Link": "<https://infokonser.id/konser/exprast-fest>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=51.6;desc=\"upstream\", render;dur=1.9, app;dur=46.0",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "MISS",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\dcf76d2b9adae819827a2d0b25cb8ad690896c7f.html",
+  "fetched_at": "2026-12-05T04:50:14.757521+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/jazz-aula-barat-10-jazz-curiosity-the-sound-of-inquiry",
+  "final_url": "https://infokonser.id/konser/jazz-aula-barat-10-jazz-curiosity-the-sound-of-inquiry",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:50:25 GMT",
+    "Link": "<https://infokonser.id/konser/jazz-aula-barat-10-jazz-curiosity-the-sound-of-inquiry>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=63.9;desc=\"upstream\", render;dur=3.1, app;dur=57.8",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "STALE",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\6fdadfdf51f2400c5157fea1672d80576493eb17.html",
+  "fetched_at": "2026-12-05T04:50:27.304117+00:00"
+}

@@ -1,0 +1,526 @@
+{
+  "generated_at": "2026-12-05 12:32",
+  "corpus_size": 400,
+  "qrels_queries": 9,
+  "algorithms": {
+    "bm25": {
+      "name": "Okapi BM25",
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "tfidf": {
+      "name": "TF-IDF Cosine",
+      "weighting": "tf * idf, cosine"
+    }
+  },
+  "summary": {
+    "bm25": {
+      "ap": 0.8936,
+      "p@5": 0.6667,
+      "r@5": 0.7048,
+      "f1@5": 0.611,
+      "p@10": 0.5111,
+      "r@10": 0.9035,
+      "f1@10": 0.5863,
+      "map": 0.8936
+    },
+    "tfidf": {
+      "ap": 0.8154,
+      "p@5": 0.6444,
+      "r@5": 0.6608,
+      "f1@5": 0.5807,
+      "p@10": 0.4667,
+      "r@10": 0.837,
+      "f1@10": 0.5353,
+      "map": 0.8154
+    }
+  },
+  "queries": [
+    {
+      "qid": 1,
+      "query": "tari tradisional aceh",
+      "criteria": "Dokumen Aceh berkategori Tari yang membahas tari tradisional. Berita penetapan warisan budaya dan bimbingan teknis tidak dihitung.",
+      "relevant_total": 4,
+      "bm25": {
+        "ap": 0.8042,
+        "p@5": 0.8,
+        "r@5": 1.0,
+        "f1@5": 0.8889,
+        "p@10": 0.4,
+        "r@10": 1.0,
+        "f1@10": 0.5714,
+        "retrieved_total": 93.0,
+        "relevant_retrieved": 4.0
+      },
+      "tfidf": {
+        "ap": 0.538,
+        "p@5": 0.6,
+        "r@5": 0.75,
+        "f1@5": 0.6667,
+        "p@10": 0.3,
+        "r@10": 0.75,
+        "f1@10": 0.4286,
+        "retrieved_total": 93.0,
+        "relevant_retrieved": 4.0
+      },
+      "top10": {
+        "bm25": [
+          "disbudpar-7dcdf80612f0",
+          "disbudpar-44ba2361bb61",
+          "disbudpar-0afc9f76ba58",
+          "disbudpar-d833d7f63d51",
+          "disbudpar-0e6784f6d780",
+          "disbudpar-e64e17edd159",
+          "disbudpar-5fa268d300bf",
+          "tribun-aceh-86178d7a4b2c",
+          "indonesia-travel-8bcadb7f3b2f",
+          "indonesia-travel-436f26a833bc"
+        ],
+        "tfidf": [
+          "disbudpar-44ba2361bb61",
+          "disbudpar-d833d7f63d51",
+          "disbudpar-0afc9f76ba58",
+          "disbudpar-0e6784f6d780",
+          "disbudpar-a1756a0e2b44",
+          "disbudpar-6b66705428f8",
+          "humas-eff594b9976f",
+          "tribun-aceh-86178d7a4b2c",
+          "humas-d48df39576cd",
+          "disbudpar-5fa268d300bf"
+        ]
+      }
+    },
+    {
+      "qid": 2,
+      "query": "pameran seni desember 2026",
+      "criteria": "Dokumen berkategori Pameran yang berlangsung pada Desember 2026.",
+      "relevant_total": 1,
+      "bm25": {
+        "ap": 1.0,
+        "p@5": 0.2,
+        "r@5": 1.0,
+        "f1@5": 0.3333,
+        "p@10": 0.1,
+        "r@10": 1.0,
+        "f1@10": 0.1818,
+        "retrieved_total": 33.0,
+        "relevant_retrieved": 1.0
+      },
+      "tfidf": {
+        "ap": 1.0,
+        "p@5": 0.2,
+        "r@5": 1.0,
+        "f1@5": 0.3333,
+        "p@10": 0.1,
+        "r@10": 1.0,
+        "f1@10": 0.1818,
+        "retrieved_total": 33.0,
+        "relevant_retrieved": 1.0
+      },
+      "top10": {
+        "bm25": [
+          "ajnn-7c1f9e3215f7",
+          "infokonser-d25fac207888",
+          "infokonser-05e6d7970e24",
+          "indonesia-travel-af37e6ba02c1",
+          "infokonser-c509d0b12270",
+          "eventbanget-7d31f326aca1",
+          "infokonser-ecd892b0cb1b",
+          "infokonser-9704ba34efe9",
+          "tribun-aceh-86178d7a4b2c",
+          "infokonser-cf8a4b11725a"
+        ],
+        "tfidf": [
+          "ajnn-7c1f9e3215f7",
+          "eventbanget-7d31f326aca1",
+          "infokonser-d25fac207888",
+          "tribun-aceh-86178d7a4b2c",
+          "infokonser-cf8a4b11725a",
+          "infokonser-05e6d7970e24",
+          "indonesia-travel-af37e6ba02c1",
+          "infokonser-ecd892b0cb1b",
+          "indonesia-travel-6e8b6879e508",
+          "infokonser-fdf8398a6759"
+        ]
+      }
+    },
+    {
+      "qid": 3,
+      "query": "konser januari 2027 di jakarta",
+      "criteria": "Dokumen berkategori Musik yang berlangsung pada Januari 2027 dan berlokasi di Jakarta.",
+      "relevant_total": 15,
+      "bm25": {
+        "ap": 1.0,
+        "p@5": 1.0,
+        "r@5": 0.3333,
+        "f1@5": 0.5,
+        "p@10": 1.0,
+        "r@10": 0.6667,
+        "f1@10": 0.8,
+        "retrieved_total": 41.0,
+        "relevant_retrieved": 15.0
+      },
+      "tfidf": {
+        "ap": 1.0,
+        "p@5": 1.0,
+        "r@5": 0.3333,
+        "f1@5": 0.5,
+        "p@10": 1.0,
+        "r@10": 0.6667,
+        "f1@10": 0.8,
+        "retrieved_total": 41.0,
+        "relevant_retrieved": 15.0
+      },
+      "top10": {
+        "bm25": [
+          "infokonser-30c49773ebc9",
+          "infokonser-1f8d06b60e5c",
+          "eventbanget-392b540136e5",
+          "eventbanget-8dd11e982149",
+          "eventbanget-074e962b895e",
+          "infokonser-0b0a9b23d110",
+          "eventbanget-e73ce00886ed",
+          "infokonser-333faa726cdc",
+          "infokonser-8626fb430051",
+          "infokonser-7f7fc2b2a813"
+        ],
+        "tfidf": [
+          "infokonser-30c49773ebc9",
+          "infokonser-1f8d06b60e5c",
+          "eventbanget-392b540136e5",
+          "infokonser-333faa726cdc",
+          "eventbanget-074e962b895e",
+          "infokonser-0b0a9b23d110",
+          "eventbanget-8dd11e982149",
+          "infokonser-78d835bfce1f",
+          "eventbanget-e73ce00886ed",
+          "infokonser-7f7fc2b2a813"
+        ]
+      }
+    },
+    {
+      "qid": 4,
+      "query": "agenda budaya banda aceh",
+      "criteria": "Agenda budaya publik berkategori seni/budaya di Banda Aceh: festival, pameran, musik, tari, teater, kuliner, film, sastra, atau workshop. Rapat dan administrasi pemerintahan tidak dihitung.",
+      "relevant_total": 9,
+      "bm25": {
+        "ap": 0.5067,
+        "p@5": 0.4,
+        "r@5": 0.2222,
+        "f1@5": 0.2857,
+        "p@10": 0.5,
+        "r@10": 0.5556,
+        "f1@10": 0.5263,
+        "retrieved_total": 369.0,
+        "relevant_retrieved": 9.0
+      },
+      "tfidf": {
+        "ap": 0.4943,
+        "p@5": 0.6,
+        "r@5": 0.3333,
+        "f1@5": 0.4286,
+        "p@10": 0.5,
+        "r@10": 0.5556,
+        "f1@10": 0.5263,
+        "retrieved_total": 369.0,
+        "relevant_retrieved": 9.0
+      },
+      "top10": {
+        "bm25": [
+          "iccn-6f36e3229479",
+          "indonesia-travel-03e3adb21b1f",
+          "humas-eff594b9976f",
+          "ajnn-9d2f3e696406",
+          "humas-69911f7876e0",
+          "disbudpar-6b66705428f8",
+          "disbudpar-3cd0e0209e5f",
+          "iccn-2e466a042238",
+          "humas-66e6762f2f89",
+          "humas-aea3607331d0"
+        ],
+        "tfidf": [
+          "iccn-6f36e3229479",
+          "humas-eff594b9976f",
+          "indonesia-travel-03e3adb21b1f",
+          "disbudpar-6b66705428f8",
+          "disbudpar-44ba2361bb61",
+          "disbudpar-a1756a0e2b44",
+          "disbudpar-5fa268d300bf",
+          "disbudpar-3cd0e0209e5f",
+          "disbudpar-a0854f0b3cc5",
+          "humas-aea3607331d0"
+        ]
+      }
+    },
+    {
+      "qid": 5,
+      "query": "kuliner khas aceh",
+      "criteria": "Dokumen Aceh berkategori Kuliner tentang makanan, kopi, atau tradisi gastronomi khas Aceh.",
+      "relevant_total": 6,
+      "bm25": {
+        "ap": 0.9484,
+        "p@5": 0.8,
+        "r@5": 0.6667,
+        "f1@5": 0.7273,
+        "p@10": 0.6,
+        "r@10": 1.0,
+        "f1@10": 0.75,
+        "retrieved_total": 105.0,
+        "relevant_retrieved": 6.0
+      },
+      "tfidf": {
+        "ap": 0.875,
+        "p@5": 1.0,
+        "r@5": 0.8333,
+        "f1@5": 0.9091,
+        "p@10": 0.5,
+        "r@10": 0.8333,
+        "f1@10": 0.625,
+        "retrieved_total": 105.0,
+        "relevant_retrieved": 6.0
+      },
+      "top10": {
+        "bm25": [
+          "disbudpar-31c33456b6f5",
+          "disbudpar-5fc549793543",
+          "disbudpar-21377d3a4669",
+          "disbudpar-a1756a0e2b44",
+          "humas-b3e4d08c4ad2",
+          "disbudpar-6b66705428f8",
+          "disbudpar-a0854f0b3cc5",
+          "disbudpar-7cad2df5e2ce",
+          "iccn-6f36e3229479",
+          "indonesia-travel-a27b19900ef1"
+        ],
+        "tfidf": [
+          "disbudpar-6b66705428f8",
+          "disbudpar-a1756a0e2b44",
+          "disbudpar-a0854f0b3cc5",
+          "disbudpar-31c33456b6f5",
+          "disbudpar-5fc549793543",
+          "indonesia-travel-a27b19900ef1",
+          "humas-eff594b9976f",
+          "humas-d48df39576cd",
+          "disbudpar-44ba2361bb61",
+          "humas-b3d9fb1f4bbe"
+        ]
+      }
+    },
+    {
+      "qid": 6,
+      "query": "pertunjukan teater dan wayang",
+      "criteria": "Dokumen berkategori Teater: pertunjukan teater, drama musikal, atau pementasan wayang.",
+      "relevant_total": 3,
+      "bm25": {
+        "ap": 1.0,
+        "p@5": 0.6,
+        "r@5": 1.0,
+        "f1@5": 0.75,
+        "p@10": 0.3,
+        "r@10": 1.0,
+        "f1@10": 0.4615,
+        "retrieved_total": 185.0,
+        "relevant_retrieved": 3.0
+      },
+      "tfidf": {
+        "ap": 0.7778,
+        "p@5": 0.4,
+        "r@5": 0.6667,
+        "f1@5": 0.5,
+        "p@10": 0.3,
+        "r@10": 1.0,
+        "f1@10": 0.4615,
+        "retrieved_total": 185.0,
+        "relevant_retrieved": 3.0
+      },
+      "top10": {
+        "bm25": [
+          "infokonser-c8cbf277859f",
+          "eventbanget-776daea58bb5",
+          "infokonser-a3f2ef952911",
+          "infokonser-eae69d1f81f6",
+          "infokonser-da7bd943db52",
+          "infokonser-b6916f650471",
+          "infokonser-44dbcad5d3ab",
+          "infokonser-fd1b56329f2c",
+          "rri-8e9da27f99cc",
+          "infokonser-1c030edb2464"
+        ],
+        "tfidf": [
+          "eventbanget-776daea58bb5",
+          "infokonser-c8cbf277859f",
+          "infokonser-eae69d1f81f6",
+          "infokonser-b6916f650471",
+          "infokonser-da7bd943db52",
+          "infokonser-44dbcad5d3ab",
+          "rri-8e9da27f99cc",
+          "infokonser-fd1b56329f2c",
+          "infokonser-a3f2ef952911",
+          "infokonser-1c030edb2464"
+        ]
+      }
+    },
+    {
+      "qid": 7,
+      "query": "film pendek festival",
+      "criteria": "Dokumen berkategori Film: festival, pemutaran, nobar, atau penghargaan film.",
+      "relevant_total": 4,
+      "bm25": {
+        "ap": 0.95,
+        "p@5": 0.8,
+        "r@5": 1.0,
+        "f1@5": 0.8889,
+        "p@10": 0.4,
+        "r@10": 1.0,
+        "f1@10": 0.5714,
+        "retrieved_total": 220.0,
+        "relevant_retrieved": 4.0
+      },
+      "tfidf": {
+        "ap": 1.0,
+        "p@5": 0.8,
+        "r@5": 1.0,
+        "f1@5": 0.8889,
+        "p@10": 0.4,
+        "r@10": 1.0,
+        "f1@10": 0.5714,
+        "retrieved_total": 220.0,
+        "relevant_retrieved": 4.0
+      },
+      "top10": {
+        "bm25": [
+          "iccn-86afe93f694f",
+          "indonesia-travel-9885cd00e613",
+          "iccn-f15a96f8d646",
+          "disbudpar-c6aad62ae7f0",
+          "iccn-17a3181fc894",
+          "indonesia-travel-6930a9adacc9",
+          "iccn-575c60825d8e",
+          "iccn-745e861d0ce4",
+          "iccn-c8076924080f",
+          "iccn-1fb8d61cc6da"
+        ],
+        "tfidf": [
+          "iccn-86afe93f694f",
+          "indonesia-travel-9885cd00e613",
+          "iccn-f15a96f8d646",
+          "iccn-17a3181fc894",
+          "disbudpar-c6aad62ae7f0",
+          "indonesia-travel-6930a9adacc9",
+          "indonesia-travel-25f110f3153e",
+          "infokonser-263c1d012dca",
+          "indonesia-travel-654e942b6e6d",
+          "infokonser-7b9a3cdf0c14"
+        ]
+      }
+    },
+    {
+      "qid": 8,
+      "query": "workshop dan kelas kreatif",
+      "criteria": "Dokumen berkategori Workshop tentang lokakarya, kelas, atau diskusi pengembangan sektor kreatif.",
+      "relevant_total": 3,
+      "bm25": {
+        "ap": 0.8333,
+        "p@5": 0.4,
+        "r@5": 0.6667,
+        "f1@5": 0.5,
+        "p@10": 0.3,
+        "r@10": 1.0,
+        "f1@10": 0.4615,
+        "retrieved_total": 121.0,
+        "relevant_retrieved": 3.0
+      },
+      "tfidf": {
+        "ap": 0.7667,
+        "p@5": 0.4,
+        "r@5": 0.6667,
+        "f1@5": 0.5,
+        "p@10": 0.3,
+        "r@10": 1.0,
+        "f1@10": 0.4615,
+        "retrieved_total": 121.0,
+        "relevant_retrieved": 3.0
+      },
+      "top10": {
+        "bm25": [
+          "iccn-039b4b69cbb8",
+          "iccn-849c7c7b7956",
+          "indonesia-travel-b3c76bfeff49",
+          "iccn-9761ae2556f2",
+          "rri-8e9da27f99cc",
+          "iccn-3ffde346f38f",
+          "infokonser-c8cbf277859f",
+          "indonesia-travel-6930a9adacc9",
+          "iccn-116173334496",
+          "indonesia-travel-79e2229b3268"
+        ],
+        "tfidf": [
+          "iccn-039b4b69cbb8",
+          "iccn-849c7c7b7956",
+          "iccn-9761ae2556f2",
+          "rri-8e9da27f99cc",
+          "iccn-14ad0cb82bd1",
+          "iccn-ddf3311970e5",
+          "iccn-45b98e420b60",
+          "iccn-8ce3adf9abe9",
+          "iccn-38f5c1f3513d",
+          "iccn-3ffde346f38f"
+        ]
+      }
+    },
+    {
+      "qid": 9,
+      "query": "konser musik tahun baru 2027",
+      "criteria": "Dokumen berkategori Musik yang berlangsung pada 29 Desember 2026 sampai 2 Januari 2027.",
+      "relevant_total": 11,
+      "bm25": {
+        "ap": 1.0,
+        "p@5": 1.0,
+        "r@5": 0.4545,
+        "f1@5": 0.625,
+        "p@10": 1.0,
+        "r@10": 0.9091,
+        "f1@10": 0.9524,
+        "retrieved_total": 13.0,
+        "relevant_retrieved": 11.0
+      },
+      "tfidf": {
+        "ap": 0.8865,
+        "p@5": 0.8,
+        "r@5": 0.3636,
+        "f1@5": 0.5,
+        "p@10": 0.8,
+        "r@10": 0.7273,
+        "f1@10": 0.7619,
+        "retrieved_total": 13.0,
+        "relevant_retrieved": 11.0
+      },
+      "top10": {
+        "bm25": [
+          "infokonser-2ff502b01692",
+          "infokonser-e84a2e23f40c",
+          "infokonser-61de739267d0",
+          "infokonser-cb7725be6bfd",
+          "infokonser-70b45775f654",
+          "infokonser-948e927f182d",
+          "infokonser-78d835bfce1f",
+          "eventbanget-7d31f326aca1",
+          "eventbanget-7fb110a23813",
+          "infokonser-dcc6e7ffd70b"
+        ],
+        "tfidf": [
+          "infokonser-2ff502b01692",
+          "infokonser-e84a2e23f40c",
+          "infokonser-cb7725be6bfd",
+          "indonesia-travel-96a32d1253f3",
+          "infokonser-948e927f182d",
+          "infokonser-61de739267d0",
+          "infokonser-70b45775f654",
+          "infokonser-78d835bfce1f",
+          "eventbanget-7d31f326aca1",
+          "infokonser-bdf7ddee68ac"
+        ]
+      }
+    }
+  ]
+}

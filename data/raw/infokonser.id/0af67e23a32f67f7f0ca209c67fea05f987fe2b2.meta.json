@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/konser-nasyid-nostalgia-yogyakarta",
+  "final_url": "https://infokonser.id/konser/konser-nasyid-nostalgia-yogyakarta",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:50:29 GMT",
+    "Link": "<https://infokonser.id/konser/konser-nasyid-nostalgia-yogyakarta>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=99.0;desc=\"upstream\", render;dur=4.7, app;dur=88.2",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "STALE",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\0af67e23a32f67f7f0ca209c67fea05f987fe2b2.html",
+  "fetched_at": "2026-12-05T04:50:31.867116+00:00"
+}

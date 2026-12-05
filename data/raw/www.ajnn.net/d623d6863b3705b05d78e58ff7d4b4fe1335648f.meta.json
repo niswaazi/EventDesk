@@ -1,0 +1,31 @@
+{
+  "url": "https://www.ajnn.net/news/tanpa-dana-desa-paya-seunara-berani-gelar-festival-wisata/index.html",
+  "final_url": "https://www.ajnn.net/news/tanpa-dana-desa-paya-seunara-berani-gelar-festival-wisata/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:42:41 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:57:39 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:42:39 GMT",
+    "x-litespeed-cache": "miss",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=0eLOBk9hytzXAxIv5OsBwzAcLb8F0l6yTPeMS%2BGUhH%2FKmD6iXrjRVHZLC2hocbn19t3DXFgt%2B3fcryTrps58nzgWt8%2F6EsEKSDZLiZ%2Fjc0PefqSkh3IKrzsL%2B5%2FKEjWOa3DY56E%2Bsm9Fz2E%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a650629359a1fd2e-SIN",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\d623d6863b3705b05d78e58ff7d4b4fe1335648f.html",
+  "fetched_at": "2026-12-05T04:42:44.088945+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "url": "https://aceh.tribunnews.com/nanggroe/1057777/peringati-milad-gam-ke-50-yara-gelar-upacara-kibarkan-bendera-bintang-bulan-dan-merah-putih",
+  "final_url": "https://aceh.tribunnews.com/nanggroe/1057777/peringati-milad-gam-ke-50-yara-gelar-upacara-kibarkan-bendera-bintang-bulan-dan-merah-putih",
+  "status_code": 200,
+  "headers": {
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Date": "Sat, 05 Dec 2026 04:48:12 GMT",
+    "Permissions-Policy": "geolocation=();notifications=();push=();sync-xhr=();fullscreen=(self);",
+    "Content-Encoding": "gzip",
+    "Server": "TribunOS",
+    "Cache-Control": "no-cache",
+    "Pragma": "public",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "X-XSS-Protection": "1; mode=block",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "frame-ancestors 'self' *.tstatic.net fonts.google.com *.tribunjualbeli.com *.tribunnews.com *.bolasport.com *.grid.id *.gridoto.com *.motorplus-online.com *.kompas.com *.kompasgramedia.com www.kompasiana.com www.kontan.co.id *.ampproject.org *.dailymotion.com *.youtube.com *.ytimg.com *.tawk.io;",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Vary": "Accept-Encoding",
+    "X-Cache": "Miss from cloudfront",
+    "Via": "1.1 d1ad62da66d3a9608fe072416003782a.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "CGK61-P1",
+    "X-Amz-Cf-Id": "ScxBCN-bPSHAYuU1LSxWd4aR0pc-55213r2K63OZZaMc2ArxdqKAfw==",
+    "X-Frame-Options": "SAMEORIGIN"
+  },
+  "encoding": "UTF-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\aceh.tribunnews.com\\cf1f43fa6b4399273f99296f7cbc62dfd885e7ea.html",
+  "fetched_at": "2026-12-05T04:48:14.530442+00:00"
+}

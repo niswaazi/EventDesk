@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/aceh-travel-mart-40-gubernur-tegaskan-komitmen-menuju-destinasi-wisata-halal-dunia.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/aceh-travel-mart-40-gubernur-tegaskan-komitmen-menuju-destinasi-wisata-halal-dunia.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:55:59 GMT",
+    "Content-Type": "application/json",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Mon, 26 Oct 2026 06:03:08 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\e003d454b0c4e54557c275efcbf86dd93927de9e.json",
+  "fetched_at": "2026-12-05T04:56:01.434848+00:00"
+}

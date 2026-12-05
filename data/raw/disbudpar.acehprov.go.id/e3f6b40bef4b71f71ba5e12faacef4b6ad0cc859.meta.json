@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/museum-aceh-hadir-di-kampus-usk-ajak-generasi-muda-menjelajahi-kekayaan-sejarah-dan-budaya.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/museum-aceh-hadir-di-kampus-usk-ajak-generasi-muda-menjelajahi-kekayaan-sejarah-dan-budaya.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:55:22 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "1828",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Tue, 10 Nov 2026 07:30:25 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\e3f6b40bef4b71f71ba5e12faacef4b6ad0cc859.json",
+  "fetched_at": "2026-12-05T04:55:24.281563+00:00"
+}

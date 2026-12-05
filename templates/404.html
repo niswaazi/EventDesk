@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Halaman tidak ditemukan — EventDesk{% endblock %}
+{% block bodyclass %}page-error{% endblock %}
+
+{% block content %}
+<section class="error-shell shell">
+  <p class="error-code">404</p>
+  <h1>Halaman ini tidak ada<br>di korpus kami.</h1>
+  <p>Mungkin tautannya berubah, atau dokumennya belum sempat di-crawl.</p>
+  <div class="empty-actions">
+    <a class="button-orange" href="{{ url_for('index') }}">Kembali ke beranda</a>
+    <a class="button-ghost" href="{{ url_for('compare') }}">Lihat perbandingan algoritma</a>
+  </div>
+</section>
+{% endblock %}

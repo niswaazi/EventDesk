@@ -1,0 +1,29 @@
+{
+  "url": "https://www.indonesia.travel/id/id/events/event-detail/ispe-2026/",
+  "final_url": "https://www.indonesia.travel/id/id/events/event-detail/ispe-2026",
+  "status_code": 200,
+  "headers": {
+    "Server": "Byte-nginx",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Content-Encoding": "gzip",
+    "Date": "Sat, 05 Dec 2026 04:49:38 GMT",
+    "Vary": "Accept-Encoding",
+    "Via": "1.1 google,cache18.oversea-SG-SIN16,cache07.oversea-ID-JKT16",
+    "X-Bdcdn-Cache-Status": "TCP_MISS,TCP_MISS",
+    "X-Request-Id": "b905dc663737a89b561dfcc2245a52fb",
+    "X-Request-Ip": "110.136.39.59",
+    "X-Response-Cache": "miss",
+    "X-Response-Cinfo": "110.136.39.59",
+    "X-Tt-Trace-Tag": "id=5",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-XSS-Protection": "1; mode=block",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src * data:; script-src https: 'unsafe-inline' 'unsafe-eval'; style-src https: 'unsafe-inline';"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.indonesia.travel\\fae5a0fc5aeb8dce831aae0d502111aefb4edad5.html",
+  "fetched_at": "2026-12-05T04:49:41.032488+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/hello-fello-2026",
+  "final_url": "https://infokonser.id/konser/hello-fello-2026",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:50:19 GMT",
+    "Link": "<https://infokonser.id/konser/hello-fello-2026>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=67.0;desc=\"upstream\", render;dur=3.3, app;dur=56.5",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "STALE",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\102320f6b5d7ad918a5dd9a9dbf9b07dee4719a6.html",
+  "fetched_at": "2026-12-05T04:50:21.714007+00:00"
+}

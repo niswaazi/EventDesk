@@ -1,0 +1,32 @@
+{
+  "url": "https://www.ajnn.net/news/pengacara-sebut-lsp-tak-ada-kaitan-dengan-sosok-ak/index.html",
+  "final_url": "https://www.ajnn.net/news/pengacara-sebut-lsp-tak-ada-kaitan-dengan-sosok-ak/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:42:30 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Set-Cookie": "PHPSESSID=dp7op0tumd4ff3fpq52jogd5hk; path=/; secure",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:57:26 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:42:26 GMT",
+    "x-litespeed-cache": "miss",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=8ElZS%2ByIp493ZCF9pQ48QmuZ8ovkga%2F6E2%2F%2Fw7JvkSdYBruhgIjN4sFX8j7gOWx8h0X8sBn%2FTO6LNdDiYjZ%2B4V2%2FruVqz01sJUyQU22y175Fa892D%2BuTJEGjcQTApB6%2BKr4hpH9%2FNC%2Fv3pk%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "alt-svc": "h3=\":443\"; ma=86400",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a650625aae85ce63-SIN"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\234c1443c781abbd6f5d7ec5e9722f3b7bd7ace7.html",
+  "fetched_at": "2026-12-05T04:42:32.930690+00:00"
+}

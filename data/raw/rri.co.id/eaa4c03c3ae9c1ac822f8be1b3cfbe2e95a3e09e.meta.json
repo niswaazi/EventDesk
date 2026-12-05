@@ -1,0 +1,31 @@
+{
+  "url": "https://rri.co.id/regional/sitemap_news.xml",
+  "final_url": "https://rri.co.id/regional/sitemap_news.xml",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:44:34 GMT",
+    "Content-Type": "text/xml; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-xss-protection": "1; mode=block",
+    "Vary": "Accept-Encoding, Origin",
+    "Cache-Control": "no-cache, private",
+    "Set-Cookie": "XSRF-TOKEN=eyJpdiI6Imozck5CSUpjbUZBLzAzZ09BQjV4SHc9PSIsInZhbHVlIjoiVzJQcEd6c2EwaTR3R3Rhc05oK3pMYnRyM1VLN015Z1JrVWFDNzA5cHcyNGxJb2kwT3ZqS01xZDMvVmlFaFdTOERadzkycVVpNS9waTB6aTIyeE5jVFlRYkZTbHV1bDF3SmN5M0NMVUV0V3JVNS9DV0RVL3FkQXluYy9sR0dBb2EiLCJtYWMiOiI3ODA5OGYxMGE1Y2ZjZmY3MGJiMjVlYjQ1NDEzODlkZDBhZDZlMDQyOWQyY2FlNWE0YjM0MDliODk5NzEzOTkxIiwidGFnIjoiIn0%3D; expires=Sat, 05 Dec 2026 06:44:34 GMT; Max-Age=7200; path=/; domain=rri.co.id; secure; samesite=lax, frontend-session=eyJpdiI6IkkrNHR1bkRSeUZFSExkMVA4eFJsVEE9PSIsInZhbHVlIjoiNEw3N29Fd05UOGJHaW8rR0txWTIza25CMU14MC8wNFVNSC9vWEVyS2xWTm93RnJOOUVNckxjaWEyb0NHOVB4TXdxZW5vNG5NYXo0VUhxSGlJaHRPeDF4R2JGTE95OGNuWlB4Tm44dmVCalpTYVhSNlBid2N3b3JBK3hBY2VzNkciLCJtYWMiOiJhZTY4OTk5ZWI5ZWU5YmRmMmYzMWQzOTAwMjFmNTkwNzllZTk2YzE1NmYyOWNkYmE0ODhkMzkyMTcwODIwZDlkIiwidGFnIjoiIn0%3D; expires=Sat, 05 Dec 2026 06:44:34 GMT; Max-Age=7200; path=/; domain=rri.co.id; secure; httponly; samesite=lax",
+    "Access-Control-Allow-Credentials": "true",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Requested-With",
+    "X-Cache": "EXPIRED",
+    "Content-Encoding": "gzip",
+    "Server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=36,cfOrigin;dur=65",
+    "expect-ct": "max-age=86400, enforce",
+    "referrer-policy": "same-origin",
+    "x-content-type-options": "nosniff",
+    "x-frame-options": "SAMEORIGIN",
+    "CF-RAY": "a650657a7ff63f89-SIN"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\rri.co.id\\eaa4c03c3ae9c1ac822f8be1b3cfbe2e95a3e09e.xml",
+  "fetched_at": "2026-12-05T04:44:36.541027+00:00"
+}

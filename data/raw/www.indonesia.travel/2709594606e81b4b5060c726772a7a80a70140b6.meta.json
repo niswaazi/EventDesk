@@ -1,0 +1,29 @@
+{
+  "url": "https://www.indonesia.travel/id/id/events/event-detail/festival-iraw-tengkayu-2026/",
+  "final_url": "https://www.indonesia.travel/id/id/events/event-detail/festival-iraw-tengkayu-2026",
+  "status_code": 200,
+  "headers": {
+    "Server": "Byte-nginx",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Content-Encoding": "gzip",
+    "Date": "Sat, 05 Dec 2026 04:48:48 GMT",
+    "Vary": "Accept-Encoding",
+    "Via": "1.1 google,cache20.oversea-SG-SIN16,cache14.oversea-ID-JKT16",
+    "X-Bdcdn-Cache-Status": "TCP_MISS,TCP_MISS",
+    "X-Request-Id": "2f52db56c5d3d8c4baffdc39eeab4c87",
+    "X-Request-Ip": "110.136.39.59",
+    "X-Response-Cache": "miss",
+    "X-Response-Cinfo": "110.136.39.59",
+    "X-Tt-Trace-Tag": "id=5",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-XSS-Protection": "1; mode=block",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "default-src * data:; script-src https: 'unsafe-inline' 'unsafe-eval'; style-src https: 'unsafe-inline';"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.indonesia.travel\\2709594606e81b4b5060c726772a7a80a70140b6.html",
+  "fetched_at": "2026-12-05T04:48:50.523502+00:00"
+}

@@ -1,0 +1,28 @@
+{
+  "url": "https://eventbanget.com/events/--bandung-cmwbxeok",
+  "final_url": "https://www.eventbanget.com/events/--bandung-cmwbxeok",
+  "status_code": 200,
+  "headers": {
+    "Age": "0",
+    "Cache-Control": "private, no-cache, no-store, max-age=0, must-revalidate",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'none'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:39:38 GMT",
+    "Link": "</_next/static/media/636a5ac981f94f8b-s.p.woff2>; rel=preload; as=\"font\"; crossorigin=\"\"; type=\"font/woff2\", </_next/static/css/d862dfddf6fb961e.css?dpl=dpl_2oDqwKvRumW3MaJQbzff7rHHqJi6>; rel=preload; as=\"style\", </_next/static/css/1b55b97a879628d0.css?dpl=dpl_2oDqwKvRumW3MaJQbzff7rHHqJi6>; rel=preload; as=\"style\"",
+    "Permissions-Policy": "camera=(), microphone=()",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "Vercel",
+    "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",
+    "Vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "X-Matched-Path": "/events/[slug]",
+    "X-Vercel-Cache": "MISS",
+    "X-Vercel-Id": "sin1::hnd1::c67ks-1796445578843-0664b2049db9",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\eventbanget.com\\6b85170e654d6d1ab06b06a5d156e782ebb4134b.html",
+  "fetched_at": "2026-12-05T04:39:41.255667+00:00"
+}

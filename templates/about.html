@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% from "_macros.html" import category_class with context %}
+
+{% block title %}Tentang &amp; metode — EventDesk{% endblock %}
+{% block bodyclass %}page-about{% endblock %}
+
+{% block content %}
+<section class="about-hero shell">
+  <p class="eyebrow"><span class="dot"></span> Tentang EventDesk</p>
+  <h1>Mesin pencari kecil<br>untuk <em>agenda budaya.</em></h1>
+  <p class="about-sub">
+    EventDesk adalah proyek Penelusuran Informasi 2026. Korpusnya dikumpulkan
+    sendiri lewat crawling, lalu diolah dengan pipeline information retrieval
+    yang bisa ditelusuri langkah demi langkah.
+  </p>
+</section>
+
+<section class="about-stats shell">
+  <div class="metric-card">
+    <strong>{{ stats.total }}</strong>
+    <span>dokumen</span>
+    <p>satu halaman = satu dokumen</p>
+  </div>
+  <div class="metric-card">
+    <strong>{{ stats.aceh }}</strong>
+    <span>dokumen Aceh</span>
+    <p>prioritas kurasi beranda</p>
+  </div>
+  <div class="metric-card">
+    <strong>{{ stats.sources|length }}</strong>
+    <span>sumber</span>
+    <p>pemerintah, media, portal event</p>
+  </div>
+  <div class="metric-card">
+    <strong>{{ meta.vocabulary }}</strong>
+    <span>istilah indeks</span>
+    <p>setelah stemming Sastrawi</p>
+  </div>
+</section>
+
+<section class="about-grid shell">
+  <article class="about-card about-card-wide">
+    <p class="kicker">Pipeline</p>
+    <h2>Dari halaman mentah ke indeks</h2>
+    <ol class="pipeline">
+      <li>
+        <span class="step-no">01</span>
+        <div>
+          <h3>Crawling</h3>
+          <p>
+            Sembilan adapter mengambil halaman event dan berita budaya. Setiap
+            halaman disimpan ke cache, diperiksa robots.txt, dan dibatasi lajunya.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="step-no">02</span>
+        <div>
+          <h3>Ekstraksi &amp; pembersihan</h3>
+          <p>
+            Tanggal, lokasi, kategori, dan isi diambil dari JSON-LD atau struktur
+            halaman. HTML, URL, dan spasi berlebih dibuang.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="step-no">03</span>
+        <div>
+          <h3>Preprocessing teks</h3>
+          <p>
+            Case folding, tokenisasi, stopword removal (Sastrawi + daftar fungsi),
+            lalu stemming Sastrawi. Kata domain seperti <em>musik</em> dan
+            <em>tari</em> dipertahankan.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="step-no">04</span>
+        <div>
+          <h3>Indeks terbalik</h3>
+          <p>
+            Posting list menyimpan nomor dokumen dan frekuensi terboboti:
+            judul 2×, deskripsi/tag/kategori 1×, badan 1×.
+          </p>
+        </div>
+      </li>
+      <li>
+        <span class="step-no">05</span>
+        <div>
+          <h3>Peringkat &amp; evaluasi</h3>
+          <p>
+            TF-IDF cosine dan Okapi BM25 berjalan di atas indeks yang sama.
+            Hasilnya diuji dengan query dan ground truth relevansi.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </article>
+
+  <aside class="about-card">
+    <p class="kicker">Parameter</p>
+    <h2>Konfigurasi retrieval</h2>
+    <dl class="spec-list">
+      <div><dt>Algoritma</dt><dd>TF-IDF Cosine &amp; Okapi BM25</dd></div>
+      <div><dt>BM25 k1</dt><dd>{{ meta.k1 }}</dd></div>
+      <div><dt>BM25 b</dt><dd>{{ meta.b }}</dd></div>
+      <div><dt>Rata-rata panjang</dt><dd>{{ '%.1f'|format(meta.avgdl) }} token</dd></div>
+      <div><dt>Bobot judul</dt><dd>{{ meta.weights.title }}×</dd></div>
+      <div><dt>Rentang korpus</dt><dd>1 Sep 2026 – 31 Mar 2027</dd></div>
+      <div><dt>Bahasa</dt><dd>Indonesia</dd></div>
+    </dl>
+  </aside>
+</section>
+
+<section class="about-grid shell">
+  <article class="about-card">
+    <p class="kicker">Korpus</p>
+    <h2>Sebaran sumber</h2>
+    <ul class="source-list">
+      {% for source, count in stats.sources %}
+        <li>
+          <span>{{ source }}</span>
+          <span class="source-count">{{ count }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </article>
+
+  <article class="about-card">
+    <p class="kicker">Korpus</p>
+    <h2>Sebaran kategori</h2>
+    <ul class="category-list">
+      {% for category, count in stats.categories %}
+        <li>
+          <span class="cat-name"><i class="cat-dot {{ category_class(category) }}"></i>{{ category }}</span>
+          <span class="category-bar" aria-hidden="true"><i style="width: {{ (100 * count / stats.total)|round(1) }}%"></i></span>
+          <span class="source-count">{{ count }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </article>
+</section>
+
+<section class="about-grid shell">
+  <article class="about-card about-card-wide">
+    <p class="kicker">Query</p>
+    <h2>Bahasa alami, filter yang jelas</h2>
+    <ul class="limit-list">
+      <li><strong>Tanggal.</strong> “Desember 2026” menjadi rentang 1–31 Desember;
+        “tahun baru 2027” menjadi 29 Desember 2026–2 Januari 2027.</li>
+      <li><strong>Kategori.</strong> “film pendek festival” memilih Film karena
+        “festival” hanya format acara; kategori spesifik lebih diutamakan.</li>
+      <li><strong>Aceh.</strong> Kata “Aceh” dalam query memberi penguatan kecil
+        pada dokumen Aceh. Di luar itu, prioritas Aceh hanya berlaku di kurasi
+        beranda dan filter, bukan pada semua peringkat.</li>
+      <li><strong>Status.</strong> “sedang berlangsung”, “akan datang”, dan
+        “sudah selesai” dipetakan ke status dokumen.</li>
+    </ul>
+  </article>
+</section>
+
+<section class="about-grid shell">
+  <article class="about-card about-card-wide">
+    <p class="kicker">Batasan</p>
+    <h2>Yang perlu diketahui</h2>
+    <ul class="limit-list">
+      <li><strong>Bukan situs tiket.</strong> Jadwal bisa berubah; sumber asli tetap yang berlaku.</li>
+      <li><strong>Korpus terbatas.</strong> Fokus pada September 2026–Maret 2027 dan sumber yang mengizinkan crawling.</li>
+      <li><strong>Kategori otomatis.</strong> Ditentukan dari judul dan isi, sehingga sesekali bisa meleset.</li>
+      <li><strong>Tanpa ringkasan AI.</strong> Teks detail diambil apa adanya dari dokumen hasil crawl.</li>
+      <li><strong>Evaluasi kecil.</strong> Ground truth disusun manual pada sampel query, bukan seluruh korpus.</li>
+    </ul>
+  </article>
+
+  <aside class="about-card">
+    <p class="kicker">Tim</p>
+    <h2>Kelompok 9</h2>
+    <ul class="team-list">
+      <li><strong>Dhivanissa Putri Mela</strong><span>Crawling &amp; korpus</span></li>
+      <li><strong>Niswatul 'Azimah</strong><span>Preprocessing, indeks, TF-IDF &amp; BM25, evaluasi</span></li>
+      <li><strong>Ahmad Zikri Pasya</strong><span>Antarmuka, visualisasi, laporan</span></li>
+    </ul>
+    <p class="team-note">Mata kuliah Penelusuran Informasi · 2026</p>
+  </aside>
+</section>
+{% endblock %}

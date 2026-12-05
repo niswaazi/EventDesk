@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/a-gala-mandopop-evening-tangerang",
+  "final_url": "https://infokonser.id/konser/a-gala-mandopop-evening-tangerang",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:49:52 GMT",
+    "Link": "<https://infokonser.id/konser/a-gala-mandopop-evening-tangerang>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=72.3;desc=\"upstream\", render;dur=2.2, app;dur=66.5",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "MISS",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\f20e1d1c1d7cbdb0e6547342f48af2e77f5c4e47.html",
+  "fetched_at": "2026-12-05T04:49:54.958906+00:00"
+}

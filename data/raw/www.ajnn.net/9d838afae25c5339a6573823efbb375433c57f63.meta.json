@@ -1,0 +1,26 @@
+{
+  "url": "https://www.ajnn.net/sitemap/posts-khas.xml",
+  "final_url": "https://www.ajnn.net/sitemap/posts-khas.xml",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:42:24 GMT",
+    "Content-Type": "application/xml",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Cache-Control": "public, max-age=300",
+    "expires": "Sat, 05 Dec 2026 04:47:24 GMT",
+    "last-modified": "Thu, 03 Dec 2026 17:00:54 GMT",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=%2Fu6NtED0USkNUa0JrSoz5Z2s%2FRPJV3btNgNLVQY3miDE5nBvMl8D3uJOhXvzFNmHTiHNDaEW8BuGU46sgEZYwFgWmOwcwCSwjNVUIRFmynNKdksAEneEFAXCbA71otV1ZOFKpf4AiyUxzmE%3D\"}]}",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a650624d3e973ba6-SIN",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\9d838afae25c5339a6573823efbb375433c57f63.xml",
+  "fetched_at": "2026-12-05T04:42:26.312003+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "url": "http://www.ajnn.net/news/wali-kota-banda-aceh-bangun-rumah-kreatif-untuk-genjot-umkm/index.html",
+  "final_url": "https://www.ajnn.net/news/wali-kota-banda-aceh-bangun-rumah-kreatif-untuk-genjot-umkm/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:42:35 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:57:31 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:42:31 GMT",
+    "x-litespeed-cache": "miss",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=HrVJrZ%2F5n2pinuCCrK1lYZ6aG1poyikm8dk3ZDQprRpuHdB8mZrDZ8Bndv5eLlQOb0q6g%2B5%2BQzzV%2BYnAZ%2FX4BwCg7ZaDRuQPe8xxwRxN80TAmfVB5s7nBbyxX%2FKEwMrSiROctcETDiMilMU%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a650627c7ed4fd2e-SIN",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\f4e949a3aec1084ea7a93be38cdb28c769760539.html",
+  "fetched_at": "2026-12-05T04:42:37.130325+00:00"
+}

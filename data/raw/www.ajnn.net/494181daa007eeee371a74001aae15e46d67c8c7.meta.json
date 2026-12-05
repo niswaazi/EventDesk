@@ -1,0 +1,31 @@
+{
+  "url": "https://www.ajnn.net/news/pantai-bangka-jaya-diserbu-wisatawan-di-hari-kedua-lebaran/index.html",
+  "final_url": "https://www.ajnn.net/news/pantai-bangka-jaya-diserbu-wisatawan-di-hari-kedua-lebaran/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:42:55 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:57:50 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:42:50 GMT",
+    "x-litespeed-cache": "miss",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=Y4zhIW3o9%2FkUIBAofeamE4kBCr5mwouMJbd53oMUIih4Uw1Pn2OhAMiEHoC%2FqSYDd8HE%2Biw%2BOY7jxSzhvrAPCmRwEDKBzuP76YumhEfGyeMgOPhBsE9SDh1%2FSwV9NgTs8jp1byBiyu%2Bj%2BbA%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a65062bcac7dfd2e-SIN",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\494181daa007eeee371a74001aae15e46d67c8c7.html",
+  "fetched_at": "2026-12-05T04:42:57.752192+00:00"
+}

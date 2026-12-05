@@ -1,0 +1,31 @@
+{
+  "url": "https://www.ajnn.net/news/dispar-sabang-targetkan-krueng-raya-jadi-desa-wisata-baru-2026/index.html",
+  "final_url": "https://www.ajnn.net/news/dispar-sabang-targetkan-krueng-raya-jadi-desa-wisata-baru-2026/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:43:52 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:58:46 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:43:46 GMT",
+    "x-litespeed-cache": "miss",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=2WgpstTwlKfvOtVm47ZIy6agloF95ltBaCGnWofh%2BT3momEKOon1CzCBsosrCNNXQ8tiw73pUZBRp%2FQEaFCgbXY38PHs7bc0HBrZTNXGiXRHrxnHJuFob2fR90slcyiybLqbIsgb0kFiUG0%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a650640f3958fd2e-SIN",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\c239ced1bb841002e97dc416e8cc5a593e92510c.html",
+  "fetched_at": "2026-12-05T04:43:54.593119+00:00"
+}

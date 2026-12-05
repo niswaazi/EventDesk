@@ -1,0 +1,31 @@
+{
+  "url": "https://www.ajnn.net/news/lubok-sukon-desa-wisata-yang-menghidupkan-kembali-budaya-aceh/index.html",
+  "final_url": "https://www.ajnn.net/news/lubok-sukon-desa-wisata-yang-menghidupkan-kembali-budaya-aceh/index.html",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:43:43 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-frame-options": "SAMEORIGIN",
+    "x-powered-by": "GampongIT.com",
+    "x-content-type-options": "nosniff",
+    "x-xss-protection": "1; mode=block",
+    "Cache-Control": "private, max-age=900, s-maxage=780",
+    "Nel": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}",
+    "expires": "Sat, 05 Dec 2026 04:58:40 GMT",
+    "last-modified": "Sat, 05 Dec 2026 04:43:40 GMT",
+    "x-litespeed-cache": "miss",
+    "Report-To": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=vUbBqLRBfELvz6sBAYG0H7301jVb%2B0I7Ceyf8LVFPCh2R1iBzPpuiBZh3rFwYOuEaNvZtdwh3TQlz3wxp5%2FTQZ9c%2FEYINeBqeZn%2FGLILV41Cxzrlv201E2FktbnjOHpNq4cSYmPKgnOxBgc%3D\"}]}",
+    "vary": "Accept-Encoding,User-Agent",
+    "Server": "cloudflare",
+    "x-turbo-charged-by": "LiteSpeed",
+    "cf-cache-status": "DYNAMIC",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a65063f0dc7c3ba6-SIN",
+    "alt-svc": "h3=\":443\"; ma=86400"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\www.ajnn.net\\8d3e6599fa4c95d28b82e4e0e290117a71e7ab81.html",
+  "fetched_at": "2026-12-05T04:43:45.660999+00:00"
+}

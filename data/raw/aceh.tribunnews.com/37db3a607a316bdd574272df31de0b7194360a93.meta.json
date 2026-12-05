@@ -1,0 +1,30 @@
+{
+  "url": "https://aceh.tribunnews.com/nanggroe/1057842/safaruddin-targetkan-abdya-masuk-tiga-besar-adipura-2028-dlh-diminta-perkuat-kelestarian-lingkungan",
+  "final_url": "https://aceh.tribunnews.com/nanggroe/1057842/safaruddin-targetkan-abdya-masuk-tiga-besar-adipura-2028-dlh-diminta-perkuat-kelestarian-lingkungan",
+  "status_code": 200,
+  "headers": {
+    "Content-Type": "text/html; charset=UTF-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "Date": "Sat, 05 Dec 2026 04:48:10 GMT",
+    "Permissions-Policy": "geolocation=();notifications=();push=();sync-xhr=();fullscreen=(self);",
+    "Content-Encoding": "gzip",
+    "Server": "TribunOS",
+    "Cache-Control": "no-cache",
+    "Pragma": "public",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "X-XSS-Protection": "1; mode=block",
+    "X-Content-Type-Options": "nosniff",
+    "Content-Security-Policy": "frame-ancestors 'self' *.tstatic.net fonts.google.com *.tribunjualbeli.com *.tribunnews.com *.bolasport.com *.grid.id *.gridoto.com *.motorplus-online.com *.kompas.com *.kompasgramedia.com www.kompasiana.com www.kontan.co.id *.ampproject.org *.dailymotion.com *.youtube.com *.ytimg.com *.tawk.io;",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Vary": "Accept-Encoding",
+    "X-Cache": "Miss from cloudfront",
+    "Via": "1.1 1b1b7956763edba2836afd131aa91ba8.cloudfront.net (CloudFront)",
+    "X-Amz-Cf-Pop": "CGK61-P1",
+    "X-Amz-Cf-Id": "wpCPFUEbOmoqDwDP7RpODIpFN7wC1IH9yPEjGxyqqT9d4cBdiT166Q==",
+    "X-Frame-Options": "SAMEORIGIN"
+  },
+  "encoding": "UTF-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\aceh.tribunnews.com\\37db3a607a316bdd574272df31de0b7194360a93.html",
+  "fetched_at": "2026-12-05T04:48:12.767920+00:00"
+}

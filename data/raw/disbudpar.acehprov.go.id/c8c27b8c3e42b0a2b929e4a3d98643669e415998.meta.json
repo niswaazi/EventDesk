@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/angkat-potensi-lokal-lewat-mural-disbudpar-aceh-gandeng-komunitas-seni-rupa.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/angkat-potensi-lokal-lewat-mural-disbudpar-aceh-gandeng-komunitas-seni-rupa.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:48:26 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "1494",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Mon, 26 Oct 2026 06:03:26 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\c8c27b8c3e42b0a2b929e4a3d98643669e415998.json",
+  "fetched_at": "2026-12-05T04:48:29.096538+00:00"
+}

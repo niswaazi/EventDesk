@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/delegasi-pemerintah-aceh-kembali-berkunjung-ke-makam-pocut-meurah-intan.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/delegasi-pemerintah-aceh-kembali-berkunjung-ke-makam-pocut-meurah-intan.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:48:34 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "1630",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Mon, 26 Oct 2026 06:03:19 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\18cd635521becf1c88070c741a3bf72715577281.json",
+  "fetched_at": "2026-12-05T04:48:36.805234+00:00"
+}

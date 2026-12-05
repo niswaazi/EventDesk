@@ -1,0 +1,31 @@
+{
+  "url": "https://rri.co.id/regional/2953592/djka-hadirkan-tarif-khusus-disabilitas-untuk-krl-jabodetabek-dan-lrt-jabodebek",
+  "final_url": "https://rri.co.id/regional/2953592/djka-hadirkan-tarif-khusus-disabilitas-untuk-krl-jabodetabek-dan-lrt-jabodebek",
+  "status_code": 200,
+  "headers": {
+    "Date": "Sat, 05 Dec 2026 04:44:34 GMT",
+    "Content-Type": "text/html; charset=utf-8",
+    "Transfer-Encoding": "chunked",
+    "Connection": "keep-alive",
+    "x-xss-protection": "1; mode=block",
+    "Vary": "Accept-Encoding, Origin",
+    "Cache-Control": "no-cache, private",
+    "Set-Cookie": "XSRF-TOKEN=eyJpdiI6InZSWE1HQ2tkWjBTMGo5YWw3RWIrcHc9PSIsInZhbHVlIjoibTBCL1l3MDhuZ0lvYlpJK3pDL09wakY3b3cxK25oLzk2Zkxya1dxOG05bnlPelJtVGtvYWFLZVhsWm5rYk1tZE5SMmd6eHZ3czBMMU8vbG5OVXByVFNONy9UcWdlbklYR1VkTWdtSVdjR2tnNW1YSGNrV1lxRVFSM2xvcVFCUVQiLCJtYWMiOiI2MDhkZDJlNzFmOTNlYjA0NDVhZGZmYTJkYmQxMzY3YzdmM2MwYWYwODYwYmNmY2VjNmVmYzIzNWM4ZTZiMTIzIiwidGFnIjoiIn0%3D; expires=Sat, 05 Dec 2026 06:44:34 GMT; Max-Age=7200; path=/; domain=rri.co.id; secure; samesite=lax, frontend-session=eyJpdiI6IndHbU5CaVFMQnMzeTdhYmZERGpTcmc9PSIsInZhbHVlIjoid2R1SWhkZFMyZWhMQmVqalR0MjRVSlZCNGFzZEZlaTJCKzU1NTUzeC9zN3l1cDlRK293WGFnam0wSkNtdjdPbkhhby9zYlpZa3prb2xJVW9NbUZvSnZKU2s3KzF4STlNMHFJMkVPUEliY0dFK0t2WU1nampNUlpUZDFGUVN2ODciLCJtYWMiOiJiMGIxZDMyODVmZDgzMGUxNThiYzZkOGU5ZWIxZmUwNDdlNDkzN2RjNDQ1M2MxZGFkNGY3NmY3MjhkMzNlOWEzIiwidGFnIjoiIn0%3D; expires=Sat, 05 Dec 2026 06:44:34 GMT; Max-Age=7200; path=/; domain=rri.co.id; secure; httponly; samesite=lax",
+    "Access-Control-Allow-Credentials": "true",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, PATCH, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type, X-Requested-With",
+    "X-Cache": "MISS",
+    "x-frame-options": "SAMEORIGIN",
+    "Server": "cloudflare",
+    "cf-cache-status": "DYNAMIC",
+    "Server-Timing": "cfCacheStatus;desc=\"DYNAMIC\", cfEdge;dur=9,cfOrigin;dur=108",
+    "expect-ct": "max-age=86400, enforce",
+    "referrer-policy": "same-origin",
+    "x-content-type-options": "nosniff",
+    "Content-Encoding": "gzip",
+    "CF-RAY": "a650657caa823f89-SIN"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\rri.co.id\\ab78c74eb7d6990dcb75c319d5a4ded472a0bd58.html",
+  "fetched_at": "2026-12-05T04:44:36.932627+00:00"
+}

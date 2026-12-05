@@ -1,0 +1,26 @@
+{
+  "url": "https://infokonser.id/konser/ambyarland-festival",
+  "final_url": "https://infokonser.id/konser/ambyarland-festival",
+  "status_code": 200,
+  "headers": {
+    "Alt-Svc": "h3=\":443\"; ma=2592000",
+    "Cache-Control": "public, s-maxage=60, stale-while-revalidate=600",
+    "Content-Encoding": "gzip",
+    "Content-Security-Policy": "frame-ancestors 'self'",
+    "Content-Type": "text/html; charset=utf-8",
+    "Date": "Sat, 05 Dec 2026 04:39:48 GMT",
+    "Link": "<https://infokonser.id/konser/ambyarland-festival>; rel=\"canonical\"",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "Server": "nginx",
+    "Server-Timing": "resolver;dur=50.5;desc=\"upstream\", render;dur=2.9, app;dur=44.8",
+    "Strict-Transport-Security": "max-age=31536000",
+    "Vary": "Accept-Encoding",
+    "X-Cache-Status": "MISS",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "index, follow, max-image-preview:large",
+    "Transfer-Encoding": "chunked"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\infokonser.id\\f0738f65fd9e28544eb93c86c95637bdb26d1b14.html",
+  "fetched_at": "2026-12-05T04:39:50.680395+00:00"
+}

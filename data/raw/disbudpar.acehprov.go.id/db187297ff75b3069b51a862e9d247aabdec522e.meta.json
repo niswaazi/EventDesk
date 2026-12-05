@@ -1,0 +1,21 @@
+{
+  "url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/aceh-raih-capaian-22-usulan-wbtb-lolos-semua.json",
+  "final_url": "https://disbudpar.acehprov.go.id/json/berita/kategori/berita/aceh-raih-capaian-22-usulan-wbtb-lolos-semua.json",
+  "status_code": 200,
+  "headers": {
+    "Server": "nginx",
+    "Date": "Sat, 05 Dec 2026 04:55:22 GMT",
+    "Content-Type": "application/json",
+    "Content-Length": "1959",
+    "Connection": "keep-alive",
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "private,no-cache,no-store,max-age=0,must-revalidate,pre-check=0,post-check=0",
+    "Content-Encoding": "gzip",
+    "Last-Modified": "Sun, 08 Nov 2026 13:29:32 GMT",
+    "Vary": "Accept-Encoding",
+    "Strict-Transport-Security": "max-age=63072000"
+  },
+  "encoding": "utf-8",
+  "path": "C:\\Informatics\\penelusuran informasi\\projek\\EventDesk\\data\\raw\\disbudpar.acehprov.go.id\\db187297ff75b3069b51a862e9d247aabdec522e.json",
+  "fetched_at": "2026-12-05T04:55:24.643359+00:00"
+}
