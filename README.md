@@ -34,6 +34,8 @@ streamlit run streamlit_app.py
 
 Buka URL lokal yang ditampilkan Streamlit. Untuk Streamlit Community Cloud,
 atur **Main file path** ke `streamlit_app.py`, lalu deploy ulang.
+Antarmuka Streamlit memakai stylesheet dan pola visual EventDesk yang sama
+dengan versi Flask, termasuk jelajah, pencarian, detail agenda, dan perbandingan.
 
 Versi Flask lama tetap dapat dijalankan secara lokal dengan `python app.py`
 dan dibuka di <http://127.0.0.1:5000>. Halaman Flask yang tersedia:
