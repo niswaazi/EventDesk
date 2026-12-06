@@ -1279,9 +1279,9 @@ def _render_about(search_engine: SearchEngine, stats: dict[str, Any]) -> None:
             '<div class="ed-bento-panel ed-bento-orange">'
             '<div><h3>Tim Pengembang</h3>'
             '<div class="ed-team-item"><strong>Niswatul \'Azimah</strong>'
-            '<span>Preprocessing, indeks terbalik, BM25 &amp; TF-IDF, evaluasi</span></div>'
+            '<span>Model, search engine, dan antarmuka</span></div>'
             '<div class="ed-team-item"><strong>Ahmad Zikri Pasya</strong>'
-            '<span>Antarmuka pengguna, visualisasi, laporan</span></div>'
+            '<span>Crawling dan pengelolaan data</span></div>'
             '</div>'
             '<div style="font-size:.82rem;font-weight:700;color:#FFE8A3;">Penelusuran Informasi · 2026</div>'
             '</div>',
