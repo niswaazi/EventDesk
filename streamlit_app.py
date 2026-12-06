@@ -523,6 +523,9 @@ h1:not(.ed-wordmark), h2, h3, h4 {
   text-align: center; font-size: clamp(1.35rem, 2.3vw, 1.85rem);
   font-weight: 800; color: #FFFFFF !important; margin: 0 0 .9rem;
   text-shadow: 0 2px 14px rgba(0, 0, 0, .45);
+  .stApp .st-key-compare_search_row [data-testid="stForm"] {
+  max-width: 100% !important;
+}
 }
 .ed-overlap-box {
   background: #FFFFFF; border: 1.5px solid #F2E4D8; border-radius: 18px;
@@ -1155,25 +1158,26 @@ def _render_evaluation() -> None:
 
 def _render_comparison(search_engine: SearchEngine) -> None:
     st.markdown('<h2 class="ed-section-title">Perbandingan BM25 &amp; TF-IDF</h2>', unsafe_allow_html=True)
-    _render_search_form("compare_search_form", initial_query=st.session_state.get("compare_query", ""), target="compare")
+    with st.container(key="compare_search_row"):
+        search_col, cat_col = st.columns(
+            [3.2, 1.0], vertical_alignment="bottom", gap="medium"
+        )
+        with search_col:
+            _render_search_form(
+                "compare_search_form",
+                initial_query=st.session_state.get("compare_query", ""),
+                target="compare",
+            )
+        with cat_col:
+            category = st.selectbox(
+                "Kategori",
+                ["Semua", *search_engine.facets()["categories"]],
+                key="compare_category",
+            )
 
     st.markdown("<div style='height:.65rem'></div>", unsafe_allow_html=True)
-    presets = [
-        ("Musik", "event yang banyak agenda musik nya"),
-        ("Tari Aceh", "festival tari tradisional aceh"),
-        ("Pameran Seni", "pameran seni desember 2026"),
-    ]
-    c_cols = st.columns([1, 1, 1, 1.4], vertical_alignment="bottom")
-    for col, (label, q_val) in zip(c_cols[:3], presets):
-        with col:
-            st.button(
-                label,
-                key=f"compare_preset_{label}",
-                use_container_width=True,
-                on_click=lambda v=q_val: st.session_state.update(compare_query=v, compare_search_form_query=v),
-            )
-    with c_cols[3]:
-        category = st.selectbox("Kategori", ["Semua", *search_engine.facets()["categories"]], key="compare_category")
+
+  
 
     query = st.session_state.get("compare_query", "").strip()
     if query:
