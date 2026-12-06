@@ -1278,9 +1278,9 @@ def _render_about(search_engine: SearchEngine, stats: dict[str, Any]) -> None:
         st.markdown(
             '<div class="ed-bento-panel ed-bento-orange">'
             '<div><h3>Tim Pengembang</h3>'
-            '<div class="ed-team-item"><strong>Niswatul \'Azimah</strong><medium>2408107010003</medium>'
+            '<div class="ed-team-item"><strong>Niswatul \'Azimah</strong><medium>'
             '<span>Model, search engine, dan antarmuka</span></div>'
-            '<div class="ed-team-item"><strong>Ahmad Zikri Pasya</strong><medium>2408107010103</medium>'
+            '<div class="ed-team-item"><strong>Ahmad Zikri Pasya</strong>'
             '<span>Crawling dan pengelolaan data</span></div>'
             '</div>'
             '<div style="font-size:.82rem;font-weight:700;color:#FFE8A3;">Penelusuran Informasi · A</div>'
