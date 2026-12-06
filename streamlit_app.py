@@ -1279,11 +1279,13 @@ def _render_about(search_engine: SearchEngine, stats: dict[str, Any]) -> None:
             '<div class="ed-bento-panel ed-bento-orange">'
             '<div><h3>Tim Pengembang</h3>'
             '<div class="ed-team-item"><strong>Niswatul \'Azimah</strong>'
+            '<div class="ed-team-item"><medium>2408107010003</medium></div>'
             '<span>Model, search engine, dan antarmuka</span></div>'
             '<div class="ed-team-item"><strong>Ahmad Zikri Pasya</strong>'
+            '<div class="ed-team-item"><medium>2408107010103</medium></div>'
             '<span>Crawling dan pengelolaan data</span></div>'
             '</div>'
-            '<div style="font-size:.82rem;font-weight:700;color:#FFE8A3;">Penelusuran Informasi · 2026</div>'
+            '<div style="font-size:.82rem;font-weight:700;color:#FFE8A3;">Penelusuran Informasi · A</div>'
             '</div>',
             unsafe_allow_html=True,
         )
