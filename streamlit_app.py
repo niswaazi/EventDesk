@@ -1,8 +1,7 @@
-"""Antarmuka Streamlit EventDesk — bersih, kontras tinggi, dan terstruktur."""
+"""Antarmuka Streamlit EventDesk — Inter, palet Diwali bold, rail kiri, kalender terpadu."""
 
 from __future__ import annotations
 
-import base64
 import calendar
 import html
 import json
@@ -18,18 +17,6 @@ from app import MONTH_LONG, _as_date, _decorate, corpus_stats
 from config import CORPUS_END, CORPUS_START, EVALUATION_PATH, QRELS_PATH, TODAY
 from engine.search import SearchEngine
 
-CATEGORY_DOT: dict[str, tuple[str, str]] = {
-    "Musik": ("🟠", "#f57c00"),
-    "Festival": ("🟡", "#eab308"),
-    "Tari": ("🔴", "#e11d48"),
-    "Teater": ("🟣", "#7c3aed"),
-    "Kuliner": ("🟢", "#16a34a"),
-    "Workshop": ("🟢", "#059669"),
-    "Pameran": ("🔵", "#2563eb"),
-    "Film": ("🔵", "#0284c7"),
-    "Budaya": ("🟤", "#9a3412"),
-}
-
 DAY_NAMES_ID = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"]
 WEEKDAY_LONG_ID = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 CORPUS_MONTHS: list[tuple[int, int]] = [
@@ -41,16 +28,31 @@ CORPUS_MONTHS: list[tuple[int, int]] = [
     (2027, 2),
     (2027, 3),
 ]
-NAV_TABS = ["Jelajah", "Kalender", "Perbandingan", "Tentang"]
+
+NAV_ITEMS: list[tuple[str, str, str]] = [
+    ("Jelajah", "Cari", ":material/search:"),
+    ("Kalender", "Kalender", ":material/calendar_month:"),
+    ("Perbandingan", "Bandingkan", ":material/compare_arrows:"),
+    ("Tentang", "Tentang", ":material/info:"),
+]
 
 
-CSS_OVERRIDES = """
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+DESIGN_SYSTEM_CSS = """
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
   color-scheme: light !important;
+  --ink: #2B0A00;
+  --rust: #7A1F0B;
+  --orange: #D9480F;
+  --amber: #F4A300;
+  --cream: #FFE8A3;
+  --canvas: #FFFBF5;
+  --surface: #FFFFFF;
+  --line: #EEDFD3;
 }
 
+/* Sembunyikan header & chrome bawaan Streamlit */
 [data-testid="stToolbar"], [data-testid="stDecoration"], #MainMenu,
 [data-testid="stSidebar"], footer,
 [data-testid="stHeader"], header.stAppHeader {
@@ -60,143 +62,213 @@ CSS_OVERRIDES = """
   pointer-events: none !important;
 }
 
-.block-container {
-  max-width: 1080px;
-  padding: 1.25rem 1.5rem 2rem;
-}
-.stApp, [data-testid="stAppViewContainer"] {
-  font-family: Inter, "Segoe UI", system-ui, sans-serif;
-  color: #1c120d !important;
-}
-.stMarkdown p { color: #3d2c22; }
-.stMarkdown h1, .stMarkdown h2, .stMarkdown h3 {
-  color: #1c120d;
-  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-  letter-spacing: -.025em;
+/* Latar belakang polos hangat dengan hint oranye halus (bukan pucat/ramai) */
+[data-testid="stAppViewContainer"], [data-testid="stMain"] {
+  background:
+    radial-gradient(680px 420px at 56% 18%, rgba(244, 163, 0, .14), transparent 70%),
+    radial-gradient(540px 360px at 88% 8%, rgba(217, 72, 15, .09), transparent 72%),
+    #FFFBF5 !important;
+  color: #2B0A00 !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
 }
 
-/* Paksa seluruh input & selectbox selalu terang walau browser dark mode */
+.block-container {
+  max-width: 1200px;
+  padding: 1.35rem 1.75rem 1.5rem !important;
+}
+
+html, body, [class*="css"], .stApp, .stMarkdown, button, input, select, textarea {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+h1, h2, h3, h4 {
+  color: #2B0A00 !important;
+  font-weight: 800 !important;
+  letter-spacing: -.03em !important;
+  text-wrap: balance;
+}
+p { color: #4A2518; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Paksa semua input & selectbox selalu terang dan kontras tinggi */
 [data-testid="stTextInput"] input,
 [data-testid="stTextInput"] > div,
 [data-testid="stTextInput"] > div > div,
 [data-baseweb="input"],
 [data-baseweb="base-input"] {
-  background-color: #ffffff !important;
-  color: #1c120d !important;
-  -webkit-text-fill-color: #1c120d !important;
+  background-color: #FFFFFF !important;
+  color: #2B0A00 !important;
+  -webkit-text-fill-color: #2B0A00 !important;
 }
 [data-testid="stTextInput"] input::placeholder {
-  color: #7c6a5e !important;
-  -webkit-text-fill-color: #7c6a5e !important;
+  color: #8F7568 !important;
+  -webkit-text-fill-color: #8F7568 !important;
   opacity: 1 !important;
 }
 [data-baseweb="select"] > div {
-  background-color: #ffffff !important;
-  color: #1c120d !important;
-  border: 1.5px solid #e4d4c5 !important;
+  background-color: #FFFFFF !important;
+  color: #2B0A00 !important;
+  border: 1.5px solid #E8D5C5 !important;
   border-radius: 12px !important;
 }
-[data-baseweb="select"] svg {
-  fill: #4a352b !important;
-  color: #4a352b !important;
+[data-baseweb="select"] svg { fill: #7A1F0B !important; color: #7A1F0B !important; }
+[data-testid="stSelectbox"] label p, [data-testid="stCheckbox"] label p {
+  color: #7A1F0B !important;
+  font-size: .78rem !important;
+  font-weight: 600 !important;
 }
 [data-testid="stAlert"] {
-  background-color: #fff4ea !important;
-  color: #1c120d !important;
-  border: 1.5px solid #f4cfb0 !important;
+  background-color: #FFF4DC !important;
+  color: #2B0A00 !important;
+  border: 1.5px solid #F4A300 !important;
   border-radius: 14px !important;
 }
-[data-testid="stAlert"] p { color: #1c120d !important; }
+[data-testid="stAlert"] p { color: #2B0A00 !important; }
 
 /* Tombol umum */
-.stButton > button, [data-testid="stFormSubmitButton"] > button {
+.stButton > button {
   min-height: 2.35rem;
-  border: 1.5px solid #e2d2c3;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #1c120d;
-  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  border: 1.5px solid #E8D5C5;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #2B0A00;
   font-size: .84rem;
-  font-weight: 700;
-  transition: border-color .16s ease, background-color .16s ease, color .16s ease, transform .16s ease, box-shadow .16s ease;
+  font-weight: 600;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
 }
-.stButton > button p, [data-testid="stFormSubmitButton"] > button p {
-  color: inherit !important;
-}
-.stButton > button:hover, [data-testid="stFormSubmitButton"] > button:hover {
-  border-color: #e26700;
-  background: #fff4ea;
-  color: #c2410c;
+.stButton > button p { color: inherit !important; font-weight: 600 !important; }
+.stButton > button:hover {
+  border-color: #D9480F;
+  background: #FFF6EB;
+  color: #D9480F;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(28, 18, 13, .08);
+  box-shadow: 0 4px 12px rgba(43, 10, 0, .07);
 }
 
-/* Navbar tombol pill tanpa radio dot */
-.st-key-brand_home_btn button {
-  border: 0 !important;
-  background: transparent !important;
-  padding: .2rem .4rem !important;
-  box-shadow: none !important;
-  font-size: 1.15rem !important;
-  font-weight: 800 !important;
-  color: #1c120d !important;
-  justify-content: flex-start !important;
-  white-space: nowrap !important;
+/* ==========================================================================
+   Left Vertical Navigation Rail (outer 24px, padding 8px -> inner 16px)
+   ========================================================================== */
+.st-key-left_nav_rail {
+  position: sticky;
+  top: 1.35rem;
+  background: #2B0A00 !important;
+  border-radius: 24px !important;
+  padding: 10px 8px !important;
+  box-shadow: 0 16px 36px rgba(43, 10, 0, .16) !important;
+  border: 1px solid #4A1809 !important;
 }
-.st-key-brand_home_btn button:hover {
-  background: transparent !important;
-  color: #c2410c !important;
-  transform: none !important;
+.st-key-left_nav_rail [data-testid="stVerticalBlock"] {
+  gap: .35rem !important;
+}
+.st-key-left_nav_rail .ed-rail-brand {
+  padding: .35rem .55rem .55rem;
+  margin-bottom: .15rem;
+  border-bottom: 1px solid rgba(255, 232, 163, .16);
+  font-size: .92rem;
+  font-weight: 800;
+  letter-spacing: -.03em;
+  color: #FFE8A3;
+  text-align: center;
 }
 .stApp [class*="st-key-nav_active_"] button {
-  border: 1.5px solid #1c120d !important;
-  background: #1c120d !important;
-  color: #ffffff !important;
-  border-radius: 999px !important;
-  min-height: 2.2rem !important;
-  font-size: .82rem !important;
-  white-space: nowrap !important;
+  width: 100% !important;
+  justify-content: flex-start !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: #D9480F !important;
+  color: #FFFFFF !important;
+  min-height: 2.6rem !important;
+  padding: .4rem .8rem !important;
+  font-size: .86rem !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 16px rgba(217, 72, 15, .36) !important;
 }
 .stApp [class*="st-key-nav_active_"] button:hover {
-  background: #2f2017 !important;
-  color: #ffffff !important;
+  background: #E8591C !important;
+  color: #FFFFFF !important;
+  transform: none !important;
 }
 .stApp [class*="st-key-nav_idle_"] button {
-  border: 1.5px solid #e7d8ca !important;
-  background: #ffffff !important;
-  color: #3d2c22 !important;
-  border-radius: 999px !important;
-  min-height: 2.2rem !important;
-  font-size: .82rem !important;
-  white-space: nowrap !important;
+  width: 100% !important;
+  justify-content: flex-start !important;
+  border: 0 !important;
+  border-radius: 16px !important;
+  background: transparent !important;
+  color: #FFE8A3 !important;
+  min-height: 2.6rem !important;
+  padding: .4rem .8rem !important;
+  font-size: .86rem !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
 }
 .stApp [class*="st-key-nav_idle_"] button:hover {
-  border-color: #e26700 !important;
-  background: #fff4ea !important;
-  color: #c2410c !important;
+  background: rgba(255, 232, 163, .12) !important;
+  color: #FFFFFF !important;
+  transform: none !important;
 }
 
-/* Search bar */
+/* ==========================================================================
+   Beranda: Wordmark EventDesk Animasi Gradient + Search Pill Glow Oranye
+   ========================================================================== */
+@keyframes edGradientFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.ed-home-stage {
+  padding: clamp(6rem, 22vh, 11.5rem) 0 1.45rem;
+  text-align: center;
+}
+.ed-wordmark {
+  margin: 0;
+  display: inline-block;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: clamp(3.3rem, 7.2vw, 5.1rem);
+  font-weight: 800;
+  letter-spacing: -.05em;
+  line-height: 1;
+  background: linear-gradient(110deg, #2B0A00 0%, #7A1F0B 26%, #D9480F 52%, #F4A300 76%, #7A1F0B 100%);
+  background-size: 240% 240%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: edGradientFlow 6.5s ease-in-out infinite;
+}
+
+/* Search Pill (Beranda, Hasil, Perbandingan) */
 .st-key-home_search_form, .st-key-results_search_form, .st-key-compare_search_form {
-  width: 100%;
-  max-width: 780px;
+  max-width: 680px;
   margin: 0 auto;
 }
-.st-key-home_search_form [data-testid="stForm"],
-.st-key-results_search_form [data-testid="stForm"],
-.st-key-compare_search_form [data-testid="stForm"] {
-  padding: .45rem .55rem .45rem 1.2rem !important;
-  border: 1.5px solid #e4d4c5 !important;
+.st-key-home_search_form [data-testid="stForm"] {
+  padding: .42rem .48rem .42rem 1.25rem !important;
+  border: 1.5px solid rgba(217, 72, 15, .32) !important;
   border-radius: 999px !important;
-  background: #ffffff !important;
-  box-shadow: 0 10px 28px rgba(28, 18, 13, .07) !important;
+  background: #FFFFFF !important;
+  box-shadow:
+    0 14px 40px rgba(217, 72, 15, .20),
+    0 4px 14px rgba(43, 10, 0, .06) !important;
   transition: border-color .18s ease, box-shadow .18s ease;
 }
-.st-key-home_search_form [data-testid="stForm"]:focus-within,
+.st-key-home_search_form [data-testid="stForm"]:focus-within {
+  border-color: #D9480F !important;
+  box-shadow:
+    0 18px 46px rgba(217, 72, 15, .30),
+    0 6px 18px rgba(244, 163, 0, .20) !important;
+}
+.st-key-results_search_form [data-testid="stForm"],
+.st-key-compare_search_form [data-testid="stForm"] {
+  padding: .38rem .45rem .38rem 1.15rem !important;
+  border: 1.5px solid #E8D5C5 !important;
+  border-radius: 999px !important;
+  background: #FFFFFF !important;
+  box-shadow: 0 8px 24px rgba(43, 10, 0, .06) !important;
+}
 .st-key-results_search_form [data-testid="stForm"]:focus-within,
 .st-key-compare_search_form [data-testid="stForm"]:focus-within {
-  border-color: #e26700 !important;
-  box-shadow: 0 12px 30px rgba(226, 103, 0, .13) !important;
+  border-color: #D9480F !important;
+  box-shadow: 0 10px 28px rgba(217, 72, 15, .16) !important;
 }
 .st-key-home_search_form [data-testid="stTextInput"] label,
 .st-key-results_search_form [data-testid="stTextInput"] label,
@@ -209,17 +281,17 @@ CSS_OVERRIDES = """
 .st-key-compare_search_form [data-testid="stTextInput"] > div > div {
   border: 0 !important;
   box-shadow: none !important;
-  background: #ffffff !important;
+  background: #FFFFFF !important;
 }
 .st-key-home_search_form [data-testid="stTextInput"] input,
 .st-key-results_search_form [data-testid="stTextInput"] input,
 .st-key-compare_search_form [data-testid="stTextInput"] input {
   border: 0 !important;
   box-shadow: none !important;
-  background: #ffffff !important;
-  font-size: 1rem !important;
-  color: #1c120d !important;
-  -webkit-text-fill-color: #1c120d !important;
+  background: #FFFFFF !important;
+  font-size: .98rem !important;
+  font-weight: 500 !important;
+  color: #2B0A00 !important;
   padding: .35rem .25rem !important;
 }
 .st-key-home_search_form [data-testid="stFormSubmitButton"] button,
@@ -229,150 +301,51 @@ CSS_OVERRIDES = """
   border: 0 !important;
   min-height: 2.75rem !important;
   border-radius: 999px !important;
-  background-color: #e26700 !important;
-  background: #e26700 !important;
-  color: #ffffff !important;
+  background: #D9480F !important;
+  color: #FFFFFF !important;
   font-weight: 700 !important;
-  box-shadow: 0 6px 16px rgba(226, 103, 0, .25) !important;
+  box-shadow: 0 6px 16px rgba(217, 72, 15, .28) !important;
 }
 .st-key-home_search_form [data-testid="stFormSubmitButton"] button:hover,
 .st-key-results_search_form [data-testid="stFormSubmitButton"] button:hover,
 .st-key-compare_search_form [data-testid="stFormSubmitButton"] button:hover {
-  background-color: #c2410c !important;
-  background: #c2410c !important;
-  color: #ffffff !important;
+  background: #7A1F0B !important;
+  color: #FFFFFF !important;
 }
 
-/* Beranda berfokus pada pencarian */
-.ed-home-wrap {
-  max-width: 820px;
-  margin: 0 auto;
-  padding: clamp(3rem, 9vh, 6rem) 0 1.2rem;
-  text-align: center;
-}
-.ed-home-kicker {
-  margin: 0 0 .85rem;
-  color: #a64b0b;
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.ed-home-title {
-  max-width: 720px;
-  margin: 0 auto;
-  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  font-size: clamp(2rem, 5vw, 3.35rem);
-  font-weight: 800;
-  letter-spacing: -.04em;
-  line-height: 1.12;
-  color: #1c120d;
-}
-.ed-home-title span { color: #c4510c; }
-.ed-home-subtitle {
-  max-width: 590px;
-  margin: .85rem auto 0;
-  color: #5d473a;
-  font-size: .98rem;
-  line-height: 1.6;
-}
-.ed-home-search-note {
-  margin: .65rem auto 0;
-  color: #7c6a5e;
-  font-size: .77rem;
-  text-align: center;
-}
-.st-key-home_examples {
-  max-width: 660px;
-  margin: .9rem auto 0;
-}
-.stApp [class*="st-key-home_example_"] button {
-  min-height: 2.15rem !important;
-  border-color: #ead9c8 !important;
-  background: rgba(255, 255, 255, .86) !important;
-  color: #654532 !important;
-  font-size: .76rem !important;
-  font-weight: 600 !important;
-}
-.stApp [class*="st-key-home_example_"] button:hover {
-  border-color: #e26700 !important;
-  background: #fff4ea !important;
-  color: #9a3412 !important;
-}
-
-/* Label filter */
-[data-testid="stSelectbox"] label p, [data-testid="stCheckbox"] label p {
-  color: #3d2c22 !important;
-  font-size: .8rem;
-  font-weight: 600;
-}
-
-/* Header hasil pencarian rata tengah */
-.ed-results-center {
-  text-align: center;
-  margin: 1.05rem auto 1.25rem;
-  max-width: 780px;
-}
-.ed-results-center .ed-kicker {
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #c2410c;
-  margin-bottom: .25rem;
-}
-.ed-results-center h2 {
-  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
-  font-weight: 800;
-  margin: 0;
-  color: #1c120d;
-}
-.ed-results-center .ed-sub {
-  margin-top: .3rem;
-  font-size: .86rem;
-  color: #5d473a;
-}
-.ed-terms-center {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: .4rem;
-  margin-top: .55rem;
-}
-.ed-term-chip {
-  padding: .16rem .65rem;
-  border-radius: 999px;
-  background: #fff2e6;
-  border: 1px solid #f4cfb0;
-  color: #9a3412;
-  font-size: .75rem;
-  font-weight: 600;
-}
-
-/* Kartu hasil & container ber-border (hover bold & bersih) */
+/* ==========================================================================
+   Container Kartu & Hasil Pencarian (Inner radius = outer 20px - padding 12px = 8..10px)
+   ========================================================================== */
 [data-testid="stVerticalBlockBorderWrapper"] {
-  background: #ffffff;
-  border: 1.5px solid #e8d9cb !important;
-  border-radius: 18px !important;
-  box-shadow: 0 4px 16px rgba(28, 18, 13, .04);
-  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+  background: #FFFFFF !important;
+  border: 1.5px solid #EAD8C9 !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 16px rgba(43, 10, 0, .04);
+  transition: border-color .15s ease, box-shadow .15s ease, transform .15s ease;
 }
-.ed-result-card-wrap [data-testid="stVerticalBlockBorderWrapper"]:hover {
-  border-color: #e26700 !important;
-  box-shadow: 0 12px 28px rgba(28, 18, 13, .09);
+.ed-result-card [data-testid="stVerticalBlockBorderWrapper"]:hover {
+  border-color: #D9480F !important;
+  box-shadow: 0 10px 26px rgba(43, 10, 0, .09);
   transform: translateY(-2px);
 }
 
-/* Thumbnail foto (16:10 menjaga poster horizontal tidak terpotong di kiri/kanan) */
-.ed-thumb-box {
+.ed-search-heading {
+  text-align: center;
+  margin: .9rem auto 1.1rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-weight: 800;
+  color: #2B0A00;
+}
+
+.ed-thumb {
   width: 100%;
   aspect-ratio: 16 / 10;
-  border-radius: 12px;
+  border-radius: 10px;
   overflow: hidden;
-  background: #faf3ec;
-  border: 1px solid #efe2d5;
+  background: #FFF6EB;
+  border: 1px solid #F0E1D3;
 }
-.ed-thumb-box img {
+.ed-thumb img {
   width: 100%;
   height: 100%;
   object-fit: contain;
@@ -385,156 +358,114 @@ CSS_OVERRIDES = """
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: .6rem;
+  padding: .5rem;
   text-align: center;
-  color: #9a3412;
-  font-family: "Plus Jakarta Sans", sans-serif;
+  color: #7A1F0B;
 }
-.ed-thumb-fallback strong { font-size: .88rem; font-weight: 800; }
-.ed-thumb-fallback span { font-size: .72rem; color: #7c6a5e; margin-top: .15rem; }
+.ed-thumb-fallback strong { font-size: .84rem; font-weight: 700; }
+.ed-thumb-fallback span { font-size: .72rem; color: #8F7568; margin-top: .15rem; }
 
-/* Isi kartu hasil */
 .ed-card-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: 1.04rem;
-  font-weight: 750;
-  color: #1c120d;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #2B0A00;
   line-height: 1.3;
-  margin-bottom: .28rem;
+  margin-bottom: .25rem;
 }
 .ed-card-meta {
   font-size: .79rem;
-  color: #6b5649;
-  margin-bottom: .4rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .35rem;
+  color: #7A1F0B;
+  font-weight: 500;
+  margin-bottom: .38rem;
+  font-variant-numeric: tabular-nums;
 }
 .ed-card-snippet {
   font-size: .86rem;
-  color: #3d2c22;
+  color: #3D2016;
   line-height: 1.5;
-  margin-bottom: .45rem;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-.ed-card-snippet mark {
-  background: #ffe3c4;
-  color: #9a3412;
-  padding: 0 .2rem;
-  border-radius: 4px;
-  font-weight: 600;
-}
-.ed-card-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .55rem;
-  font-size: .76rem;
-}
-.ed-score-badge {
-  padding: .14rem .55rem;
-  border-radius: 999px;
-  background: #f8f2ec;
-  border: 1px solid #e7d8ca;
-  color: #4a352b;
-  font-weight: 700;
-  font-size: .74rem;
-}
 .ed-ext-link {
-  display: inline-block;
+  display: block;
   width: 100%;
   text-align: center;
   margin-top: .35rem;
-  padding: .34rem .7rem;
-  border-radius: 999px;
-  border: 1.5px solid #e7d8ca;
-  background: #fff9f3;
-  color: #9a3412 !important;
-  font-size: .78rem;
+  padding: .38rem .65rem;
+  border-radius: 10px;
+  border: 1.5px solid #E8D5C5;
+  background: #FFFBF5;
+  color: #7A1F0B !important;
+  font-size: .8rem;
   font-weight: 700;
   text-decoration: none !important;
   transition: all .15s ease;
 }
 .ed-ext-link:hover {
-  border-color: #e26700;
-  background: #e26700;
-  color: #ffffff !important;
+  border-color: #D9480F;
+  background: #D9480F;
+  color: #FFFFFF !important;
 }
 
-/* Detail event 1 layar tanpa scroll */
-.ed-detail-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .35rem;
-  margin-bottom: .4rem;
+/* ==========================================================================
+   Detail Event 1 Layar
+   ========================================================================== */
+.ed-detail-cat {
+  display: inline-block;
+  padding: .2rem .7rem;
+  border-radius: 999px;
+  background: #FFE8A3;
+  color: #2B0A00;
+  font-size: .76rem;
+  font-weight: 700;
+  margin-bottom: .55rem;
 }
 .ed-detail-title {
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: clamp(1.25rem, 2.15vw, 1.68rem);
+  font-size: clamp(1.35rem, 2.3vw, 1.8rem);
   font-weight: 800;
   line-height: 1.18;
-  color: #1c120d;
-  margin: 0 0 .35rem;
+  color: #2B0A00;
+  margin: 0 0 .45rem;
 }
 .ed-detail-meta {
-  font-size: .82rem;
+  font-size: .84rem;
   font-weight: 600;
-  color: #5d473a;
-  margin-bottom: .6rem;
+  color: #7A1F0B;
+  margin-bottom: .75rem;
+  font-variant-numeric: tabular-nums;
 }
 .ed-detail-para {
-  font-size: .88rem;
-  line-height: 1.54;
-  color: #2f2017;
-  margin: 0 0 .5rem;
-}
-.ed-detail-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .3rem;
-  margin: .45rem 0 .75rem;
-}
-.ed-detail-tag {
-  padding: .15rem .55rem;
-  border-radius: 999px;
-  background: #f8f2ec;
-  border: 1px solid #e8d9cb;
-  color: #5d473a;
-  font-size: .72rem;
-  font-weight: 600;
+  font-size: .9rem;
+  line-height: 1.6;
+  color: #2B0A00;
+  margin: 0 0 .65rem;
 }
 .ed-cta-primary {
   display: inline-flex;
   align-items: center;
-  gap: .45rem;
-  padding: .58rem 1.25rem;
+  gap: .4rem;
+  margin-top: .35rem;
+  padding: .62rem 1.4rem;
   border-radius: 999px;
-  background: #e26700;
-  color: #ffffff !important;
-  font-family: "Plus Jakarta Sans", sans-serif;
-  font-size: .86rem;
+  background: #D9480F;
+  color: #FFFFFF !important;
+  font-size: .88rem;
   font-weight: 700;
   text-decoration: none !important;
-  box-shadow: 0 8px 20px rgba(226, 103, 0, .25);
-  transition: background-color .16s ease, transform .16s ease;
+  box-shadow: 0 8px 20px rgba(217, 72, 15, .28);
+  transition: background-color .15s ease, transform .15s ease;
 }
-.ed-cta-primary:hover {
-  background: #c2410c;
-  transform: translateY(-1px);
-}
+.ed-cta-primary:hover { background: #7A1F0B; transform: translateY(-1px); }
 .ed-hero-photo {
   width: 100%;
   aspect-ratio: 16 / 10;
-  max-height: 300px;
-  border-radius: 14px;
+  max-height: 330px;
+  border-radius: 12px;
   overflow: hidden;
-  border: 1.5px solid #e8d9cb;
-  background: #faf3ec;
-  box-shadow: 0 10px 26px rgba(28, 18, 13, .08);
+  border: 1.5px solid #EAD8C9;
+  background: #FFF6EB;
 }
 .ed-hero-photo img {
   width: 100%;
@@ -543,108 +474,122 @@ CSS_OVERRIDES = """
   display: block;
 }
 
-/* Kalender interaktif ala Google Calendar */
+/* ==========================================================================
+   Kalender: Tanpa Penanda Titik, Hanya Hari Ini Berbeda Warna, Scroll Internal
+   ========================================================================== */
 .ed-cal-weekdays {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: .35rem;
   text-align: center;
-  font-size: .73rem;
+  font-size: .74rem;
   font-weight: 700;
-  color: #7c6a5e;
+  color: #7A1F0B;
   text-transform: uppercase;
-  letter-spacing: .06em;
-  margin-bottom: .35rem;
+  letter-spacing: .05em;
+  margin: .35rem 0 .45rem;
 }
 .stApp [class*="st-key-cal_day_"] button {
-  width: 100%;
-  min-height: 2.95rem;
-  padding: .2rem .08rem !important;
-  border-radius: 12px !important;
-  border: 1.5px solid #eadcd0 !important;
-  background: #ffffff !important;
-  color: #1c120d !important;
-  font-size: .76rem !important;
+  width: 100% !important;
+  min-height: 2.85rem !important;
+  padding: .25rem !important;
+  border-radius: 10px !important;
+  border: 1.5px solid #EAD8C9 !important;
+  background: #FFFFFF !important;
+  color: #2B0A00 !important;
+  font-size: .86rem !important;
   font-weight: 700 !important;
-  line-height: 1.18 !important;
-  white-space: pre-line !important;
-}
-.stApp [class*="st-key-cal_day_"] button p {
-  white-space: pre-line !important;
-  overflow: visible !important;
-  text-overflow: clip !important;
-  line-height: 1.18 !important;
-  font-size: .74rem !important;
-  margin: 0 !important;
+  font-variant-numeric: tabular-nums !important;
 }
 .stApp [class*="st-key-cal_day_"] button:hover:not(:disabled) {
-  border-color: #e26700 !important;
-  background: #fff5eb !important;
-  color: #c2410c !important;
+  border-color: #D9480F !important;
+  background: #FFF4DC !important;
+  color: #D9480F !important;
 }
 .stApp [class*="st-key-cal_day_"] button:disabled {
-  background: #fbf7f3 !important;
-  border-color: #f2e8df !important;
-  color: #baa99b !important;
-  opacity: .75 !important;
+  background: #FAF5F0 !important;
+  border-color: #F2E7DD !important;
+  color: #BAA698 !important;
+  font-weight: 500 !important;
 }
-.stApp [class*="st-key-cal_day_sel_"] button {
-  border: 2px solid #c2410c !important;
-  background: #fff1e2 !important;
-  color: #9a3412 !important;
-  box-shadow: 0 4px 12px rgba(226, 103, 0, .14) !important;
-}
+/* Hari ini warna emas hangat berbeda */
 .stApp [class*="st-key-cal_day_today_"] button {
-  border: 2px solid #1c120d !important;
+  background: #FFE8A3 !important;
+  border: 2px solid #F4A300 !important;
+  color: #2B0A00 !important;
 }
-.ed-cal-legend {
+/* Tanggal terpilih oranye tegas */
+.stApp [class*="st-key-cal_day_sel_"] button {
+  background: #D9480F !important;
+  border: 2px solid #D9480F !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 14px rgba(217, 72, 15, .26) !important;
+}
+
+/* ==========================================================================
+   Perbandingan & Evaluasi (Web Search, Tabular Nums)
+   ========================================================================== */
+.ed-section-title {
+  text-align: center;
+  font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+  font-weight: 800;
+  color: #2B0A00;
+  margin: 0 0 .9rem;
+}
+.ed-overlap-box {
+  background: #FFFFFF;
+  border: 1.5px solid #EAD8C9;
+  border-radius: 16px;
+  padding: .9rem 1.1rem;
+  margin: .9rem 0;
+  font-variant-numeric: tabular-nums;
+}
+.ed-overlap-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: #F4E6D8;
+  overflow: hidden;
+  margin: .5rem 0;
+}
+.ed-overlap-fill {
+  display: block;
+  height: 100%;
+  background: #D9480F;
+  border-radius: 999px;
+}
+.ed-metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .8rem;
+  margin: .75rem 0 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.ed-metric-card {
+  background: #FFFFFF;
+  border: 1.5px solid #EAD8C9;
+  border-radius: 16px;
+  padding: .85rem 1rem;
+}
+.ed-metric-label {
+  font-size: .74rem;
+  font-weight: 700;
+  color: #7A1F0B;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: .45rem;
+}
+.ed-metric-row {
   display: flex;
-  flex-wrap: wrap;
-  gap: .55rem .9rem;
-  margin-top: .75rem;
-  font-size: .75rem;
-  color: #5d473a;
-  font-weight: 600;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: .86rem;
+  margin-top: .22rem;
 }
+.ed-metric-row strong { font-size: 1.08rem; font-weight: 800; color: #2B0A00; }
 
-/* Footer minimalis */
-.ed-foot-line {
-  margin-top: 2.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid #eadcd0;
-  text-align: center;
-  font-size: .76rem;
-  color: #7c6a5e;
-}
-.ed-home-foot {
-  margin-top: 4rem;
-  text-align: center;
-  font-size: .76rem;
-  color: #6b5649;
-}
-
-@media (max-width: 720px) {
-  .block-container { padding: .75rem .9rem 1.8rem; }
-  .ed-home-wrap { padding: clamp(2rem, 7vh, 3.5rem) 0 1rem; }
-  .ed-home-title { font-size: clamp(1.8rem, 8vw, 2.55rem); }
-  .ed-home-subtitle { font-size: .9rem; }
-  .st-key-home_search_form [data-testid="stForm"],
-  .st-key-results_search_form [data-testid="stForm"],
-  .st-key-compare_search_form [data-testid="stForm"] {
-    padding: .4rem !important;
-    border-radius: 18px !important;
-  }
-  .st-key-home_search_form [data-testid="stForm"] [data-testid="stHorizontalBlock"],
-  .st-key-results_search_form [data-testid="stForm"] [data-testid="stHorizontalBlock"],
-  .st-key-compare_search_form [data-testid="stForm"] [data-testid="stHorizontalBlock"] {
-    align-items: stretch !important;
-    gap: .3rem !important;
-  }
-  .st-key-home_search_form [data-testid="stFormSubmitButton"] button,
-  .st-key-results_search_form [data-testid="stFormSubmitButton"] button,
-  .st-key-compare_search_form [data-testid="stFormSubmitButton"] button {
-    min-height: 2.5rem !important;
-  }
+@media (max-width: 820px) {
+  .block-container { padding: .85rem .95rem 1.5rem !important; }
+  .ed-metric-grid { grid-template-columns: repeat(2, 1fr); }
 }
 """
 
@@ -662,22 +607,8 @@ def load_images() -> dict[str, str]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@st.cache_data
-def _bg_data_uri() -> str:
-    bg_path = Path(__file__).parent / "static" / "img" / "bg-gradient.jpg"
-    if not bg_path.exists():
-        return ""
-    encoded = base64.b64encode(bg_path.read_bytes()).decode("ascii")
-    return f"data:image/jpeg;base64,{encoded}"
-
-
 def _safe(value: Any) -> str:
     return html.escape(str(value or ""), quote=True)
-
-
-def _category_class(value: Any) -> str:
-    slug = re.sub(r"[^a-z0-9-]+", "-", str(value or "budaya").lower()).strip("-")
-    return f"cat-{slug or 'budaya'}"
 
 
 def _location(document: dict[str, Any]) -> str:
@@ -707,26 +638,24 @@ def _clean_text_noise(text: str) -> str:
     return value
 
 
-def _clean_snippet_highlight(snippet_html: str) -> str:
-    """Bersihkan boilerplate Eventbanget dan hindari highlight di tengah kata."""
+def _clean_snippet(snippet_html: str) -> str:
     plain = re.sub(r"</?mark>", "", snippet_html or "")
-    plain = _clean_text_noise(plain)
-    return _safe(plain)
+    return _safe(_clean_text_noise(plain))
 
 
 def _detail_two_paragraphs(item: dict[str, Any]) -> list[str]:
-    """Ringkas deskripsi/isi menjadi tepat maksimal 2 paragraf kalimat utuh agar muat 1 layar."""
+    """Ringkas deskripsi menjadi tepat 2 paragraf kalimat utuh agar muat 1 layar."""
     raw_body = _clean_text_noise(item.get("body") or "")
     raw_desc = _clean_text_noise(item.get("description") or "")
     source_text = raw_body if len(raw_body) >= len(raw_desc) else raw_desc
     if not source_text:
-        return ["Detail kegiatan belum tersedia pada ringkasan korpus. Silakan kunjungi situs resmi event."]
+        return ["Ringkasan kegiatan tidak tersedia. Buka situs resmi untuk informasi lengkap."]
 
     sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", source_text) if len(s.strip()) >= 12]
     if not sentences:
-        return [source_text[:220]]
+        return [source_text[:200]]
 
-    def _build_para(start_idx: int, max_chars: int = 195) -> tuple[str, int]:
+    def _build_para(start_idx: int, max_chars: int) -> tuple[str, int]:
         chosen: list[str] = []
         total = 0
         idx = start_idx
@@ -761,7 +690,7 @@ def _photo_html(
     category: str,
     date_label: str,
     images: dict[str, str],
-    css_class: str = "ed-thumb-box",
+    css_class: str = "ed-thumb",
 ) -> str:
     url = images.get(doc_id)
     fallback = (
@@ -777,12 +706,6 @@ def _photo_html(
         f'onerror="this.parentElement.innerHTML=\'{escaped_fallback}\';" />'
         f"</div>"
     )
-
-
-def _go_home() -> None:
-    st.session_state["nav_page"] = "Jelajah"
-    st.session_state["active_search"] = False
-    st.session_state.pop("selected_doc_id", None)
 
 
 def _switch_tab(tab: str) -> None:
@@ -806,63 +729,19 @@ def _set_query(query: str, aceh_only: bool = False, sync_results: bool = False) 
     st.session_state.pop("selected_doc_id", None)
 
 
-def _render_styles(is_clean_home: bool) -> None:
-    stylesheet = Path(__file__).parent / "static" / "css" / "style.css"
-    css = stylesheet.read_text(encoding="utf-8")
-    bg_uri = _bg_data_uri()
-    if bg_uri:
-        if is_clean_home:
-            bg_css = (
-                '[data-testid="stAppViewContainer"], [data-testid="stMain"] {'
-                "background: linear-gradient(180deg, rgba(255,252,249,.08) 0%, "
-                "rgba(255,252,249,.58) 52%, rgba(255,252,249,.94) 82%, #fffcf9 100%), "
-                f'url("{bg_uri}") center top / cover no-repeat fixed, #fffcf9;'
-                "}"
-            )
-        else:
-            bg_css = (
-                '[data-testid="stAppViewContainer"], [data-testid="stMain"] {'
-                "background: linear-gradient(180deg, rgba(255,252,249,.62) 0%, "
-                "rgba(255,252,249,.96) 240px, #fffcf9 420px), "
-                f'url("{bg_uri}") top center / cover no-repeat fixed, #fffcf9;'
-                "}"
-            )
-    else:
-        bg_css = ""
-    st.markdown(f"<style>{css}\n{CSS_OVERRIDES}\n{bg_css}</style>", unsafe_allow_html=True)
-
-
-def _render_header() -> str:
-    current = st.session_state.get("nav_page", "Jelajah")
-    brand_col, spacer_col, *tab_cols = st.columns([1.85, 0.45, 0.85, 0.9, 1.1, 0.85], vertical_alignment="center")
-    with brand_col:
-        st.button("● EventDesk", key="brand_home_btn", on_click=_go_home)
-    for col, tab in zip(tab_cols, NAV_TABS):
-        with col:
-            key_prefix = "nav_active_" if current == tab else "nav_idle_"
+def _render_left_rail(current: str) -> None:
+    with st.container(key="left_nav_rail"):
+        st.markdown('<div class="ed-rail-brand">EventDesk</div>', unsafe_allow_html=True)
+        for tab_key, label, icon in NAV_ITEMS:
+            prefix = "nav_active_" if current == tab_key else "nav_idle_"
             st.button(
-                tab,
-                key=f"{key_prefix}{tab}",
+                label,
+                icon=icon,
+                key=f"{prefix}{tab_key}",
                 use_container_width=True,
                 on_click=_switch_tab,
-                args=(tab,),
+                args=(tab_key,),
             )
-    return current
-
-
-def _render_footer(stats: dict[str, Any], is_clean_home: bool, is_detail: bool) -> None:
-    if is_detail:
-        return
-    if is_clean_home:
-        st.markdown(
-            '<p class="ed-home-foot">EventDesk · Penelusuran Informasi 2026</p>',
-            unsafe_allow_html=True,
-        )
-        return
-    st.markdown(
-        f'<p class="ed-foot-line">EventDesk · {stats["total"]} dokumen budaya Indonesia · Kelompok 9</p>',
-        unsafe_allow_html=True,
-    )
 
 
 def _render_search_form(key: str, initial_query: str = "", target: str = "search") -> None:
@@ -870,16 +749,16 @@ def _render_search_form(key: str, initial_query: str = "", target: str = "search
     if input_key not in st.session_state:
         st.session_state[input_key] = initial_query
     with st.form(key, clear_on_submit=False):
-        q_col, btn_col = st.columns([5.6, 1.15], vertical_alignment="center")
+        q_col, btn_col = st.columns([5.5, 1.25], vertical_alignment="center")
         with q_col:
             query = st.text_input(
                 "Cari event budaya",
-                placeholder="Cari festival, konser, tari tradisional, kota, atau bulan…",
+                placeholder="Cari festival, konser, tari, kota, atau bulan…",
                 label_visibility="collapsed",
                 key=input_key,
             )
         with btn_col:
-            submitted = st.form_submit_button("Cari", type="primary", use_container_width=True)
+            submitted = st.form_submit_button("Cari", icon=":material/search:", use_container_width=True)
     if submitted:
         if target == "compare":
             st.session_state["compare_query"] = query.strip()
@@ -890,47 +769,20 @@ def _render_search_form(key: str, initial_query: str = "", target: str = "search
 
 def _render_home() -> None:
     st.markdown(
-        '<div class="ed-home-wrap">'
-        '<p class="ed-home-kicker">Penelusuran agenda budaya Indonesia</p>'
-        '<h1 class="ed-home-title">Temukan event budaya <span>yang kamu cari.</span></h1>'
-        '<p class="ed-home-subtitle">Cari festival, pertunjukan, pameran, dan agenda budaya '
-        'berdasarkan kata kunci, lokasi, kategori, atau waktu.</p>'
-        "</div>",
+        '<div class="ed-home-stage"><h1 class="ed-wordmark">EventDesk</h1></div>',
         unsafe_allow_html=True,
     )
     _render_search_form("home_search_form")
-    st.markdown(
-        '<p class="ed-home-search-note">Coba kata kunci berikut</p>',
-        unsafe_allow_html=True,
-    )
-    examples = [
-        "Festival budaya Aceh",
-        "Pameran Desember 2026",
-        "Konser musik Jakarta",
-    ]
-    with st.container(key="home_examples"):
-        example_columns = st.columns(len(examples))
-        for column, query in zip(example_columns, examples):
-            with column:
-                st.button(
-                    query,
-                    key=f"home_example_{query}",
-                    use_container_width=True,
-                    on_click=_set_query,
-                    args=(query,),
-                    kwargs={"sync_results": True},
-                )
 
 
 def _render_result_card(hit: Any, images: dict[str, str]) -> None:
     document = hit.document
     item = _decorate(document)
     doc_id = str(item.get("doc_id") or "")
-    aceh = '<span class="pill pill-aceh">Aceh</span>' if item.get("is_aceh") else ""
     url = _source_url(item)
-    snippet_clean = _clean_snippet_highlight(hit.snippet or "")
+    snippet_clean = _clean_snippet(hit.snippet or "")
 
-    st.markdown('<div class="ed-result-card-wrap">', unsafe_allow_html=True)
+    st.markdown('<div class="ed-result-card">', unsafe_allow_html=True)
     with st.container(border=True):
         thumb_col, body_col, action_col = st.columns([1.25, 4.15, 1.15], vertical_alignment="center")
         with thumb_col:
@@ -945,22 +797,18 @@ def _render_result_card(hit: Any, images: dict[str, str]) -> None:
                 unsafe_allow_html=True,
             )
         with body_col:
-            score_pill = f'<span class="ed-score-badge">Skor {hit.score:.3f}</span>' if hit.score > 0 else ""
+            score_part = f" · Skor {hit.score:.3f}" if hit.score > 0 else ""
             st.markdown(
-                f'<div class="ed-card-title">{_safe(item.get("title") or "Tanpa judul")} {aceh}</div>'
-                f'<div class="ed-card-meta"><span>{_safe(item.get("date_label"))}</span><span>·</span>'
-                f'<span>{_safe(_location(item))}</span><span>·</span>'
-                f'<span class="cat-name"><i class="cat-dot {_category_class(item.get("category"))}"></i>'
-                f'{_safe(item.get("category"))}</span><span>·</span><span>{_safe(item.get("source"))}</span></div>'
-                f'<div class="ed-card-snippet">{snippet_clean}</div>'
-                f'<div class="ed-card-foot">'
-                f'<span class="status-pill status-{_safe(item.get("status"))}">{_safe(item.get("status_label"))}</span>'
-                f"{score_pill}</div>",
+                f'<div class="ed-card-title">{_safe(item.get("title") or "Tanpa judul")}</div>'
+                f'<div class="ed-card-meta">{_safe(item.get("date_label"))} · '
+                f'{_safe(_location(item))} · {_safe(item.get("category"))} · '
+                f'{_safe(item.get("source"))}{score_part}</div>'
+                f'<div class="ed-card-snippet">{snippet_clean}</div>',
                 unsafe_allow_html=True,
             )
         with action_col:
             st.button(
-                "Detail →",
+                "Detail",
                 key=f"result_detail_{doc_id}",
                 use_container_width=True,
                 on_click=_open_detail,
@@ -979,7 +827,7 @@ def _render_search(search_engine: SearchEngine, images: dict[str, str]) -> None:
     _render_search_form("results_search_form", initial_query=st.session_state.get("active_query", ""))
 
     st.markdown("<div style='height:.65rem'></div>", unsafe_allow_html=True)
-    controls = st.columns([1, 1, 1, 1, 0.85], vertical_alignment="bottom")
+    controls = st.columns([1.05, 1, 1, 1, 0.75], vertical_alignment="bottom")
     with controls[0]:
         algorithm = st.selectbox(
             "Algoritma",
@@ -1010,35 +858,26 @@ def _render_search(search_engine: SearchEngine, images: dict[str, str]) -> None:
     has_manual_filter = any((category != "Semua", province != "Semua", status != "Semua", aceh_only))
     page_size = 10
     page_number = st.session_state.get("results_page", 1)
-    response = search_engine.search(
-        query,
-        algorithm=algorithm,
-        top_k=page_size,
-        offset=(page_number - 1) * page_size,
-        category=None if category == "Semua" else category,
-        province=None if province == "Semua" else province,
-        status=None if status == "Semua" else status,
-        aceh_only=aceh_only,
-        date_from=CORPUS_START if not query and not has_manual_filter else None,
-        date_to=CORPUS_END if not query and not has_manual_filter else None,
-    )
-    total_pages = max(1, (response.total + page_size - 1) // page_size)
-    algo_name = "Okapi BM25" if algorithm == "bm25" else "TF-IDF Cosine"
-    heading_text = f"“{_safe(query)}”" if query else (_safe(category) if category != "Semua" else "Semua Agenda Budaya")
-    terms_html = "".join(f'<span class="ed-term-chip">{_safe(t)}</span>' for t in response.parsed.terms)
-    terms_block = f'<div class="ed-terms-center">{terms_html}</div>' if terms_html else ""
+    with st.spinner("Mencari…"):
+        response = search_engine.search(
+            query,
+            algorithm=algorithm,
+            top_k=page_size,
+            offset=(page_number - 1) * page_size,
+            category=None if category == "Semua" else category,
+            province=None if province == "Semua" else province,
+            status=None if status == "Semua" else status,
+            aceh_only=aceh_only,
+            date_from=CORPUS_START if not query and not has_manual_filter else None,
+            date_to=CORPUS_END if not query and not has_manual_filter else None,
+        )
 
-    st.markdown(
-        f'<div class="ed-results-center">'
-        f'<p class="ed-kicker">Hasil Pencarian · {algo_name}</p>'
-        f"<h2>{heading_text}</h2>"
-        f'<p class="ed-sub"><strong>{response.total}</strong> kegiatan ditemukan dalam {response.elapsed_ms:.1f} ms</p>'
-        f"{terms_block}</div>",
-        unsafe_allow_html=True,
-    )
+    total_pages = max(1, (response.total + page_size - 1) // page_size)
+    heading_text = _safe(query) if query else (_safe(category) if category != "Semua" else "Semua Agenda")
+    st.markdown(f'<h2 class="ed-search-heading">{heading_text}</h2>', unsafe_allow_html=True)
 
     if not response.hits:
-        st.info("Tidak ada event yang cocok. Coba kata kunci lebih umum atau ubah filter.")
+        st.info("Tidak ada agenda yang cocok dengan kata kunci atau filter tersebut.")
         return
 
     for hit in response.hits:
@@ -1052,8 +891,8 @@ def _render_search(search_engine: SearchEngine, images: dict[str, str]) -> None:
                 st.rerun()
         with info_col:
             st.markdown(
-                f'<p style="text-align:center;font-size:.82rem;font-weight:600;color:#5d473a;margin:0;">'
-                f"Halaman {page_number} / {total_pages}</p>",
+                f'<p class="tabular" style="text-align:center;font-size:.84rem;font-weight:700;color:#7A1F0B;margin:0;">'
+                f"{page_number} / {total_pages}</p>",
                 unsafe_allow_html=True,
             )
         with next_col:
@@ -1101,7 +940,7 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
     idx = st.session_state["cal_month_idx"]
     year, month = CORPUS_MONTHS[idx]
 
-    top_left, top_mid, top_right = st.columns([1.3, 2.0, 1.1], vertical_alignment="center")
+    top_left, top_mid, top_right = st.columns([1.15, 2.2, 0.9], vertical_alignment="center")
     with top_left:
         c_prev, c_next = st.columns(2)
         with c_prev:
@@ -1116,8 +955,8 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
                 st.rerun()
     with top_mid:
         st.markdown(
-            f'<h2 style="text-align:center;margin:0;font-size:1.55rem;font-weight:800;">'
-            f'{MONTH_LONG[month]} {year}</h2>',
+            f'<h2 style="text-align:center;margin:0;font-size:1.45rem;font-weight:800;">'
+            f"{MONTH_LONG[month]} {year}</h2>",
             unsafe_allow_html=True,
         )
     with top_right:
@@ -1134,9 +973,10 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
             selected_date = date(year, month, 1)
         st.session_state["cal_selected_date"] = selected_date
 
-    cal_col, list_col = st.columns([1.18, 1.0], gap="large")
+    # Dua panel dengan tinggi IDENTIK (510px) agar sejajar sempurna & hanya isi kartu kanan yang scroll
+    cal_col, list_col = st.columns([1.05, 1.05], gap="medium")
     with cal_col:
-        with st.container(border=True):
+        with st.container(height=510, border=True):
             st.markdown(
                 '<div class="ed-cal-weekdays">'
                 + "".join(f"<span>{d}</span>" for d in DAY_NAMES_ID)
@@ -1149,19 +989,17 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
                 for col, day_obj in zip(cols, week):
                     with col:
                         if day_obj.month != month:
-                            st.markdown('<div style="height:3.15rem;"></div>', unsafe_allow_html=True)
+                            st.markdown('<div style="height:2.85rem;"></div>', unsafe_allow_html=True)
                             continue
                         day_events = by_day.get(day_obj, [])
-                        seen_dots: list[str] = []
-                        for ev in day_events:
-                            dot = CATEGORY_DOT.get(str(ev.get("category") or "Budaya"), ("🟤", "#9a3412"))[0]
-                            if dot not in seen_dots:
-                                seen_dots.append(dot)
-                        dots_line = "".join(seen_dots[:2]) + ("+" if len(seen_dots) > 2 else "") if seen_dots else "·"
-                        label = f"{day_obj.day}\n{dots_line}"
-                        prefix = "cal_day_sel_" if day_obj == selected_date else ("cal_day_today_" if day_obj == TODAY else "cal_day_")
+                        if day_obj == selected_date:
+                            prefix = "cal_day_sel_"
+                        elif day_obj == TODAY:
+                            prefix = "cal_day_today_"
+                        else:
+                            prefix = "cal_day_"
                         if st.button(
-                            label,
+                            str(day_obj.day),
                             key=f"{prefix}{day_obj.isoformat()}",
                             disabled=not day_events,
                             use_container_width=True,
@@ -1169,92 +1007,82 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
                             st.session_state["cal_selected_date"] = day_obj
                             st.rerun()
 
-            st.markdown(
-                '<div class="ed-cal-legend">'
-                "<span>🟠 Musik</span><span>🟡 Festival</span><span>🔴 Tari</span>"
-                "<span>🟣 Teater</span><span>🟢 Kuliner/Workshop</span><span>🔵 Pameran/Film</span><span>🟤 Budaya</span>"
-                "</div>",
-                unsafe_allow_html=True,
-            )
-
     with list_col:
         day_events = by_day.get(selected_date, [])
         day_heading = f"{WEEKDAY_LONG_ID[selected_date.weekday()]}, {selected_date.day} {MONTH_LONG[selected_date.month]} {selected_date.year}"
-        with st.container(border=True):
+        with st.container(height=510, border=True):
             st.markdown(
-                f'<p style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c2410c;margin:0;">Agenda Tanggal</p>'
-                f'<h3 style="margin:.15rem 0 .25rem;font-size:1.25rem;">{day_heading}</h3>'
-                f'<p style="font-size:.82rem;color:#6b5649;margin:0 0 .85rem;">{len(day_events)} event dijadwalkan</p>',
+                f'<h3 class="tabular" style="margin:.1rem 0 .2rem;font-size:1.18rem;color:#2B0A00;">{day_heading}</h3>'
+                f'<p class="tabular" style="font-size:.8rem;color:#7A1F0B;font-weight:600;margin:0 0 .75rem;">{len(day_events)} agenda</p>',
                 unsafe_allow_html=True,
             )
             if not day_events:
-                st.info("Tidak ada event tercatat pada tanggal ini.")
-            for ev in day_events[:6]:
+                st.info("Tidak ada agenda pada tanggal ini.")
+            for ev in day_events:
                 item = _decorate(ev)
                 doc_id = str(item.get("doc_id") or "")
                 url = _source_url(item)
                 with st.container(border=True):
-                    c_img, c_txt, c_btn = st.columns([1.0, 2.35, 1.25], vertical_alignment="center")
+                    c_img, c_txt, c_btn = st.columns([1.05, 2.35, 1.15], vertical_alignment="center")
                     with c_img:
                         st.markdown(
-                            _photo_html(doc_id, str(item.get("title") or ""), str(item.get("category") or ""), str(item.get("date_label") or ""), images),
+                            _photo_html(
+                                doc_id,
+                                str(item.get("title") or ""),
+                                str(item.get("category") or ""),
+                                str(item.get("date_label") or ""),
+                                images,
+                            ),
                             unsafe_allow_html=True,
                         )
                     with c_txt:
-                        aceh_badge = ' <span class="pill pill-aceh">Aceh</span>' if item.get("is_aceh") else ""
                         st.markdown(
-                            f'<div style="font-weight:700;font-size:.9rem;color:#1c120d;line-height:1.28;margin-bottom:.2rem;">'
-                            f'{_safe(item.get("title"))}{aceh_badge}</div>'
-                            f'<div style="font-size:.76rem;color:#6b5649;">{_safe(_location(item))} · {_safe(item.get("category"))}</div>',
+                            f'<div style="font-weight:700;font-size:.9rem;color:#2B0A00;line-height:1.28;margin-bottom:.18rem;">'
+                            f'{_safe(item.get("title"))}</div>'
+                            f'<div style="font-size:.76rem;color:#7A1F0B;">{_safe(_location(item))} · {_safe(item.get("category"))}</div>',
                             unsafe_allow_html=True,
                         )
                     with c_btn:
-                        st.button("Detail", key=f"cal_detail_{doc_id}", use_container_width=True, on_click=_open_detail, args=(doc_id,))
+                        st.button(
+                            "Detail",
+                            key=f"cal_detail_{doc_id}",
+                            use_container_width=True,
+                            on_click=_open_detail,
+                            args=(doc_id,),
+                        )
                         if url:
-                            st.markdown(f'<a class="ed-ext-link" href="{_safe(url)}" target="_blank" rel="noopener noreferrer">Situs ↗</a>', unsafe_allow_html=True)
+                            st.markdown(
+                                f'<a class="ed-ext-link" href="{_safe(url)}" target="_blank" rel="noopener noreferrer">Situs ↗</a>',
+                                unsafe_allow_html=True,
+                            )
 
 
 def _render_detail(document: dict[str, Any], images: dict[str, str]) -> None:
     item = _decorate(document)
     doc_id = str(item.get("doc_id") or "")
-    status = _safe(item.get("status"))
     category = _safe(item.get("category") or "Budaya")
     url = _source_url(item)
     paragraphs = _detail_two_paragraphs(item)
 
-    top_back, top_src = st.columns([1, 3], vertical_alignment="center")
-    with top_back:
-        if st.button("← Kembali", key="detail_back"):
-            st.session_state.pop("selected_doc_id", None)
-            st.rerun()
-    with top_src:
-        st.markdown(
-            f'<p style="text-align:right;font-size:.8rem;color:#6b5649;margin:0;">Sumber: <strong>{_safe(item.get("source"))}</strong></p>',
-            unsafe_allow_html=True,
-        )
+    if st.button("← Kembali", key="detail_back"):
+        st.session_state.pop("selected_doc_id", None)
+        st.rerun()
 
-    badges = (
-        f'<span class="cat-pill {_category_class(category)}">{category}</span>'
-        + ('<span class="pill pill-aceh">Aceh</span>' if item.get("is_aceh") else "")
-        + f'<span class="status-pill status-{status}">{_safe(item.get("status_label"))}</span>'
-    )
     paras_html = "".join(f'<p class="ed-detail-para">{_safe(p)}</p>' for p in paragraphs)
-    tags_html = "".join(f'<span class="ed-detail-tag">{_safe(t)}</span>' for t in (item.get("tags") or [])[:4])
     cta_html = (
         f'<a class="ed-cta-primary" href="{_safe(url)}" target="_blank" rel="noopener noreferrer">Buka Situs Event ↗</a>'
         if url
-        else '<span class="ed-score-badge">URL sumber tidak tersedia</span>'
+        else ""
     )
 
     with st.container(border=True):
-        left_col, right_col = st.columns([1.32, 1.0], gap="large", vertical_alignment="center")
+        left_col, right_col = st.columns([1.3, 1.0], gap="large", vertical_alignment="center")
         with left_col:
             st.markdown(
-                f'<div class="ed-detail-badges">{badges}</div>'
+                f'<span class="ed-detail-cat">{category}</span>'
                 f'<h1 class="ed-detail-title">{_safe(item.get("title"))}</h1>'
-                f'<p class="ed-detail-meta">{_safe(item.get("date_label"))} &nbsp;·&nbsp; {_safe(_location(item))} &nbsp;·&nbsp; {_safe(item.get("source"))}</p>'
+                f'<p class="ed-detail-meta">{_safe(item.get("date_label"))} · {_safe(_location(item))} · {_safe(item.get("source"))}</p>'
                 f"{paras_html}"
-                f'<div class="ed-detail-tags">{tags_html}</div>'
                 f"<div>{cta_html}</div>",
                 unsafe_allow_html=True,
             )
@@ -1274,35 +1102,32 @@ def _render_detail(document: dict[str, Any], images: dict[str, str]) -> None:
 
 def _render_evaluation() -> None:
     st.markdown(
-        '<div class="ed-results-center" style="margin-top:2rem;">'
-        '<p class="ed-kicker">Evaluasi Benchmark</p>'
-        "<h2>Ukuran Relevansi (BM25 vs TF-IDF)</h2></div>",
+        '<h3 style="text-align:center;margin:1.75rem 0 .6rem;font-size:1.25rem;color:#2B0A00;">Evaluasi Kinerja Retrieval</h3>',
         unsafe_allow_html=True,
     )
     evaluation_path = Path(EVALUATION_PATH)
     if not evaluation_path.exists():
-        st.warning("Evaluasi belum dijalankan (`python scripts/evaluate.py`).")
+        st.warning("Data evaluasi belum tersedia (`python scripts/evaluate.py`).")
         return
 
     evaluation = json.loads(evaluation_path.read_text(encoding="utf-8"))
     summary = evaluation["summary"]
-    k_choice = st.radio("Cutoff Metrik", ["k = 5", "k = 10"], horizontal=True, key="eval_cutoff")
+    k_choice = st.radio("Batas Peringkat", ["k = 5", "k = 10"], horizontal=True, key="eval_cutoff")
     suffix = "5" if k_choice == "k = 5" else "10"
-    metric_names = [("map", "MAP"), (f"p@{suffix}", f"P@{suffix}"), (f"r@{suffix}", f"R@{suffix}"), (f"f1@{suffix}", f"F1@{suffix}")]
+    metric_names = [("map", "MAP"), (f"p@{suffix}", f"Precision@{suffix}"), (f"r@{suffix}", f"Recall@{suffix}"), (f"f1@{suffix}", f"F1@{suffix}")]
 
-    cards = []
-    for key, label in metric_names:
-        cards.append(
-            f'<div class="eval-card"><p class="eval-label">{label}</p>'
-            f'<div class="eval-row"><span class="eval-algo algo-bm25">BM25</span><strong>{summary["bm25"][key]:.3f}</strong></div>'
-            f'<div class="eval-row"><span class="eval-algo algo-tfidf">TF-IDF</span><strong>{summary["tfidf"][key]:.3f}</strong></div></div>'
-        )
-    st.markdown(f'<div class="eval-cards">{"".join(cards)}</div>', unsafe_allow_html=True)
+    cards = [
+        f'<div class="ed-metric-card"><div class="ed-metric-label">{label}</div>'
+        f'<div class="ed-metric-row"><span>Okapi BM25</span><strong>{summary["bm25"][key]:.3f}</strong></div>'
+        f'<div class="ed-metric-row"><span>TF-IDF Cosine</span><strong>{summary["tfidf"][key]:.3f}</strong></div></div>'
+        for key, label in metric_names
+    ]
+    st.markdown(f'<div class="ed-metric-grid">{"".join(cards)}</div>', unsafe_allow_html=True)
 
     rows = [
         {
             "Query": row["query"],
-            "Rel.": row["relevant_total"],
+            "Rel": row["relevant_total"],
             "AP BM25": row["bm25"]["ap"],
             "AP TF-IDF": row["tfidf"]["ap"],
             f"P@{suffix} BM25": row["bm25"][f"p@{suffix}"],
@@ -1313,26 +1138,19 @@ def _render_evaluation() -> None:
         for row in evaluation.get("queries", [])
     ]
     st.dataframe(rows, hide_index=True, use_container_width=True)
-    qrels_count = len(json.loads(Path(QRELS_PATH).read_text(encoding="utf-8")).get("queries") or []) if Path(QRELS_PATH).exists() else 0
-    st.caption(f"Dihitung pada {qrels_count} query · korpus {evaluation.get('corpus_size', 0)} dokumen.")
 
 
 def _render_comparison(search_engine: SearchEngine) -> None:
-    st.markdown(
-        '<div class="ed-results-center" style="margin-top:.5rem;">'
-        '<p class="ed-kicker">Laboratorium Pencarian</p>'
-        "<h2>Perbandingan Okapi BM25 vs TF-IDF Cosine</h2></div>",
-        unsafe_allow_html=True,
-    )
+    st.markdown('<h2 class="ed-section-title">Perbandingan BM25 &amp; TF-IDF</h2>', unsafe_allow_html=True)
     _render_search_form("compare_search_form", initial_query=st.session_state.get("compare_query", ""), target="compare")
 
-    st.markdown("<div style='height:.65rem'></div>", unsafe_allow_html=True)
+    st.markdown("<div style='height:.6rem'></div>", unsafe_allow_html=True)
     presets = [
         ("Musik", "event yang banyak agenda musik nya"),
         ("Tari Aceh", "festival tari tradisional aceh"),
-        ("Pameran seni", "pameran seni desember 2026"),
+        ("Pameran Seni", "pameran seni desember 2026"),
     ]
-    c_cols = st.columns([1, 1, 1, 1.3, 0.9], vertical_alignment="bottom")
+    c_cols = st.columns([1, 1, 1, 1.3, 0.85], vertical_alignment="bottom")
     for col, (label, q_val) in zip(c_cols[:3], presets):
         with col:
             st.button(
@@ -1346,43 +1164,55 @@ def _render_comparison(search_engine: SearchEngine) -> None:
     with c_cols[4]:
         aceh_only = st.checkbox("Hanya Aceh", key="compare_aceh")
 
-    query = st.session_state.get("compare_query", "")
+    query = st.session_state.get("compare_query", "").strip()
     if query:
-        responses = search_engine.compare(query, top_k=8, category=None if category == "Semua" else category, aceh_only=aceh_only)
+        with st.spinner("Membandingkan peringkat…"):
+            responses = search_engine.compare(
+                query,
+                top_k=8,
+                category=None if category == "Semua" else category,
+                aceh_only=aceh_only,
+            )
         bm25_ids = {hit.document["doc_id"] for hit in responses["bm25"].hits}
         tfidf_ids = {hit.document["doc_id"] for hit in responses["tfidf"].hits}
         union, shared = bm25_ids | tfidf_ids, bm25_ids & tfidf_ids
         percent = 100 * len(shared) / len(union) if union else 0
         st.markdown(
-            f'<div class="overlap-card"><div class="overlap-numbers"><strong>{len(shared)} / {len(union)}</strong>'
-            f'<span>dokumen unik sama di 8 teratas ({percent:.1f}%)</span></div>'
-            f'<div class="overlap-bar"><span class="bar-same" style="width:{percent:.1f}%"></span></div>'
-            f'<div class="overlap-legend"><span>{len(shared)} sama</span>'
-            f'<span>{len(bm25_ids - shared)} hanya BM25</span><span>{len(tfidf_ids - shared)} hanya TF-IDF</span></div></div>',
+            f'<div class="ed-overlap-box">'
+            f'<div style="display:flex;justify-content:space-between;align-items:baseline;">'
+            f'<strong style="color:#2B0A00;">Irisan Hasil Top-8</strong>'
+            f'<span style="color:#7A1F0B;font-weight:700;">{len(shared)} / {len(union)} dokumen sama ({percent:.1f}%)</span></div>'
+            f'<div class="ed-overlap-bar"><span class="ed-overlap-fill" style="width:{percent:.1f}%"></span></div>'
+            f'<div style="display:flex;gap:1rem;font-size:.78rem;color:#7A1F0B;font-weight:600;">'
+            f'<span>Sama: {len(shared)}</span><span>Hanya BM25: {len(bm25_ids - shared)}</span>'
+            f'<span>Hanya TF-IDF: {len(tfidf_ids - shared)}</span></div></div>',
             unsafe_allow_html=True,
         )
         left, right = st.columns(2, gap="medium")
-        for col, algorithm, label in ((left, "bm25", "Okapi BM25"), (right, "tfidf", "TF-IDF Cosine")):
+        for col, algorithm, label, param_txt in (
+            (left, "bm25", "Okapi BM25", "k1=1.5 · b=0.75"),
+            (right, "tfidf", "TF-IDF Cosine", "l2-norm · cosine"),
+        ):
             with col:
                 response = responses[algorithm]
                 with st.container(border=True):
                     st.markdown(
-                        f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;">'
-                        f'<h3 style="margin:0;">{label}</h3>'
-                        f'<span class="ed-score-badge">{"k1=1.5 · b=0.75" if algorithm == "bm25" else "cosine · tf·idf"} · {response.elapsed_ms:.1f} ms</span></div>',
+                        f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;">'
+                        f'<strong style="font-size:1.05rem;color:#2B0A00;">{label}</strong>'
+                        f'<span class="tabular" style="font-size:.76rem;color:#7A1F0B;font-weight:600;">{param_txt} · {response.elapsed_ms:.1f} ms</span></div>',
                         unsafe_allow_html=True,
                     )
                     if not response.hits:
-                        st.info("Tidak ada hasil.")
+                        st.info("Tidak ada dokumen yang cocok.")
                     for rank, hit in enumerate(response.hits, start=1):
                         item = _decorate(hit.document)
                         doc_id = str(item.get("doc_id") or "")
-                        r_txt, r_btn = st.columns([3.8, 1.1], vertical_alignment="center")
+                        r_txt, r_btn = st.columns([3.9, 1.1], vertical_alignment="center")
                         with r_txt:
                             st.markdown(
-                                f'<div style="padding:.35rem 0;border-bottom:1px solid #f2e8df;">'
-                                f'<strong style="font-size:.86rem;color:#1c120d;">#{rank} {_safe(item.get("title"))}</strong><br>'
-                                f'<span style="font-size:.75rem;color:#6b5649;">{_safe(item.get("date_label"))} · {_safe(_location(item))} · Skor {hit.score:.3f}</span></div>',
+                                f'<div class="tabular" style="padding:.35rem 0;border-bottom:1px solid #F2E7DD;">'
+                                f'<strong style="font-size:.86rem;color:#2B0A00;">#{rank} {_safe(item.get("title"))}</strong><br>'
+                                f'<span style="font-size:.75rem;color:#7A1F0B;">{_safe(item.get("date_label"))} · {_safe(_location(item))} · Skor {hit.score:.3f}</span></div>',
                                 unsafe_allow_html=True,
                             )
                         with r_btn:
@@ -1393,24 +1223,20 @@ def _render_comparison(search_engine: SearchEngine) -> None:
 
 def _render_about(search_engine: SearchEngine, stats: dict[str, Any]) -> None:
     meta = search_engine.meta
-    st.markdown(
-        '<div class="ed-results-center" style="margin-top:.5rem;">'
-        '<p class="ed-kicker">Tentang EventDesk</p>'
-        "<h2>Mesin Pencari Agenda Budaya Indonesia</h2>"
-        '<p class="ed-sub">Proyek Mata Kuliah Penelusuran Informasi 2026 · Kelompok 9</p></div>',
-        unsafe_allow_html=True,
-    )
-    metrics = [
-        (stats["total"], "dokumen", "1 halaman = 1 dokumen"),
-        (stats["aceh"], "dokumen Aceh", "kurasi wilayah Aceh"),
-        (len(stats["sources"]), "sumber", "pemerintah, media, portal event"),
-        (meta.get("vocabulary", "—"), "istilah indeks", "setelah stemming Sastrawi"),
+    st.markdown('<h2 class="ed-section-title">Tentang EventDesk</h2>', unsafe_allow_html=True)
+
+    cards = [
+        (stats["total"], "Dokumen Korpus"),
+        (stats["aceh"], "Agenda Aceh"),
+        (len(stats["sources"]), "Sumber Web"),
+        (meta.get("vocabulary", "—"), "Istilah Indeks"),
     ]
     st.markdown(
-        '<div class="about-stats">'
+        '<div class="ed-metric-grid">'
         + "".join(
-            f'<div class="metric-card"><strong>{_safe(v)}</strong><span>{_safe(l)}</span><p>{_safe(n)}</p></div>'
-            for v, l, n in metrics
+            f'<div class="ed-metric-card"><div class="ed-metric-label">{_safe(l)}</div>'
+            f'<div class="ed-metric-row"><strong>{_safe(v)}</strong></div></div>'
+            for v, l in cards
         )
         + "</div>",
         unsafe_allow_html=True,
@@ -1419,54 +1245,54 @@ def _render_about(search_engine: SearchEngine, stats: dict[str, Any]) -> None:
     with c1:
         with st.container(border=True):
             st.markdown(
-                f"### Konfigurasi Retrieval\n"
-                f"- **Algoritma:** Okapi BM25 (`k1={meta.get('k1')}`, `b={meta.get('b')}`) & TF-IDF Cosine\n"
-                f"- **Preprocessing:** Cleaning, case folding, tokenisasi, stopword removal, stemming Sastrawi\n"
-                f"- **Rata-rata panjang dokumen:** {float(meta.get('avgdl', 0)):.1f} token\n"
-                f"- **Rentang korpus:** 1 Sep 2026 – 31 Mar 2027"
+                f"### Arsitektur Mesin Pencari\n"
+                f"- **Pengindeksan:** Cleaning, case folding, tokenisasi, stopword removal, stemming Sastrawi\n"
+                f"- **Struktur Indeks:** Inverted index (`term → postings`, bobot judul 2×)\n"
+                f"- **Algoritma Retrieval:** Okapi BM25 (`k1={meta.get('k1')}`, `b={meta.get('b')}`) & TF-IDF Cosine\n"
+                f"- **Rentang Korpus:** 1 Sep 2026 – 31 Mar 2027"
             )
     with c2:
         with st.container(border=True):
             st.markdown(
-                "### Kelompok 9\n"
-                "- **Dhivanissa Putri Mela** — Crawling & kurasi korpus\n"
-                "- **Niswatul 'Azimah** — Preprocessing, indeks, TF-IDF/BM25, evaluasi\n"
+                "### Tim Pengembang\n"
+                "- **Niswatul 'Azimah** — Preprocessing, indeks, BM25 & TF-IDF, evaluasi\n"
                 "- **Ahmad Zikri Pasya** — Antarmuka, visualisasi, laporan"
             )
 
 
 def main() -> None:
-    st.set_page_config(page_title="EventDesk — Mesin Pencari Agenda Budaya", page_icon="🎭", layout="wide")
+    st.set_page_config(page_title="EventDesk", page_icon="🔍", layout="wide")
+    st.markdown(f"<style>{DESIGN_SYSTEM_CSS}</style>", unsafe_allow_html=True)
+
     search_engine = load_engine()
     images = load_images()
     stats = corpus_stats(search_engine.documents)
-    page = _render_header()
+    current = st.session_state.get("nav_page", "Jelajah")
 
-    selected_id = st.session_state.get("selected_doc_id")
-    is_detail = bool(selected_id)
-    is_clean_home = not is_detail and page == "Jelajah" and not st.session_state.get("active_search")
-    _render_styles(is_clean_home)
+    rail_col, main_col = st.columns([1.05, 5.45], gap="large")
+    with rail_col:
+        _render_left_rail(current)
 
-    if selected_id:
-        document = next((item for item in search_engine.documents if item.get("doc_id") == selected_id), None)
-        if document is None:
-            st.session_state.pop("selected_doc_id", None)
-            st.error("Dokumen tidak ditemukan di indeks.")
+    with main_col:
+        selected_id = st.session_state.get("selected_doc_id")
+        if selected_id:
+            document = next((item for item in search_engine.documents if item.get("doc_id") == selected_id), None)
+            if document is None:
+                st.session_state.pop("selected_doc_id", None)
+                st.error("Dokumen tidak ditemukan.")
+            else:
+                _render_detail(document, images)
+        elif current == "Jelajah":
+            if st.session_state.get("active_search"):
+                _render_search(search_engine, images)
+            else:
+                _render_home()
+        elif current == "Kalender":
+            _render_calendar(search_engine, images)
+        elif current == "Perbandingan":
+            _render_comparison(search_engine)
         else:
-            _render_detail(document, images)
-    elif page == "Jelajah":
-        if st.session_state.get("active_search"):
-            _render_search(search_engine, images)
-        else:
-            _render_home()
-    elif page == "Kalender":
-        _render_calendar(search_engine, images)
-    elif page == "Perbandingan":
-        _render_comparison(search_engine)
-    else:
-        _render_about(search_engine, stats)
-
-    _render_footer(stats, is_clean_home, is_detail)
+            _render_about(search_engine, stats)
 
 
 if __name__ == "__main__":
