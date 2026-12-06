@@ -7,7 +7,7 @@ import calendar
 import html
 import json
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
@@ -15,8 +15,14 @@ from urllib.parse import urlparse
 import streamlit as st
 
 from app import MONTH_LONG, MONTH_SHORT, _as_date, _decorate, corpus_stats
-from config import CORPUS_END, CORPUS_START, EVALUATION_PATH, TODAY
+from config import CORPUS_END, CORPUS_START, EVALUATION_PATH
 from engine.search import SearchEngine
+
+WIB_TZ = timezone(timedelta(hours=7))
+
+
+def _today_wib() -> date:
+    return datetime.now(WIB_TZ).date()
 
 DAY_NAMES_ID = ["SEN", "SEL", "RAB", "KAM", "JUM", "SAB", "MIN"]
 WEEKDAY_LONG_ID = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
@@ -62,9 +68,11 @@ DESIGN_SYSTEM_CSS = """
   pointer-events: none !important;
 }
 
-.block-container {
-  max-width: 1120px;
-  padding: 1.5rem 2rem 1.4rem !important;
+.block-container,
+[data-testid="stMainBlockContainer"] {
+  max-width: 1120px !important;
+  padding: 1.5rem 2rem 1.5rem !important;
+  overflow: visible !important;
 }
 
 html, body, [class*="css"], .stApp, .stMarkdown, button, input, select, textarea {
@@ -204,35 +212,38 @@ h1:not(.ed-wordmark), h2, h3, h4 {
    ========================================================================== */
 @keyframes edTextGradient {
   0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
 }
 .ed-home-stage {
-  padding: clamp(5.5rem, 19vh, 10rem) 0 2rem;
+  padding: clamp(5.5rem, 19vh, 10rem) 0 1.85rem;
   text-align: center;
+  overflow: visible;
 }
 .ed-wordmark {
   margin: 0;
+  padding: .15rem .35rem;
   display: inline-block;
-  font-size: clamp(4.6rem, 10.5vw, 7.4rem) !important;
+  font-size: clamp(2.6rem, 8.5vw, 5.8rem) !important;
   font-weight: 800 !important;
-  letter-spacing: -.055em !important;
-  line-height: .98 !important;
-  background: linear-gradient(108deg, #FFFFFF 0%, #FFE8A3 24%, #FF5D00 48%, #F4A300 72%, #FFFFFF 100%) !important;
-  background-size: 260% 260% !important;
+  letter-spacing: -.05em !important;
+  line-height: 1.02 !important;
+  background-image: linear-gradient(90deg, #FFFFFF 0%, #FFE8A3 20%, #FF5D00 45%, #F4A300 68%, #FFE8A3 85%, #FFFFFF 100%) !important;
+  background-size: 300% 100% !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
   color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  filter: drop-shadow(0 10px 32px rgba(255, 93, 0, .35));
-  animation: edTextGradient 5s ease-in-out infinite;
+  filter: drop-shadow(0 8px 28px rgba(255, 93, 0, .35));
+  animation: edTextGradient 3.6s linear infinite !important;
 }
 
 /* Target LANGSUNG [data-testid="stForm"] karena st-key berada di node yang sama! */
 [data-testid="stForm"] {
+  width: 100% !important;
   max-width: 680px !important;
+  box-sizing: border-box !important;
   margin: 0 auto !important;
-  padding: .42rem .5rem .42rem 1.45rem !important;
+  padding: .42rem .5rem .42rem 1.35rem !important;
   border: 1.5px solid rgba(255, 255, 255, .95) !important;
   border-radius: 999px !important;
   background: linear-gradient(180deg, #FFFFFF 0%, #F7F2EE 100%) !important;
@@ -475,15 +486,15 @@ h1:not(.ed-wordmark), h2, h3, h4 {
 
 .ed-cal-weekdays {
   display: grid; grid-template-columns: repeat(7, 1fr); gap: .35rem;
-  text-align: center; font-size: .72rem; font-weight: 700; color: #8F7668;
-  letter-spacing: .06em; margin: .75rem 0 .45rem;
+  text-align: center; font-size: .74rem; font-weight: 700; color: #8F7668;
+  letter-spacing: .06em; margin: 1.05rem 0 .65rem;
 }
 .stApp [class*="st-key-cal_day_"] button {
-  width: 42px !important; height: 42px !important; min-height: 42px !important;
-  margin: 0 auto !important; padding: 0 !important;
+  width: 46px !important; height: 46px !important; min-height: 46px !important;
+  margin: .18rem auto !important; padding: 0 !important;
   border-radius: 999px !important; border: 0 !important;
   background: transparent !important; color: #160703 !important;
-  font-size: .9rem !important; font-weight: 700 !important;
+  font-size: .94rem !important; font-weight: 700 !important;
   font-variant-numeric: tabular-nums !important; box-shadow: none !important;
 }
 .stApp [class*="st-key-cal_day_"] button:hover:not(:disabled) {
@@ -928,8 +939,12 @@ def _events_by_day_for_month(documents: list[dict[str, Any]], year: int, month: 
 
 
 def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> None:
+    today = _today_wib()
     if "cal_month_idx" not in st.session_state:
-        st.session_state["cal_month_idx"] = CORPUS_MONTHS.index((2026, 12))
+        if (today.year, today.month) in CORPUS_MONTHS:
+            st.session_state["cal_month_idx"] = CORPUS_MONTHS.index((today.year, today.month))
+        else:
+            st.session_state["cal_month_idx"] = CORPUS_MONTHS.index((2026, 12))
 
     idx = st.session_state["cal_month_idx"]
     year, month = CORPUS_MONTHS[idx]
@@ -937,18 +952,21 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
     by_day = _events_by_day_for_month(search_engine.documents, year, month)
     selected_date: date | None = st.session_state.get("cal_selected_date")
     if not selected_date or selected_date.year != year or selected_date.month != month:
-        if TODAY.year == year and TODAY.month == month and TODAY in by_day:
-            selected_date = TODAY
+        if today.year == year and today.month == month:
+            selected_date = today
         elif by_day:
             selected_date = sorted(by_day)[0]
         else:
             selected_date = date(year, month, 1)
         st.session_state["cal_selected_date"] = selected_date
 
-    # Dua bubble putih solid sejajar (tinggi 520px), header < Bulan Tahun > langsung di dalam kalender
+    # Jaga posisi kalender terpusat secara vertikal di tengah viewport tanpa ruang kosong berlebih
+    st.markdown('<div style="height: clamp(0.5rem, 6vh, 3.2rem);"></div>', unsafe_allow_html=True)
+
+    # Dua bubble putih solid sejajar (tinggi 560px), header < Bulan Tahun > langsung di dalam kalender
     cal_col, list_col = st.columns([1.0, 1.15], gap="large")
     with cal_col:
-        with st.container(height=520, border=True, key="cal_grid_card"):
+        with st.container(height=560, border=True, key="cal_grid_card"):
             h_prev, h_title, h_next = st.columns([0.65, 2.4, 0.65], vertical_alignment="center")
             with h_prev:
                 if st.button("‹", disabled=idx <= 0, key="cal_nav_prev"):
@@ -957,7 +975,7 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
                     st.rerun()
             with h_title:
                 st.markdown(
-                    f'<div style="text-align:center;font-size:1.15rem;font-weight:800;color:#160703;">'
+                    f'<div style="text-align:center;font-size:1.2rem;font-weight:800;color:#160703;">'
                     f"{MONTH_SHORT[month]} {year}</div>",
                     unsafe_allow_html=True,
                 )
@@ -980,22 +998,22 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
                     with col:
                         if day_obj.month != month:
                             st.markdown(
-                                f'<div style="height:42px;display:flex;align-items:center;justify-content:center;'
-                                f'color:#D2C6BC;font-size:.86rem;font-weight:500;">{day_obj.day}</div>',
+                                f'<div style="height:50px;display:flex;align-items:center;justify-content:center;'
+                                f'color:#D2C6BC;font-size:.88rem;font-weight:500;">{day_obj.day}</div>',
                                 unsafe_allow_html=True,
                             )
                             continue
                         day_events = by_day.get(day_obj, [])
                         if day_obj == selected_date:
                             prefix = "cal_day_sel_"
-                        elif day_obj == TODAY:
+                        elif day_obj == today:
                             prefix = "cal_day_today_"
                         else:
                             prefix = "cal_day_"
                         if st.button(
                             str(day_obj.day),
                             key=f"{prefix}{day_obj.isoformat()}",
-                            disabled=not day_events,
+                            disabled=(not day_events and day_obj != today),
                         ):
                             st.session_state["cal_selected_date"] = day_obj
                             st.rerun()
@@ -1003,7 +1021,7 @@ def _render_calendar(search_engine: SearchEngine, images: dict[str, str]) -> Non
     with list_col:
         day_events = by_day.get(selected_date, [])
         day_heading = f"{WEEKDAY_LONG_ID[selected_date.weekday()]}, {selected_date.day} {MONTH_LONG[selected_date.month]} {selected_date.year}"
-        with st.container(height=520, border=True, key="cal_list_card"):
+        with st.container(height=560, border=True, key="cal_list_card"):
             st.markdown(
                 f'<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.75rem;">'
                 f'<div class="tabular" style="font-size:1.15rem;font-weight:800;color:#160703;">{day_heading}</div>'
@@ -1215,6 +1233,7 @@ def _render_comparison(search_engine: SearchEngine) -> None:
 
 def _render_about(search_engine: SearchEngine, stats: dict[str, Any]) -> None:
     meta = search_engine.meta
+    st.markdown('<div style="height: clamp(0.5rem, 5vh, 2.8rem);"></div>', unsafe_allow_html=True)
     st.markdown('<h2 class="ed-section-title">Tentang EventDesk</h2>', unsafe_allow_html=True)
 
     bento_stats = [
